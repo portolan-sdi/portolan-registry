@@ -15,6 +15,7 @@ dev = [
     "bandit>=1.9.4",
     "deptry>=0.25.1",
     "diff-cover>=10.6.0",
+    "hypothesis>=6.170.26",
     "import-linter>=2.15",
     "mypy>=2.4.0",
     "pip-audit>=2.10.1",
