@@ -222,7 +222,15 @@ footer p {
 
 .growth-panel {
   position: relative;
-  margin: 1.25rem 0 0;
+  margin: 0.25rem 0 0;
+}
+
+/* Each chart has an outer padding of pad / (width - 2 * pad) of its
+   plot width: 24 / 672 wide and 12 / 336 narrow. The negative margin
+   lines the chart title up with the page text. */
+.chart-wide,
+.chart-narrow {
+  margin: 0 -3.5714%;
 }
 
 .chart-wide svg,
@@ -248,8 +256,9 @@ footer p {
 
 .chart-download {
   position: absolute;
-  top: -6px;
-  right: -6px;
+  top: 14px;
+  right: -7px;
+  z-index: 1;
 }
 
 .chart-download summary {

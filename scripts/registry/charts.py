@@ -40,18 +40,39 @@ class Palette:
 
 @dataclass(frozen=True)
 class Layout:
-    """The size of a chart and the margins around its plot."""
+    """The size of a chart, its outer padding, and the gutters beside its plot.
+
+    The left gutter holds the value ticks. The right gutter holds the label
+    at the end of the line.
+    """
 
     width: int
     height: int
+    pad: int
     left: int
     right: int
-    top: int = 56
-    bottom: int = 34
+
+    @property
+    def plot_left(self) -> int:
+        return self.pad + self.left
+
+    @property
+    def plot_right(self) -> int:
+        return self.width - self.pad - self.right
+
+    @property
+    def plot_top(self) -> int:
+        # Below the title and the subtitle.
+        return self.pad + 68
+
+    @property
+    def plot_bottom(self) -> int:
+        # Above the month labels and the source line.
+        return self.height - self.pad - 46
 
 
-WIDE = Layout(width=720, height=240, left=56, right=92)
-NARROW = Layout(width=360, height=260, left=44, right=68)
+WIDE = Layout(width=720, height=320, pad=24, left=40, right=72)
+NARROW = Layout(width=360, height=320, pad=12, left=36, right=64)
 
 
 @dataclass(frozen=True)
@@ -148,8 +169,8 @@ def render(chart: Chart, layout: Layout, palette: Palette, *, first: date, last:
     """
     if not chart.points:
         raise ValueError(f"{chart.name}: no points to draw")
-    plot_w = layout.width - layout.left - layout.right
-    plot_h = layout.height - layout.top - layout.bottom
+    plot_w = layout.plot_right - layout.plot_left
+    plot_h = layout.plot_bottom - layout.plot_top
     span = max((last - first).days, 1)
     largest = max(v for _, v in chart.points)
     scale = scale_for(largest, is_bytes=chart.bytes)
@@ -159,10 +180,10 @@ def render(chart: Chart, layout: Layout, palette: Palette, *, first: date, last:
     step = ticks[1] - ticks[0]
 
     def x_of(day: date) -> float:
-        return layout.left + plot_w * (day - first).days / span
+        return layout.plot_left + plot_w * (day - first).days / span
 
     def y_of(value: float) -> float:
-        return layout.top + plot_h - plot_h * value / top
+        return layout.plot_bottom - plot_h * value / top
 
     subtitle = subtitle_for(chart, scale)
     end_day, end_value = chart.points[-1]
@@ -176,24 +197,25 @@ def render(chart: Chart, layout: Layout, palette: Palette, *, first: date, last:
         f'<title id="t-{ident}">{html.escape(chart.title)}</title>',
         f'<desc id="d-{ident}">{html.escape(subtitle)}. {html.escape(label)} on {end_day}.</desc>',
         f'<rect width="{layout.width}" height="{layout.height}" fill="{p.surface}"/>',
-        f'<text x="0" y="20" font-size="16" font-weight="600" fill="{p.ink}">'
-        f"{html.escape(chart.title)}</text>",
-        f'<text x="0" y="40" font-size="12" fill="{p.ink}" fill-opacity="0.72">'
+        f'<text x="{layout.pad}" y="{layout.pad + 16}" font-size="16" font-weight="600" '
+        f'fill="{p.ink}">{html.escape(chart.title)}</text>',
+        f'<text x="{layout.pad}" y="{layout.pad + 38}" font-size="12" fill="{p.ink}" '
+        f'fill-opacity="0.72">'
         f"{html.escape(subtitle)}</text>",
     ]
     for tick in ticks:
         y = y_of(tick)
         stroke = p.ink if tick == 0 else p.rule
         parts.append(
-            f'<line x1="{layout.left}" x2="{layout.left + plot_w}" y1="{y:.1f}" y2="{y:.1f}" '
+            f'<line x1="{layout.plot_left}" x2="{layout.plot_right}" y1="{y:.1f}" y2="{y:.1f}" '
             f'stroke="{stroke}" stroke-width="1"/>'
         )
         parts.append(
-            f'<text x="{layout.left - 8}" y="{y + 4:.1f}" font-size="11" text-anchor="end" '
+            f'<text x="{layout.plot_left - 8}" y="{y + 4:.1f}" font-size="11" text-anchor="end" '
             f'fill="{p.ink}" fill-opacity="0.72" font-family="{MONO}">'
             f"{_tick_label(tick, step)}</text>"
         )
-    axis_y = layout.top + plot_h
+    axis_y = layout.plot_bottom
     for month in _months(first, last, plot_w * 30.44 / span):
         x = x_of(month)
         text = str(month.year) if month.month == 1 else month.strftime("%b")
@@ -201,7 +223,7 @@ def render(chart: Chart, layout: Layout, palette: Palette, *, first: date, last:
             f'<line x1="{x:.1f}" x2="{x:.1f}" y1="{axis_y}" y2="{axis_y + 4}" stroke="{p.ink}"/>'
         )
         parts.append(
-            f'<text x="{x:.1f}" y="{axis_y + 18}" font-size="11" text-anchor="middle" '
+            f'<text x="{x:.1f}" y="{axis_y + 20}" font-size="11" text-anchor="middle" '
             f'fill="{p.ink}" fill-opacity="0.72" font-family="{MONO}">{text}</text>'
         )
     xy = [(x_of(day), y_of(value / scale.divisor)) for day, value in chart.points]
@@ -213,7 +235,8 @@ def render(chart: Chart, layout: Layout, palette: Palette, *, first: date, last:
         f'stroke="{p.surface}" stroke-width="2"/>',
         f'<text x="{end_x + 9:.1f}" y="{end_y + 4:.1f}" font-size="12" font-weight="600" '
         f'fill="{p.ink}">{html.escape(label)}</text>',
-        f'<text x="{layout.width}" y="{layout.height - 2}" font-size="10" text-anchor="end" '
+        f'<text x="{layout.width - layout.pad}" y="{layout.height - layout.pad}" font-size="10" '
+        f'text-anchor="end" '
         f'fill="{p.ink}" fill-opacity="0.72">{SOURCE} · as of {last}</text>',
         "</svg>",
     ]

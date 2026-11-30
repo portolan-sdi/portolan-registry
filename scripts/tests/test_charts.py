@@ -91,7 +91,7 @@ class TestRender:
             last=LAST,
         )
         root = ET.fromstring(svg)
-        assert root.get("viewBox") == "0 0 720 240"
+        assert root.get("viewBox") == "0 0 720 320"
         assert root.find(f"{SVG}title").text == "Total data size"
         assert (
             root.find(f"{SVG}desc").text == "Sum of asset file sizes, in TB. 8.40 TB on 2026-11-29."
@@ -135,11 +135,14 @@ class TestRender:
             chart([(late, 5), (LAST, 6)]), charts.WIDE, PALETTE, first=FIRST, last=LAST
         )
         path = next(ET.fromstring(svg).iter(f"{SVG}path")).get("d")
-        assert float(path[1:].split(",")[0]) > charts.WIDE.left
+        assert float(path[1:].split(",")[0]) > charts.WIDE.plot_left
 
     def test_one_day_of_history_draws(self):
         svg = charts.render(chart([(FIRST, 1)]), charts.WIDE, PALETTE, first=FIRST, last=FIRST)
-        assert next(ET.fromstring(svg).iter(f"{SVG}circle")).get("cx") == f"{charts.WIDE.left:.1f}"
+        assert (
+            next(ET.fromstring(svg).iter(f"{SVG}circle")).get("cx")
+            == f"{charts.WIDE.plot_left:.1f}"
+        )
 
     def test_refuses_an_empty_series(self):
         with pytest.raises(ValueError, match="no points"):

@@ -497,7 +497,7 @@ class TestGrowth:
         ]
         for name in ("catalogs", "submitters", "producers", "size", "features"):
             svg = ET.fromstring((out / "growth" / f"{name}.svg").read_text())
-            assert svg.get("viewBox") == "0 0 720 240"
+            assert svg.get("viewBox") == "0 0 720 320"
 
     def test_the_page_has_a_tab_and_a_panel_for_each_chart(self, git_root):
         out, _ = build(git_root)
