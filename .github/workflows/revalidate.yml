@@ -39,7 +39,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       # The export publishes what rashid and stac-node-validator find as
       # portolan_registry:stac_valid. Without them it publishes null.
@@ -58,7 +58,9 @@ jobs:
         run: uv run --frozen --group validators scripts/revalidate_all.py
 
       - name: Propose the export
-        uses: ./.github/actions/propose-export
+        # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
+        # (rhysd/actionlint#711). Switch when actionlint supports it.
+        uses: ./.github/actions/propose-export # zizmor: ignore[self-repository]
         with:
           client-id: ${{ secrets.REGISTRY_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.REGISTRY_BOT_APP_KEY }}

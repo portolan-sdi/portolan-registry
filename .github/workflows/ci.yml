@@ -142,7 +142,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       # The validator tests run the pinned rashid and stac-node-validator,
       # and skip without them. Install both so CI exercises the real tools.
@@ -211,7 +211,7 @@ jobs:
           persist-credentials: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Check the contract version
         env:
@@ -242,7 +242,7 @@ jobs:
           fetch-depth: 0
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Setup Node.js
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
@@ -254,7 +254,9 @@ jobs:
 
       # The catalog index is on a branch of its own, not on main.
       - name: Fetch the catalog index
-        uses: ./.github/actions/fetch-catalog-index
+        # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
+        # (rhysd/actionlint#711). Switch when actionlint supports it.
+        uses: ./.github/actions/fetch-catalog-index # zizmor: ignore[self-repository]
 
       - name: Build and check the site
         run: uv run --frozen --group site scripts/build_site.py --out _site
