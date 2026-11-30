@@ -106,6 +106,17 @@ def test_the_deploy_and_ci_build_the_same_site():
         assert any(step.get("run") == build for step in _steps(name, job)), name
 
 
+def test_the_deploy_and_ci_build_from_the_full_history():
+    """The growth charts read every export commit. A shallow clone fails the build."""
+    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+        checkout = next(
+            step
+            for step in _steps(name, job)
+            if step.get("uses", "").startswith("actions/checkout@")
+        )
+        assert checkout["with"]["fetch-depth"] == 0, name
+
+
 def test_ci_keeps_the_built_site():
     """A consumer can try a contract change from the PR run before it deploys."""
     upload = next(
