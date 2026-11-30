@@ -63,7 +63,9 @@ jobs:
 
       # The catalog index is on a branch of its own, not on main.
       - name: Fetch the catalog index
-        uses: ./.github/actions/fetch-catalog-index
+        # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
+        # (rhysd/actionlint#711). Switch when actionlint supports it.
+        uses: ./.github/actions/fetch-catalog-index # zizmor: ignore[self-repository]
 
       - name: Build and check the site
         run: uv run --frozen --group site scripts/build_site.py --out _site

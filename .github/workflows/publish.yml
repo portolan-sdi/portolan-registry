@@ -59,7 +59,9 @@ jobs:
         run: uv run --frozen --group validators scripts/publish_export.py
 
       - name: Propose the export
-        uses: ./.github/actions/propose-export
+        # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
+        # (rhysd/actionlint#711). Switch when actionlint supports it.
+        uses: ./.github/actions/propose-export # zizmor: ignore[self-repository]
         with:
           client-id: ${{ secrets.REGISTRY_BOT_APP_CLIENT_ID }}
           private-key: ${{ secrets.REGISTRY_BOT_APP_KEY }}

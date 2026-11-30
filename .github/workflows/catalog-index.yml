@@ -49,7 +49,9 @@ jobs:
       # The build compares its rows with the published index. It also
       # copies rows from it for a catalog that does not answer.
       - name: Fetch the published index
-        uses: ./.github/actions/fetch-catalog-index
+        # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
+        # (rhysd/actionlint#711). Switch when actionlint supports it.
+        uses: ./.github/actions/fetch-catalog-index # zizmor: ignore[self-repository]
 
       # The script leaves the file untouched when no row changed, so the
       # checksum tells a change apart from a night with none.
