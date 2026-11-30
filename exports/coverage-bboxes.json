@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-29T15:06:47.637329+00:00",
+  "generated": "2026-11-30T18:26:53.347544+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-11-29T15:06:47.637329+00:00",
+  "registry_generated": "2026-11-30T18:26:53.347544+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -134,7 +134,7 @@
           "title": "Haltesteige Baden-W\u00fcrttemberg",
           "bbox": [
             -8.849,
-            7.5737,
+            39.0844,
             30.5198,
             56.9438
           ]
@@ -44833,7 +44833,7 @@
           "id": "power_circuit",
           "title": "Power circuits",
           "bbox": [
-            -123.7139,
+            -128.632,
             -46.3066,
             176.8869,
             66.88
@@ -45315,7 +45315,7 @@
           "id": "mobilite/bornes-recharge-vehicules-electriques",
           "title": "Stations et points de recharges pour v\u00e9hicules \u00e9lectriques",
           "bbox": [
-            4.7046,
+            4.7152,
             45.5806,
             5.0769,
             45.9148
@@ -50760,26 +50760,6 @@
           ]
         },
         {
-          "id": "transporte/estaciones-bicimad-tabla",
-          "title": "Estaciones de bicimad",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
-          "id": "transporte/estaciones-bicimad",
-          "title": "Estaciones de Bicimad",
-          "bbox": [
-            -3.7846,
-            40.3325,
-            -3.5485,
-            40.5157
-          ]
-        },
-        {
           "id": "transporte/galibos-tuneles",
           "title": "G\u00e1libos f\u00edsicos de control de altura en la entrada de los t\u00faneles con sistema de vigilancia automatizada",
           "bbox": [
@@ -50837,6 +50817,26 @@
             40.3781,
             -3.6415,
             40.4895
+          ]
+        },
+        {
+          "id": "transporte/estaciones-bicimad-tabla",
+          "title": "Estaciones de bicimad",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "transporte/estaciones-bicimad",
+          "title": "Estaciones de Bicimad",
+          "bbox": [
+            -3.7846,
+            40.3325,
+            -3.5485,
+            40.5157
           ]
         },
         {
