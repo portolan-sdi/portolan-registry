@@ -225,7 +225,8 @@ footer p {
   margin: 1.25rem 0 0;
 }
 
-.growth-panel svg {
+.chart-wide svg,
+.chart-narrow svg {
   display: block;
   width: 100%;
   height: auto;
@@ -260,6 +261,11 @@ footer p {
   opacity: 0.6;
   cursor: pointer;
   list-style: none;
+}
+
+.chart-download summary svg {
+  width: 18px;
+  height: 18px;
 }
 
 .chart-download summary::-webkit-details-marker {
