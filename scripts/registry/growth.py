@@ -193,16 +193,31 @@ def daily_counts(
     return rows
 
 
+def _truncated(root: Path, ref: str) -> bool:
+    """Whether a shallow fetch cut the history of `ref`.
+
+    A shallow fetch of another branch marks the repository shallow, but
+    leaves the history of `ref` whole.
+    """
+    path = (_git(root, "rev-parse", "--git-path", "shallow") or "").strip()
+    shallow = root / path if path else None
+    if shallow is None or not shallow.is_file():
+        return False
+    boundary = set(shallow.read_text().split())
+    reachable = set((_git(root, "rev-list", ref) or "").split())
+    return bool(boundary & reachable)
+
+
 def history(root: Path, ref: str = "HEAD") -> list[Day]:
     """The daily totals of the repository at `root`.
 
-    Returns an empty list outside a Git repository. Raises GrowthError in a
-    shallow clone, which holds only part of the history.
+    Returns an empty list outside a Git repository. Raises GrowthError when
+    a shallow clone holds only part of the history of `ref`.
     """
     if _git(root, "rev-parse", "--git-dir") is None:
         log(f"No Git repository at {root}; the site has no growth charts")
         return []
-    if (_git(root, "rev-parse", "--is-shallow-repository") or "").strip() == "true":
+    if _truncated(root, ref):
         raise GrowthError(
             f"{root} is a shallow clone; the growth charts need the full history "
             "(git fetch --unshallow, or fetch-depth: 0 in actions/checkout)"

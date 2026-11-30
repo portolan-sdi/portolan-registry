@@ -244,6 +244,20 @@ class TestHistory:
         with pytest.raises(growth.GrowthError, match="shallow clone"):
             growth.history(shallow)
 
+    def test_a_shallow_fetch_of_another_branch_leaves_the_history_whole(self, repo, tmp_path):
+        """The site workflows fetch the catalog index branch with --depth 1."""
+        repo.export([link("a")], "2026-07-01T08:00:00Z")
+        git("checkout", "-q", "--orphan", "index", cwd=repo.path)
+        git("rm", "-rq", "--cached", ".", cwd=repo.path)
+        (repo.path / "index.txt").write_text("index\n")
+        repo.commit("2026-07-02T08:00:00Z", "index.txt")
+        git("checkout", "-q", "-f", "main", cwd=repo.path)
+        full = tmp_path / "full"
+        git("clone", "-q", "--single-branch", f"file://{repo.path}", str(full), cwd=tmp_path)
+        git("fetch", "-q", "--depth", "1", "origin", "index", cwd=full)
+        assert (full / ".git" / "shallow").is_file()
+        assert [r.catalogs for r in growth.history(full)] == [1]
+
     def test_an_unreadable_export_stops_the_count(self, repo, monkeypatch):
         repo.export([link("a")], "2026-07-01T08:00:00Z")
         real = growth._git
