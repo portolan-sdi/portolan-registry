@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-02T01:18:30.955071+00:00",
+  "generated": "2026-12-02T19:45:50.993326+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-02T01:18:30.955071+00:00",
+  "registry_generated": "2026-12-02T19:45:50.993326+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -134,7 +134,7 @@
           "title": "Haltesteige Baden-W\u00fcrttemberg",
           "bbox": [
             -8.849,
-            39.0844,
+            7.5737,
             30.5198,
             56.9438
           ]
@@ -44644,6 +44644,242 @@
       ]
     },
     {
+      "id": "global-energy-monitor-catalog",
+      "collection_count": 23,
+      "collections": [
+        {
+          "id": "coal/coal-mines",
+          "title": "Global Coal Mine Tracker: coal mines and mine boundaries (August 2026)",
+          "bbox": [
+            -149.26,
+            -53.0007,
+            178.9297,
+            78.1568
+          ]
+        },
+        {
+          "id": "coal/coal-terminals",
+          "title": "Coal terminals: Global Coal Terminals Tracker, December 2024",
+          "bbox": [
+            -149.4305,
+            -43.6061,
+            179.3671,
+            72.8487
+          ]
+        },
+        {
+          "id": "coal/methane-emitters",
+          "title": "Global Methane Emitters Tracker: mines, terminals, extraction areas, reserves and pipelines (December 2025)",
+          "bbox": [
+            -152.129,
+            -53.9713,
+            178.9297,
+            78.1568
+          ]
+        },
+        {
+          "id": "oil-and-gas/gas-pipelines",
+          "title": "Global Gas Infrastructure Tracker: gas pipelines (October 2026)",
+          "bbox": [
+            -158.0934,
+            -54.8096,
+            177.9518,
+            71.7823
+          ]
+        },
+        {
+          "id": "oil-and-gas/lng-terminals",
+          "title": "LNG terminals (units): Global Gas Infrastructure Tracker, October 2026",
+          "bbox": [
+            -158.0636,
+            -41.1153,
+            174.0348,
+            73.1536
+          ]
+        },
+        {
+          "id": "oil-and-gas/oil-gas-plants",
+          "title": "Oil and gas power plants (units): Global Oil and Gas Plant Tracker, August 2026",
+          "bbox": [
+            -158.1289,
+            -51.6341,
+            175.1948,
+            70.9952
+          ]
+        },
+        {
+          "id": "oil-and-gas/oil-gas-extraction",
+          "title": "Global Oil and Gas Extraction Tracker: fields and field outlines (March 2026)",
+          "bbox": [
+            -152.129,
+            -53.9988,
+            174.361,
+            75.3661
+          ]
+        },
+        {
+          "id": "oil-and-gas/oil-ngl-pipelines",
+          "title": "Global Oil Infrastructure Tracker: oil and NGL pipelines (June 2026)",
+          "bbox": [
+            -152.0516,
+            -52.2157,
+            174.3615,
+            73.5099
+          ]
+        },
+        {
+          "id": "oil-and-gas/lng-carriers",
+          "title": "LNG carriers, at their build shipyard: Global Gas Infrastructure Tracker, June 2026",
+          "bbox": [
+            -75.1886,
+            1.4604,
+            140.0945,
+            60.1539
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/solar",
+          "title": "Utility-scale solar (phases): Global Solar Power Tracker, February 2026",
+          "bbox": [
+            -175.3292,
+            -53.1502,
+            179.2125,
+            68.3784
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/wind",
+          "title": "Wind power (phases): Global Wind Power Tracker, February 2026",
+          "bbox": [
+            -170.769,
+            -53.7021,
+            178.1714,
+            71.5402
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/hydropower",
+          "title": "Hydropower projects (units): Global Hydropower Tracker, March 2026",
+          "bbox": [
+            -152.895,
+            -50.2128,
+            178.1018,
+            70.372
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/nuclear",
+          "title": "Nuclear power units: Global Nuclear Power Tracker, August 2026",
+          "bbox": [
+            -147.0616,
+            -33.9687,
+            170.3011,
+            69.9963
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/geothermal",
+          "title": "Geothermal power units: Global Geothermal Power Tracker, March 2026",
+          "bbox": [
+            -166.934,
+            -38.6672,
+            176.7278,
+            65.8906
+          ]
+        },
+        {
+          "id": "renewables-and-other-power/bioenergy",
+          "title": "Bioenergy power units: Global Bioenergy Power Tracker, September 2026",
+          "bbox": [
+            -158.1053,
+            -46.12,
+            179.3878,
+            66.4946
+          ]
+        },
+        {
+          "id": "heavy-industry/iron-steel-plants",
+          "title": "Iron and steel plants: Global Iron and Steel Tracker, September 2026",
+          "bbox": [
+            -123.1636,
+            -37.8314,
+            174.7281,
+            67.1891
+          ]
+        },
+        {
+          "id": "heavy-industry/iron-ore-mines",
+          "title": "Iron ore mines: Global Iron Ore Mines Tracker, September 2026",
+          "bbox": [
+            -116.3047,
+            -41.7402,
+            174.7356,
+            71.337
+          ]
+        },
+        {
+          "id": "heavy-industry/cement-plants",
+          "title": "Cement and concrete plants: Global Cement and Concrete Tracker, July 2026",
+          "bbox": [
+            -123.0232,
+            -53.0924,
+            178.41,
+            69.321
+          ]
+        },
+        {
+          "id": "heavy-industry/chemical-plants",
+          "title": "Chemical plants: Global Chemicals Tracker, November 2026",
+          "bbox": [
+            -122.8291,
+            -52.9428,
+            174.2845,
+            66.0673
+          ]
+        },
+        {
+          "id": "energy-transition/power-plants",
+          "title": "Global Integrated Power Tracker, September 2026: power plant units and phases worldwide",
+          "bbox": [
+            -175.3292,
+            -53.7021,
+            179.3878,
+            71.5402
+          ]
+        },
+        {
+          "id": "finance-and-corporates/energy-ownership",
+          "title": "Global Energy Ownership Tracker: mapped assets and full ownership tables (November 2026)",
+          "bbox": [
+            -158.1289,
+            -54.8096,
+            179.3878,
+            73.5099
+          ]
+        },
+        {
+          "id": "finance-and-corporates/coal-finance",
+          "title": "Coal project finance (financier rows): Global Coal Project Finance Tracker, August 2026",
+          "bbox": [
+            -151.6615,
+            -51.546,
+            173.8546,
+            68.8097
+          ]
+        },
+        {
+          "id": "finance-and-corporates/gas-finance",
+          "title": "Gas Finance Tracker: mapped finance rows (July 2026)",
+          "bbox": [
+            -118.7895,
+            -51.6341,
+            152.2785,
+            57.0879
+          ]
+        }
+      ]
+    },
+    {
       "id": "global-mangrove-watch",
       "collection_count": 11,
       "collections": [
@@ -53138,7 +53374,7 @@
             5.8883,
             50.3342,
             9.4407,
-            52.3887
+            52.5315
           ]
         },
         {
@@ -59215,7 +59451,7 @@
     },
     {
       "id": "summerland-open-data",
-      "collection_count": 49,
+      "collection_count": 40,
       "collections": [
         {
           "id": "base-layers/beyond-summerland",
@@ -59325,86 +59561,6 @@
             -90.0,
             180.0,
             90.0
-          ]
-        },
-        {
-          "id": "development-permit-areas/bentley-road-industrial",
-          "title": "Bentley Road Industrial Development Permit Area",
-          "bbox": [
-            -119.6909,
-            49.619,
-            -119.6833,
-            49.6243
-          ]
-        },
-        {
-          "id": "development-permit-areas/downtown",
-          "title": "Downtown Development Permit Area",
-          "bbox": [
-            -119.6845,
-            49.5995,
-            -119.6621,
-            49.608
-          ]
-        },
-        {
-          "id": "development-permit-areas/environmentally-sensitive",
-          "title": "Environmentally Sensitive Development Permit Area",
-          "bbox": [
-            -119.8052,
-            49.548,
-            -119.6252,
-            49.7122
-          ]
-        },
-        {
-          "id": "development-permit-areas/high-hazard",
-          "title": "High Hazard Development Permit Area",
-          "bbox": [
-            -119.6943,
-            49.5567,
-            -119.6393,
-            49.6532
-          ]
-        },
-        {
-          "id": "development-permit-areas/lower-town",
-          "title": "Lower Town Development Permit Area",
-          "bbox": [
-            -119.6568,
-            49.5996,
-            -119.6496,
-            49.6048
-          ]
-        },
-        {
-          "id": "development-permit-areas/trout-creek",
-          "title": "Trout Creek Development Permit Area",
-          "bbox": [
-            -119.6321,
-            49.5673,
-            -119.6293,
-            49.5741
-          ]
-        },
-        {
-          "id": "development-permit-areas/watercourse-riparian",
-          "title": "Watercourse (Riparian) Development Permit Area",
-          "bbox": [
-            -119.798,
-            49.548,
-            -119.6194,
-            49.7087
-          ]
-        },
-        {
-          "id": "development-permit-areas/wildfire-hazard",
-          "title": "Wildfire Hazard Development Permit Area",
-          "bbox": [
-            -119.7151,
-            49.567,
-            -119.6688,
-            49.6302
           ]
         },
         {
@@ -59574,16 +59730,6 @@
             -119.6863,
             49.5739,
             -119.624,
-            49.6247
-          ]
-        },
-        {
-          "id": "utilities/sanitary/pressure-mains",
-          "title": "Pressure Main - Sanitary",
-          "bbox": [
-            -119.7031,
-            49.5738,
-            -119.6239,
             49.6247
           ]
         },
