@@ -1,7 +1,7 @@
 {
-  "generated": "2026-11-30T18:26:53.347544+00:00",
+  "generated": "2026-12-02T01:18:30.955071+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-11-30T18:26:53.347544+00:00",
+  "registry_generated": "2026-12-02T01:18:30.955071+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -41195,7 +41195,7 @@
     },
     {
       "id": "geoconnex",
-      "collection_count": 39,
+      "collection_count": 40,
       "collections": [
         {
           "id": "ca_gage_assessment:gages",
@@ -41315,6 +41315,16 @@
             13.3605,
             -65.672,
             71.2667
+          ]
+        },
+        {
+          "id": "ref:ecoregions_level3",
+          "title": "EPA Level 3 Ecoregions",
+          "bbox": [
+            -124.7332,
+            24.5439,
+            -66.9498,
+            49.3844
           ]
         },
         {
@@ -44352,7 +44362,7 @@
             13.438,
             42.3895,
             19.5168,
-            46.4999
+            46.5355
           ]
         },
         {
@@ -46506,7 +46516,7 @@
             13.438,
             42.3895,
             19.5168,
-            46.4999
+            46.5355
           ]
         },
         {
