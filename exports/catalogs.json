@@ -4,8 +4,8 @@
   "id": "portolan-registry",
   "title": "Portolan Registry",
   "description": "A unified registry of Portolan catalogs. Each child link points to a registered cloud-native STAC catalog.",
-  "generated": "2026-12-03T09:48:11.416111+00:00",
-  "count": 106,
+  "generated": "2026-12-03T15:35:31.674553+00:00",
+  "count": 125,
   "links": [
     {
       "rel": "root",
@@ -68,8 +68,8 @@
         "2022-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -135,8 +135,8 @@
         "2025-01-28T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -216,8 +216,8 @@
       "portolan_registry:total_size_bytes": 604338656,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -276,8 +276,8 @@
       "portolan_registry:total_size_bytes": 113338057,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -393,8 +393,8 @@
       "portolan_registry:total_size_bytes": 69983914,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -461,8 +461,8 @@
       "portolan_registry:total_size_bytes": 1236722785,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -628,8 +628,8 @@
         "1990-01-01T00:00:00Z",
         "1990-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -695,8 +695,8 @@
         "2010-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -828,8 +828,8 @@
       "portolan_registry:total_size_bytes": 827746442,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -899,8 +899,80 @@
         "2025-02-02T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/ca/catalog/catalog.json",
+      "type": "application/json",
+      "title": "California: statewide GIS layers",
+      "bbox": [
+        -179.673736,
+        -34.745498,
+        177.11671,
+        56.580775
+      ],
+      "portolan_registry:id": "california-state-geoportal",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/ca/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-29T18:55:13Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "California state departments",
+          "url": "https://gis.data.ca.gov"
+        },
+        {
+          "name": "California Department of Fish and Wildlife",
+          "url": "https://wildlife.ca.gov/Data/CWHR"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 512,
+        "other": 444
+      },
+      "portolan_registry:collection_count": 956,
+      "portolan_registry:feature_count": 20620027,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 3305,
+      "portolan_registry:total_size_bytes": 44051573173,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "1984-01-01T00:00:00Z",
+        "2026-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -999,8 +1071,8 @@
         "2021-09-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1054,8 +1126,8 @@
       "portolan_registry:total_size_bytes": 2612875166,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1118,8 +1190,8 @@
       "portolan_registry:total_size_bytes": 1807383186,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1178,8 +1250,8 @@
       "portolan_registry:total_size_bytes": 121347254274,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1242,8 +1314,8 @@
       "portolan_registry:total_size_bytes": 1946259470,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1305,8 +1377,8 @@
         "1965-10-02T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1372,8 +1444,8 @@
         "2010-12-12T04:04:00Z",
         "2020-11-12T00:11:22Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1439,8 +1511,8 @@
         "2017-01-01T00:00:00Z",
         "2018-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1508,8 +1580,8 @@
       "portolan_registry:total_size_bytes": 1288350293,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1592,8 +1664,8 @@
       "portolan_registry:total_size_bytes": 77798888,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1649,8 +1721,8 @@
         "2017-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1709,8 +1781,8 @@
         "2001-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1771,8 +1843,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1829,8 +1901,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1886,8 +1958,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1949,8 +2021,8 @@
         "1984-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -2016,8 +2088,8 @@
         "2019-01-01T00:00:00Z",
         "2025-01-01T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2128,8 +2200,75 @@
       "portolan_registry:total_size_bytes": 78791119,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/nri/catalog/catalog.json",
+      "type": "application/json",
+      "title": "FEMA National Risk Index",
+      "bbox": [
+        144.6179,
+        -14.373775,
+        -64.5651,
+        71.361351
+      ],
+      "portolan_registry:id": "fema-national-risk-index",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/nri/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2025-12-18T00:00:00Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Federal Emergency Management Agency (FEMA)",
+          "url": "https://www.fema.gov/flood-maps/products-tools/national-risk-index"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 4
+      },
+      "portolan_registry:collection_count": 4,
+      "portolan_registry:feature_count": 89674,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 24,
+      "portolan_registry:total_size_bytes": 1064152297,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2025-12-01T00:00:00Z",
+        "2025-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2193,10 +2332,74 @@
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "2002-03-04T00:00:00Z",
-        "2026-12-02T23:59:59Z"
+        "2026-12-03T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/structures/catalog/catalog.json",
+      "type": "application/json",
+      "title": "USA Structures (FEMA, ORNL): building footprints of the United States",
+      "bbox": [
+        144.6134,
+        -14.367669,
+        -64.5773,
+        71.374685
+      ],
+      "portolan_registry:id": "fema-usa-structures",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/structures/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-07T20:13:56Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Oak Ridge National Laboratory (ORNL)",
+          "url": "https://www.ornl.gov/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": 150951578,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 171,
+      "portolan_registry:total_size_bytes": 28889817983,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": null,
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2268,8 +2471,8 @@
       "portolan_registry:total_size_bytes": 5151688609,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2332,8 +2535,8 @@
       "portolan_registry:total_size_bytes": 1626757998,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2396,8 +2599,8 @@
       "portolan_registry:total_size_bytes": 51850403204,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2491,8 +2694,8 @@
         "2017-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2558,8 +2761,8 @@
         "2024-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2625,8 +2828,8 @@
       "portolan_registry:total_size_bytes": 6643640441,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2688,8 +2891,8 @@
         "1975-01-01T00:00:00Z",
         "2030-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2751,8 +2954,8 @@
         "1985-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3206,8 +3409,8 @@
         "2005-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -3264,8 +3467,8 @@
         "1902-01-01T00:00:00Z",
         "2018-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3331,8 +3534,8 @@
         "2024-12-01T00:00:00Z",
         "2026-11-01T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3389,8 +3592,8 @@
         "1985-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3460,8 +3663,8 @@
         "1984-03-16T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3495,7 +3698,7 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
-      "portolan_registry:updated": "2026-12-03T00:18:36Z",
+      "portolan_registry:updated": "2026-12-03T12:46:06Z",
       "portolan_registry:first_registered": "2026-09-27T18:07:05+00:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -3550,17 +3753,17 @@
         "ODbL-1.0": 27
       },
       "portolan_registry:collection_count": 27,
-      "portolan_registry:feature_count": 59710212,
+      "portolan_registry:feature_count": 59713835,
       "portolan_registry:item_count": 0,
       "portolan_registry:asset_count": 108,
-      "portolan_registry:total_size_bytes": 5854788431,
+      "portolan_registry:total_size_bytes": 5854994513,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
-        "2026-11-28T21:20:38Z",
+        "2026-12-01T20:58:13Z",
         "2026-12-01T20:58:13Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3622,8 +3825,8 @@
         "2025-01-07T00:02:35Z",
         "2025-01-20T23:57:35Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3738,8 +3941,8 @@
       "portolan_registry:total_size_bytes": 470643045,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3801,8 +4004,8 @@
         "2000-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3897,8 +4100,8 @@
       "portolan_registry:total_size_bytes": 130776398,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4316,8 +4519,8 @@
         "2005-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4387,8 +4590,8 @@
         "2022-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4462,8 +4665,8 @@
         "2025-10-29T00:00:00Z",
         "2025-11-04T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4516,8 +4719,8 @@
       "portolan_registry:total_size_bytes": 52954370343,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -4580,8 +4783,8 @@
       "portolan_registry:total_size_bytes": 48063084,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4656,8 +4859,8 @@
       "portolan_registry:total_size_bytes": 910178526,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4719,8 +4922,8 @@
         "2026-09-23T00:00:00Z",
         "2026-09-23T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4766,8 +4969,8 @@
       "portolan_registry:total_size_bytes": null,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -4821,8 +5024,8 @@
       "portolan_registry:total_size_bytes": null,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -4886,8 +5089,8 @@
       "portolan_registry:total_size_bytes": 44475657,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5003,8 +5206,8 @@
       "portolan_registry:total_size_bytes": 127017851,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5066,8 +5269,8 @@
         "1990-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5130,8 +5333,8 @@
       "portolan_registry:total_size_bytes": 122135078,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5194,8 +5397,8 @@
       "portolan_registry:total_size_bytes": 798744020,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5262,8 +5465,8 @@
         "2023-06-13T00:00:00Z",
         "2024-04-30T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5469,8 +5672,146 @@
         null,
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/maine/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Maine GeoLibrary: Maine statewide GIS layers",
+      "bbox": [
+        -73.468501,
+        39.333313,
+        -63.0,
+        48.465983
+      ],
+      "portolan_registry:id": "maine-geolibrary",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/maine/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-26T19:48:12Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Maine Office of GIS (MEGIS) and the Maine GeoLibrary",
+          "url": "https://mainegeolibrary-maine.hub.arcgis.com"
+        },
+        {
+          "name": "Maine Department of Environmental Protection",
+          "url": "https://www.maine.gov/dep/gis/datamaps/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 312
+      },
+      "portolan_registry:collection_count": 312,
+      "portolan_registry:feature_count": 5850461,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 1248,
+      "portolan_registry:total_size_bytes": 4053946017,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "1965-01-01T00:00:00Z",
+        "2026-11-26T19:49:14Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/massgis/catalog/catalog.json",
+      "type": "application/json",
+      "title": "MassGIS: Massachusetts statewide GIS layers",
+      "bbox": [
+        -95.641378,
+        36.085055,
+        -58.954751,
+        48.194167
+      ],
+      "portolan_registry:id": "massgis",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/massgis/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-12-03T12:25:03Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "MassGIS, Bureau of Geographic Information",
+          "url": "https://www.mass.gov/orgs/massgis-bureau-of-geographic-information"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 339
+      },
+      "portolan_registry:collection_count": 339,
+      "portolan_registry:feature_count": 45714915,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 1350,
+      "portolan_registry:total_size_bytes": 15453831155,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2021-09-08T15:55:52.000Z",
+        "2026-11-29T06:00:13.000Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5531,8 +5872,8 @@
         "2020-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5633,8 +5974,8 @@
         "0059-03-01T00:00:00Z",
         "2031-12-22T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5695,8 +6036,8 @@
         "2007-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -5779,8 +6120,8 @@
       "portolan_registry:total_size_bytes": 26840575,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5841,8 +6182,213 @@
         "2000-11-01T00:13:00Z",
         "2026-11-26T23:45:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/natural-earth/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Natural Earth 5.1.2",
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ],
+      "portolan_registry:id": "natural-earth",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/natural-earth/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2022-05-13T00:00:00Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Natural Earth",
+          "url": "https://www.naturalearthdata.com/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 32
+      },
+      "portolan_registry:collection_count": 32,
+      "portolan_registry:feature_count": 41740,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 192,
+      "portolan_registry:total_size_bytes": 828514399,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2022-05-13T00:00:00Z",
+        "2022-05-13T00:00:00Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/schools/catalog/catalog.json",
+      "type": "application/json",
+      "title": "NCES school locations",
+      "bbox": [
+        134.4736,
+        -14.348938,
+        -64.6864,
+        71.324776
+      ],
+      "portolan_registry:id": "nces-school-locations",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/schools/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-08T22:25:45Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "National Center for Education Statistics (NCES)",
+          "url": "https://nces.ed.gov/programs/edge/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 3
+      },
+      "portolan_registry:collection_count": 3,
+      "portolan_registry:feature_count": 131126,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 12,
+      "portolan_registry:total_size_bytes": 40070239,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2023-07-01T00:00:00Z",
+        "2026-06-30T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/nh/catalog/catalog.json",
+      "type": "application/json",
+      "title": "NH GRANIT: New Hampshire statewide GIS layers",
+      "bbox": [
+        -72.800911,
+        42.170401,
+        -68.729162,
+        46.107053
+      ],
+      "portolan_registry:id": "nh-granit",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": true,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/nh/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-14T05:20:18Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "NH GRANIT",
+          "url": "https://granit.unh.edu"
+        },
+        {
+          "name": "NH Fish and Game Department",
+          "url": "https://www.wildlife.nh.gov/wildlife-action-plan"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 102
+      },
+      "portolan_registry:collection_count": 102,
+      "portolan_registry:feature_count": 17529566,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 391,
+      "portolan_registry:total_size_bytes": 5665683499,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2023-01-10T17:44:39Z",
+        "2026-11-15T15:52:05Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5904,8 +6450,8 @@
         "2025-10-21T06:00:00Z",
         "2025-11-05T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5990,8 +6536,8 @@
       "portolan_registry:total_size_bytes": 1003194770,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6091,8 +6637,8 @@
       "portolan_registry:total_size_bytes": 691518044,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6187,8 +6733,8 @@
         "2010-01-01T00:00:00Z",
         "2025-11-17T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6258,12 +6804,83 @@
         "2016-01-01T00:00:00Z",
         "2017-05-17T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
       "portolan_registry:stac_invalid_since": "2026-11-20T14:32:34.789132+00:00",
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/ny/catalog/catalog.json",
+      "type": "application/json",
+      "title": "New York State: statewide GIS layers",
+      "bbox": [
+        -124.757889,
+        9e-06,
+        -56.128205,
+        53.234871
+      ],
+      "portolan_registry:id": "nys-gis-clearinghouse",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/ny/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-28T18:48:38Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "New York State Office of Information Technology Services, Geospatial Services",
+          "url": "https://data.gis.ny.gov"
+        },
+        {
+          "name": "New York State agencies",
+          "url": "https://data.gis.ny.gov"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 98
+      },
+      "portolan_registry:collection_count": 98,
+      "portolan_registry:feature_count": 18212665,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 392,
+      "portolan_registry:total_size_bytes": 4530558519,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2002-01-01T00:00:00Z",
+        "2026-11-28T18:50:39Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
       "portolan_registry:has_agents_md": true,
       "portolan_registry:has_readme": true,
       "portolan_registry:deprecated": false,
@@ -6323,8 +6940,8 @@
         "0206-08-06T23:50:39Z",
         "2026-10-06T14:52:10.506000Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6402,8 +7019,8 @@
         "2011-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6469,8 +7086,75 @@
         "1967-04-01T00:00:00Z",
         "2025-09-09T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/or/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Oregon: statewide GIS layers",
+      "bbox": [
+        -179.709694,
+        40.21068,
+        178.703744,
+        48.973678
+      ],
+      "portolan_registry:id": "oregon-geohub",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/or/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-12-02T08:13:40Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Oregon state agencies",
+          "url": "https://geohub.oregon.gov"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 85
+      },
+      "portolan_registry:collection_count": 85,
+      "portolan_registry:feature_count": 7447737,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 340,
+      "portolan_registry:total_size_bytes": 4694057970,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2022-10-12T18:01:24Z",
+        "2026-12-02T09:11:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6540,8 +7224,8 @@
         "2026-11-27T21:21:21Z",
         "2026-12-01T20:58:13Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6598,8 +7282,8 @@
       "portolan_registry:total_size_bytes": null,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6735,8 +7419,8 @@
         "2017-01-27T14:08:34Z",
         "2026-11-18T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6797,12 +7481,84 @@
         "2026-08-26T11:27:09Z",
         "2026-11-23T22:05:04Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
       "portolan_registry:stac_invalid_since": "2026-10-21T18:00:06.870049+00:00",
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/gazetteer/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Gazetteers: US Census and GeoNames",
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        90.0
+      ],
+      "portolan_registry:id": "place-name-gazetteers",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/gazetteer/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-30T19:54:20Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "U.S. Census Bureau, Geography Division",
+          "url": "https://www.census.gov/geographies/reference-files/time-series/geo/gazetteer-files.html"
+        },
+        {
+          "name": "GeoNames",
+          "url": "https://www.geonames.org/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 2,
+        "other": 17
+      },
+      "portolan_registry:collection_count": 19,
+      "portolan_registry:feature_count": 13874005,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 294,
+      "portolan_registry:total_size_bytes": 1462723850,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        null,
+        "2026-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
       "portolan_registry:has_agents_md": true,
       "portolan_registry:has_readme": true,
       "portolan_registry:deprecated": false,
@@ -6864,8 +7620,8 @@
         "2023-10-11T15:28:40.187000Z",
         "2026-11-24T16:45:33.202708Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6924,8 +7680,8 @@
       "portolan_registry:total_size_bytes": 3124772667,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7025,8 +7781,8 @@
         "2009-05-15T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7105,8 +7861,8 @@
       "portolan_registry:total_size_bytes": 537046156,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7176,8 +7932,8 @@
         "2015-10-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7240,8 +7996,8 @@
       "portolan_registry:total_size_bytes": 1553059955,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -7304,8 +8060,8 @@
       "portolan_registry:total_size_bytes": 929791931,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7375,8 +8131,8 @@
         "2017-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7458,8 +8214,8 @@
         "2017-01-01T00:00:00Z",
         "2026-07-23T11:09:51Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7522,8 +8278,8 @@
       "portolan_registry:total_size_bytes": 149277573,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7670,8 +8426,8 @@
         "1930-01-01T00:00:00Z",
         "2026-07-22T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7730,8 +8486,8 @@
       "portolan_registry:total_size_bytes": 31590275,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -7798,8 +8554,8 @@
       "portolan_registry:total_size_bytes": 1621561953,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7860,8 +8616,8 @@
         "2023-07-01T00:00:00Z",
         "2025-10-29T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7922,8 +8678,8 @@
         "2013-01-09T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7989,8 +8745,8 @@
         "2025-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8054,8 +8810,8 @@
         "2014-01-02T00:00:00Z",
         "2026-11-05T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8117,8 +8873,8 @@
         "2015-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8192,8 +8948,412 @@
         "2016-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/addresses/catalog/catalog.json",
+      "type": "application/json",
+      "title": "US National Address Database",
+      "bbox": [
+        -166.5988,
+        18.304744,
+        -64.6578,
+        65.293278
+      ],
+      "portolan_registry:id": "us-national-address-database",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/addresses/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-07T01:44:49Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "State, county, municipal and tribal addressing authorities"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "US Department of Transportation (USDOT)",
+          "url": "https://www.transportation.gov/gis/national-address-database"
+        },
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": 102003906,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 53,
+      "portolan_registry:total_size_bytes": 9713517944,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": null,
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/fire/catalog/catalog.json",
+      "type": "application/json",
+      "title": "US wildfire perimeters: NIFC WFIGS and MTBS",
+      "bbox": [
+        144.6523,
+        0.0,
+        -0.0,
+        70.158997
+      ],
+      "portolan_registry:id": "us-wildfire-perimeters",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/fire/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-12-03T13:58:15Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "National Interagency Fire Center (NIFC), WFIGS",
+          "url": "https://data-nifc.opendata.arcgis.com/"
+        },
+        {
+          "name": "Monitoring Trends in Burn Severity (USGS EROS and USDA Forest Service)",
+          "url": "https://www.mtbs.gov/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 5
+      },
+      "portolan_registry:collection_count": 5,
+      "portolan_registry:feature_count": 130220,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 19,
+      "portolan_registry:total_size_bytes": 869409585,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "1984-01-26T00:00:00Z",
+        "2026-12-03T13:30:03Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/wetlands/catalog/catalog.json",
+      "type": "application/json",
+      "title": "USFWS National Wetlands Inventory: wetlands of the United States",
+      "bbox": [
+        144.5666,
+        -14.610208,
+        -64.5125,
+        71.439644
+      ],
+      "portolan_registry:id": "usfws-national-wetlands-inventory",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/wetlands/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-09T00:14:01Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "U.S. Fish and Wildlife Service, National Wetlands Inventory",
+          "url": "https://www.fws.gov/program/national-wetlands-inventory/download-state-wetlands-data"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": 38713534,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 63,
+      "portolan_registry:total_size_bytes": 93591190065,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": null,
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/usgs-rasters/catalog/catalog.json",
+      "type": "application/json",
+      "title": "USGS base rasters: 3DEP elevation and Annual NLCD (linked)",
+      "bbox": [
+        -180.0,
+        -15.0,
+        180.0,
+        72.0
+      ],
+      "portolan_registry:id": "usgs-base-rasters",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/usgs-rasters/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-13T21:19:17Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "U.S. Geological Survey",
+          "url": "https://www.usgs.gov/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "U.S. Geological Survey",
+        "url": "https://www.usgs.gov/"
+      },
+      "portolan_registry:licenses": {
+        "other": 7
+      },
+      "portolan_registry:collection_count": 7,
+      "portolan_registry:feature_count": 0,
+      "portolan_registry:item_count": 1689,
+      "portolan_registry:asset_count": 7,
+      "portolan_registry:total_size_bytes": 1518508,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "1985-01-01T00:00:00Z",
+        "2026-11-13T21:19:17Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/padus/catalog/catalog.json",
+      "type": "application/json",
+      "title": "USGS PAD-US 4.1: protected areas of the United States",
+      "bbox": [
+        142.3317,
+        -15.386158,
+        -64.1082,
+        74.996429
+      ],
+      "portolan_registry:id": "usgs-pad-us",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/padus/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-07T03:10:31Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "U.S. Geological Survey, Gap Analysis Project (GAP)",
+          "url": "https://www.usgs.gov/programs/gap-analysis-project/science/protected-areas"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 6
+      },
+      "portolan_registry:collection_count": 6,
+      "portolan_registry:feature_count": 1313972,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 126,
+      "portolan_registry:total_size_bytes": 4500545549,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2025-03-31T00:00:00Z",
+        "2025-03-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/vt/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Vermont: statewide GIS layers",
+      "bbox": [
+        -131.396337,
+        30.469014,
+        -24.236905,
+        69.613067
+      ],
+      "portolan_registry:id": "vermont-open-geodata",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/vt/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-12-03T12:54:22Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Vermont state agencies",
+          "url": "https://geodata.vermont.gov"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-SA-4.0": 71,
+        "other": 211
+      },
+      "portolan_registry:collection_count": 282,
+      "portolan_registry:feature_count": 9451032,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 1128,
+      "portolan_registry:total_size_bytes": 4748050787,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2019-01-01T00:00:00Z",
+        "2026-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8280,8 +9440,8 @@
       "portolan_registry:total_size_bytes": 337992164,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8368,8 +9528,75 @@
       "portolan_registry:total_size_bytes": 783973387,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/wa/catalog/catalog.json",
+      "type": "application/json",
+      "title": "Washington: statewide GIS layers",
+      "bbox": [
+        -180.0,
+        -75.120476,
+        180.0,
+        87.925695
+      ],
+      "portolan_registry:id": "washington-geospatial-open-data",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/wa/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-12-01T00:07:37Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Washington state agencies",
+          "url": "https://geo.wa.gov"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "other": 454
+      },
+      "portolan_registry:collection_count": 454,
+      "portolan_registry:feature_count": 24717348,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 1812,
+      "portolan_registry:total_size_bytes": 23313423407,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2005-01-01T00:00:00Z",
+        "2026-12-01T00:22:07Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8431,8 +9658,8 @@
         "1981-01-01T00:00:00Z",
         "2016-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8519,8 +9746,75 @@
       "portolan_registry:total_size_bytes": 305651655,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://parquetry.geomermaids.com/worldpop/catalog/catalog.json",
+      "type": "application/json",
+      "title": "WorldPop population on H3",
+      "bbox": [
+        -180.0,
+        -56.072137318841385,
+        180.0,
+        77.90257910120297
+      ],
+      "portolan_registry:id": "worldpop-h3",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.2.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://parquetry.geomermaids.com/worldpop/catalog/logo.png",
+        "type": "image/png",
+        "title": "Geomermaids"
+      },
+      "portolan_registry:updated": "2026-11-08T00:33:39Z",
+      "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "WorldPop, University of Southampton",
+          "url": "https://www.worldpop.org/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Geomermaids",
+          "url": "https://geoparquet.geomermaids.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Geomermaids",
+        "url": "https://geoparquet.geomermaids.com/"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 1
+      },
+      "portolan_registry:collection_count": 1,
+      "portolan_registry:feature_count": 11489991,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 257,
+      "portolan_registry:total_size_bytes": 2620339537,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2025-01-01T00:00:00Z",
+        "2025-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8586,8 +9880,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8717,8 +10011,8 @@
         "2021-12-31T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-03T09:48:11.416111+00:00",
-      "portolan_registry:last_validated": "2026-12-03T09:48:11.416111+00:00",
+      "portolan_registry:last_crawled": "2026-12-03T15:35:31.674553+00:00",
+      "portolan_registry:last_validated": "2026-12-03T15:35:31.674553+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
