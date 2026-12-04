@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-03T15:35:31.674553+00:00",
+  "generated": "2026-12-04T02:01:57.990139+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-03T15:35:31.674553+00:00",
+  "registry_generated": "2026-12-04T02:01:57.990139+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -47900,6 +47900,502 @@
       ]
     },
     {
+      "id": "dynamical-org",
+      "collection_count": 49,
+      "collections": [
+        {
+          "id": "noaa-gfs-analysis",
+          "title": "NOAA GFS analysis",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gfs-forecast",
+          "title": "NOAA GFS forecast",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gfs-analysis-virtual",
+          "title": "NOAA GFS analysis, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gfs-forecast-virtual",
+          "title": "NOAA GFS forecast, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-forecast-35-day",
+          "title": "NOAA GEFS forecast, 35 day",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-analysis",
+          "title": "NOAA GEFS analysis",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-analysis-0-25-degree-virtual",
+          "title": "NOAA GEFS analysis, 0.25 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-forecast-10-day-0-25-degree-virtual",
+          "title": "NOAA GEFS forecast, 10 day, 0.25 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-forecast-16-day-0-5-degree-virtual",
+          "title": "NOAA GEFS forecast, 16 day, 0.5 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.5,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-gefs-forecast-35-day-0-5-degree-virtual",
+          "title": "NOAA GEFS forecast, 35 day, 0.5 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.5,
+            90.0
+          ]
+        },
+        {
+          "id": "noaa-hrrr-forecast-18-hour-virtual",
+          "title": "NOAA HRRR forecast, 18 hour, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-hrrr-forecast-48-hour",
+          "title": "NOAA HRRR forecast, 48 hour",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-hrrr-forecast-48-hour-virtual",
+          "title": "NOAA HRRR forecast, 48 hour, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-hrrr-analysis",
+          "title": "NOAA HRRR analysis",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-rtma-analysis-virtual",
+          "title": "NOAA RTMA analysis, virtual",
+          "bbox": [
+            -138.3732,
+            19.229,
+            -59.0421,
+            57.0886
+          ]
+        },
+        {
+          "id": "noaa-rtma-ru-analysis-virtual",
+          "title": "NOAA RTMA-RU analysis, virtual",
+          "bbox": [
+            -138.3732,
+            19.229,
+            -59.0421,
+            57.0886
+          ]
+        },
+        {
+          "id": "noaa-urma-analysis-virtual",
+          "title": "NOAA URMA analysis, virtual",
+          "bbox": [
+            -138.3732,
+            19.229,
+            -59.0421,
+            57.0886
+          ]
+        },
+        {
+          "id": "noaa-hrrr-analysis-virtual",
+          "title": "NOAA HRRR analysis, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-rrfs-forecast-sub-hourly-virtual",
+          "title": "NOAA RRFS forecast, sub-hourly, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-rrfs-forecast-18-hour-virtual",
+          "title": "NOAA RRFS forecast, 18 hour, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-rrfs-forecast-84-hour-virtual",
+          "title": "NOAA RRFS forecast, 84 hour, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-rrfs-ens-forecast-virtual",
+          "title": "NOAA RRFS ENS forecast, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-refs-forecast-hourly-virtual",
+          "title": "NOAA REFS forecast, hourly, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-refs-forecast-3-hourly-virtual",
+          "title": "NOAA REFS forecast, 3 hourly, virtual",
+          "bbox": [
+            -134.0955,
+            21.1381,
+            -60.9172,
+            52.6157
+          ]
+        },
+        {
+          "id": "noaa-mrms-conus-analysis-hourly",
+          "title": "NOAA MRMS CONUS analysis, hourly",
+          "bbox": [
+            -129.995,
+            20.005,
+            -60.005,
+            54.995
+          ]
+        },
+        {
+          "id": "ecmwf-aifs-single-forecast",
+          "title": "ECMWF AIFS Single forecast",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-aifs-single-forecast-virtual",
+          "title": "ECMWF AIFS Single forecast, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-aifs-ens-forecast",
+          "title": "ECMWF AIFS ENS forecast",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-aifs-ens-forecast-virtual",
+          "title": "ECMWF AIFS ENS forecast, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-15-day-0-25-degree",
+          "title": "ECMWF IFS ENS forecast, 15 day, 0.25 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-46-day-daily-1-5-degree",
+          "title": "ECMWF IFS ENS forecast, 46 day, daily, 1.5 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            178.5,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-46-day-6-hourly-1-5-degree",
+          "title": "ECMWF IFS ENS forecast, 46 day, 6 hourly, 1.5 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            178.5,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-6-day-0-25-degree-virtual",
+          "title": "ECMWF IFS ENS forecast, 6 day, 0.25 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-6-day-0-1-degree-virtual",
+          "title": "ECMWF IFS ENS forecast, 6 day, 0.1 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-15-day-0-25-degree-virtual",
+          "title": "ECMWF IFS ENS forecast, 15 day, 0.25 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual",
+          "title": "ECMWF IFS ENS forecast, 15 day, 0.1 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext2-forecast-historical-virtual",
+          "title": "Google WeatherNext 2 forecast, historical, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext2-forecast-operational-virtual",
+          "title": "Google WeatherNext 2 forecast, operational, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.75,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext3-forecast-15-day-0-1-degree-virtual",
+          "title": "Google WeatherNext 3 forecast, 15 day, 0.1 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext3-forecast-15-day-0-05-degree-virtual",
+          "title": "Google WeatherNext 3 forecast, 15 day, 0.05 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.95,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext3-forecast-48-hour-0-1-degree-virtual",
+          "title": "Google WeatherNext 3 forecast, 48 hour, 0.1 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-weathernext3-forecast-48-hour-0-05-degree-virtual",
+          "title": "Google WeatherNext 3 forecast, 48 hour, 0.05 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.95,
+            90.0
+          ]
+        },
+        {
+          "id": "dwd-icon-eu-forecast-5-day",
+          "title": "DWD ICON-EU forecast, 5 day",
+          "bbox": [
+            -23.5,
+            29.5,
+            62.5,
+            70.5
+          ]
+        },
+        {
+          "id": "dwd-icon-eu-forecast-5-day-icosahedral",
+          "title": "DWD ICON-EU forecast, 5 day, icosahedral",
+          "bbox": [
+            -25.4511,
+            24.8635,
+            63.9793,
+            71.6417
+          ]
+        },
+        {
+          "id": "nasa-imerg-analysis-early",
+          "title": "NASA IMERG analysis, early",
+          "bbox": [
+            -179.95,
+            -89.95,
+            179.95,
+            89.95
+          ]
+        },
+        {
+          "id": "nasa-imerg-analysis-late",
+          "title": "NASA IMERG analysis, late",
+          "bbox": [
+            -179.95,
+            -89.95,
+            179.95,
+            89.95
+          ]
+        },
+        {
+          "id": "ucsb-chc-chirps-analysis-final",
+          "title": "UCSB CHC CHIRPS analysis, final",
+          "bbox": [
+            -179.975,
+            -59.975,
+            179.975,
+            59.975
+          ]
+        },
+        {
+          "id": "ucsb-chc-chirps-analysis-preliminary",
+          "title": "UCSB CHC CHIRPS analysis, preliminary",
+          "bbox": [
+            -179.975,
+            -59.975,
+            179.975,
+            59.975
+          ]
+        },
+        {
+          "id": "eccc-hrdps-forecast",
+          "title": "ECCC HRDPS forecast",
+          "bbox": [
+            -152.7307,
+            27.2846,
+            -40.7086,
+            70.6115
+          ]
+        }
+      ]
+    },
+    {
       "id": "east-hampton-catalog",
       "collection_count": 38,
       "collections": [
@@ -74377,20 +74873,20 @@
           "id": "county_boundaries",
           "title": "County Boundaries",
           "bbox": [
-            -125.1843,
-            41.9146,
-            -116.2119,
-            48.9737
+            -124.8609,
+            41.9921,
+            -116.4631,
+            49.0024
           ]
         },
         {
           "id": "county_lines",
           "title": "County Lines",
           "bbox": [
-            -125.1843,
-            41.9146,
-            -116.2119,
-            48.9737
+            -124.8609,
+            41.9921,
+            -116.4631,
+            49.0024
           ]
         },
         {
@@ -75127,10 +75623,10 @@
           "id": "wildland_urban_interface",
           "title": "Oregon Wildland Urban Interface",
           "bbox": [
-            -179.7097,
-            40.2107,
-            178.7037,
-            43.1191
+            -124.7624,
+            41.9215,
+            -116.74,
+            46.2142
           ]
         },
         {
