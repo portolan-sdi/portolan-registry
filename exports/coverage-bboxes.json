@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-04T02:01:57.990139+00:00",
+  "generated": "2026-12-04T14:21:30.806494+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-04T02:01:57.990139+00:00",
+  "registry_generated": "2026-12-04T14:21:30.806494+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -29790,16 +29790,6 @@
           ]
         },
         {
-          "id": "demografia/d/mnp_defunciones_menores_1_por_edad_y_sexo",
-          "title": "Defunciones de residentes menores de 24 horas de edad por edad y sexo. Municipios",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
           "id": "demografia/d/mnp_defunciones_por_edad_y_sexo",
           "title": "Defunciones de residentes por edad y sexo. Municipios",
           "bbox": [
@@ -29812,6 +29802,16 @@
         {
           "id": "demografia/d/mnp_defunciones_por_estado_civil_y_sexo",
           "title": "Defunciones de residentes por estado civil y sexo. Municipios",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "demografia/d/mnp_defunciones_menores_1_por_edad_y_sexo",
+          "title": "Defunciones de residentes menores de 24 horas de edad por edad y sexo. Municipios",
           "bbox": [
             -180.0,
             -90.0,
@@ -62879,7 +62879,7 @@
           "id": "n_code_grid_10_arc_minute",
           "title": "MaineDMR 10 Arc-Minute N-Code Grid",
           "bbox": [
-            -71.8333,
+            -71.8334,
             39.3333,
             -63.0,
             45.8333
@@ -63339,10 +63339,10 @@
           "id": "bedrock_500k_generalized_simplified",
           "title": "Maine Bedrock Geology 500K Generalized Geology Simplified",
           "bbox": [
-            -73.4685,
+            -73.4686,
             42.3211,
             -66.7847,
-            47.7387
+            47.76
           ]
         },
         {
@@ -63749,10 +63749,10 @@
           "id": "snow_survey_data",
           "title": "Maine Snow Survey Data",
           "bbox": [
-            -72.67,
-            42.7462,
-            -64.82,
-            48.466
+            -72.3248,
+            42.783,
+            -65.0199,
+            48.52
           ]
         },
         {
@@ -64039,8 +64039,8 @@
           "id": "egad_sample_points",
           "title": "EGAD Sample Points",
           "bbox": [
-            -73.3934,
-            41.2953,
+            -73.0887,
+            41.5439,
             -66.9461,
             47.3595
           ]
@@ -64059,8 +64059,8 @@
           "id": "egad_sites",
           "title": "EGAD Sites, All Types",
           "bbox": [
-            -73.3948,
-            41.2945,
+            -73.0887,
+            41.5439,
             -66.9461,
             47.3595
           ]
@@ -64390,7 +64390,7 @@
           "title": "PFAS Groundwater Results",
           "bbox": [
             -71.0967,
-            43.1415,
+            43.1205,
             -66.9135,
             47.258
           ]
@@ -92449,10 +92449,10 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -123.1585,
+            -123.6912,
             31.0885,
             -71.0217,
-            46.4535
+            47.8311
           ]
         },
         {
@@ -92480,7 +92480,7 @@
           "title": "Fire perimeters since 2016",
           "bbox": [
             144.6581,
-            0.0,
+            13.2736,
             180.0,
             69.8938
           ]
@@ -92490,8 +92490,8 @@
           "title": "Fire perimeters since 2016",
           "bbox": [
             -180.0,
-            0.0,
-            -0.0,
+            13.2736,
+            -64.6762,
             69.8938
           ]
         },
