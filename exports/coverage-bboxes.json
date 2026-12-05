@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-04T14:21:30.806494+00:00",
+  "generated": "2026-12-05T15:15:05.169400+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-04T14:21:30.806494+00:00",
+  "registry_generated": "2026-12-05T15:15:05.169400+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -103,7 +103,7 @@
           "id": "elektromobilitaet-und-sharing/sharing-stationen",
           "title": "Sharing-Stationen Baden-W\u00fcrttemberg",
           "bbox": [
-            3.4936,
+            3.4937,
             45.8261,
             14.3238,
             54.4814
@@ -240,8 +240,8 @@
           ]
         },
         {
-          "id": "verwaltungsgrenzen/regierungsbezirke",
-          "title": "ALKIS-Regierungsbezirke",
+          "id": "verwaltungsgrenzen/regionen",
+          "title": "ALKIS-Regionen",
           "bbox": [
             7.5118,
             47.5324,
@@ -250,8 +250,8 @@
           ]
         },
         {
-          "id": "verwaltungsgrenzen/regionen",
-          "title": "ALKIS-Regionen",
+          "id": "verwaltungsgrenzen/regierungsbezirke",
+          "title": "ALKIS-Regierungsbezirke",
           "bbox": [
             7.5118,
             47.5324,
@@ -51083,10 +51083,10 @@
           "id": "ftw-s2-2019",
           "title": "FTW Global \u2014 Field Boundaries 2019 (GeoParquet)",
           "bbox": [
-            -175.352,
-            -46.8353,
-            179.8118,
-            65.8206
+            -176.6246,
+            -55.2687,
+            179.6016,
+            79.263
           ]
         },
         {
@@ -51173,10 +51173,10 @@
           "id": "ftw-raster-2019",
           "title": "FTW Global \u2014 Field & Boundary Probabilities 2019 (COG)",
           "bbox": [
-            -176.0391,
-            -46.9542,
+            -179.9342,
+            -55.9457,
             179.8203,
-            65.8216
+            79.2692
           ]
         },
         {
@@ -51937,7 +51937,7 @@
     },
     {
       "id": "global-data",
-      "collection_count": 288,
+      "collection_count": 289,
       "collections": [
         {
           "id": "confidence",
@@ -52073,10 +52073,10 @@
           "id": "ftw-s2-2019",
           "title": "FTW Global \u2014 Field Boundaries 2019 (GeoParquet)",
           "bbox": [
-            -175.352,
-            -46.8353,
-            179.8118,
-            65.8206
+            -176.6246,
+            -55.2687,
+            179.6016,
+            79.263
           ]
         },
         {
@@ -52163,10 +52163,10 @@
           "id": "ftw-raster-2019",
           "title": "FTW Global \u2014 Field & Boundary Probabilities 2019 (COG)",
           "bbox": [
-            -176.0391,
-            -46.9542,
+            -179.9342,
+            -55.9457,
             179.8203,
-            65.8216
+            79.2692
           ]
         },
         {
@@ -52230,8 +52230,18 @@
           ]
         },
         {
+          "id": "chips",
+          "title": "All chips: every benchmark chip across the collections",
+          "bbox": [
+            -102.4039,
+            -38.9261,
+            145.6675,
+            67.7099
+          ]
+        },
+        {
           "id": "ai4sf_ml_2021",
-          "title": "Cambodia/Vietnam (AI4SF) with splits \u2014 2021",
+          "title": "Cambodia/Vietnam (AI4SF) \u2014 2021",
           "bbox": [
             102.9025,
             9.6422,
@@ -52651,7 +52661,7 @@
         },
         {
           "id": "cz_2019",
-          "title": "Czech \u2014 2019",
+          "title": "Czechia \u2014 2019",
           "bbox": [
             12.1185,
             48.5748,
@@ -52661,7 +52671,7 @@
         },
         {
           "id": "cz_2020",
-          "title": "Czech \u2014 2020",
+          "title": "Czechia \u2014 2020",
           "bbox": [
             12.1038,
             48.5748,
@@ -52671,7 +52681,7 @@
         },
         {
           "id": "cz_2021",
-          "title": "Czech \u2014 2021",
+          "title": "Czechia \u2014 2021",
           "bbox": [
             12.1038,
             48.5748,
@@ -52681,7 +52691,7 @@
         },
         {
           "id": "cz_2022",
-          "title": "Czech \u2014 2022",
+          "title": "Czechia \u2014 2022",
           "bbox": [
             12.1038,
             48.5748,
@@ -52691,7 +52701,7 @@
         },
         {
           "id": "cz_2023",
-          "title": "Czech \u2014 2023",
+          "title": "Czechia \u2014 2023",
           "bbox": [
             12.1038,
             48.5525,
@@ -52701,7 +52711,7 @@
         },
         {
           "id": "cz_2024",
-          "title": "Czech \u2014 2024",
+          "title": "Czechia \u2014 2024",
           "bbox": [
             12.1039,
             48.5525,
@@ -52711,7 +52721,7 @@
         },
         {
           "id": "cz_2025",
-          "title": "Czech \u2014 2025",
+          "title": "Czechia \u2014 2025",
           "bbox": [
             12.1039,
             48.5748,
@@ -52851,7 +52861,7 @@
         },
         {
           "id": "ec_lt_2021",
-          "title": "Lithuania - Eurocrops 2021 \u2014 2021",
+          "title": "Lithuania (EuroCrops) \u2014 2021",
           "bbox": [
             21.0791,
             53.9065,
@@ -52941,7 +52951,7 @@
         },
         {
           "id": "es_2025",
-          "title": "Spain \u2014 2025",
+          "title": "Spain, wall to wall \u2014 2025",
           "bbox": [
             -18.1455,
             27.6599,
@@ -52951,7 +52961,7 @@
         },
         {
           "id": "es_po_2025",
-          "title": "Spain \u2014 2025",
+          "title": "Spain, presence only \u2014 2025",
           "bbox": [
             -7.4977,
             36.0126,
@@ -52961,7 +52971,7 @@
         },
         {
           "id": "es_cat_2024",
-          "title": "Catalonia \u2014 2024",
+          "title": "Spain, Catalonia \u2014 2024",
           "bbox": [
             0.2006,
             40.5241,
@@ -52971,7 +52981,7 @@
         },
         {
           "id": "es_cm_2024",
-          "title": "Spain Castilla-La Mancha \u2014 2024",
+          "title": "Spain, Castilla-La Mancha \u2014 2024",
           "bbox": [
             -5.4061,
             38.0221,
@@ -52981,7 +52991,7 @@
         },
         {
           "id": "es_ib_2024",
-          "title": "Spain Balearic Islands \u2014 2024",
+          "title": "Spain, Balearic Islands \u2014 2024",
           "bbox": [
             1.2143,
             38.641,
@@ -52991,7 +53001,7 @@
         },
         {
           "id": "es_vc_2024",
-          "title": "Spain Valencia \u2014 2024",
+          "title": "Spain, Valencian Community \u2014 2024",
           "bbox": [
             -1.5259,
             37.8438,
@@ -53254,7 +53264,7 @@
           "title": "Croatia \u2014 2024",
           "bbox": [
             13.4935,
-            42.4079,
+            42.4077,
             19.4464,
             46.5355
           ]
@@ -53291,7 +53301,7 @@
         },
         {
           "id": "in_10k_ml_2020",
-          "title": "India 10k with splits \u2014 2020",
+          "title": "India 10k \u2014 2020",
           "bbox": [
             68.797,
             9.2486,
@@ -53731,7 +53741,7 @@
         },
         {
           "id": "rw_rwanda_ml_2021",
-          "title": "Rwanda with splits \u2014 2021",
+          "title": "Rwanda \u2014 2021",
           "bbox": [
             30.292,
             -1.5901,
@@ -54021,7 +54031,7 @@
         },
         {
           "id": "za_fusion_ml_2017",
-          "title": "South Africa (Fusion) with splits \u2014 2017",
+          "title": "South Africa (Fusion) \u2014 2017",
           "bbox": [
             20.5215,
             -34.3992,
@@ -70835,7 +70845,7 @@
           "id": "detections",
           "title": "Active Fire Detections (MODIS and VIIRS)",
           "bbox": [
-            -179.995,
+            -179.9999,
             -89.6907,
             179.9988,
             87.4687
@@ -78030,7 +78040,7 @@
             -75.2739,
             39.8912,
             -74.9589,
-            40.1329
+            40.1354
           ]
         },
         {
@@ -92452,7 +92462,7 @@
             -123.6912,
             31.0885,
             -71.0217,
-            47.8311
+            46.1893
           ]
         },
         {
