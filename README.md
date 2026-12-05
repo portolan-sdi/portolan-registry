@@ -4,7 +4,7 @@
 
 The Portolan registry brings independently hosted [Portolan](https://github.com/portolan-sdi/portolan-spec) catalogs into one searchable network. Catalog owners keep their data in their own storage. Submit your Portolan catalog to help other users find and search it.
 
-**[Browse registered catalogs](https://www.portolan-sdi.org/registry)**, use the [registry plugin](https://plugins.qgis.org/plugins/portolan_registry_qgis/) for Quantum Geographic Information System (QGIS), or [download catalog metadata](https://registry.portolan-sdi.org/) for your own tools.
+**[Browse registered catalogs](https://www.portolan-sdi.org/registry)**, use the [registry plugin](https://plugins.qgis.org/plugins/portolan_registry_qgis/) for QGIS, or [download catalog metadata](https://registry.portolan-sdi.org/) for your own tools.
 
 ## Quickstart
 
