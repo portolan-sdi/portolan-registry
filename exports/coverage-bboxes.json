@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-05T15:15:05.169400+00:00",
+  "generated": "2026-12-06T15:17:13.440435+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-05T15:15:05.169400+00:00",
+  "registry_generated": "2026-12-06T15:17:13.440435+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -240,8 +240,8 @@
           ]
         },
         {
-          "id": "verwaltungsgrenzen/regionen",
-          "title": "ALKIS-Regionen",
+          "id": "verwaltungsgrenzen/regierungsbezirke",
+          "title": "ALKIS-Regierungsbezirke",
           "bbox": [
             7.5118,
             47.5324,
@@ -250,8 +250,8 @@
           ]
         },
         {
-          "id": "verwaltungsgrenzen/regierungsbezirke",
-          "title": "ALKIS-Regierungsbezirke",
+          "id": "verwaltungsgrenzen/regionen",
+          "title": "ALKIS-Regionen",
           "bbox": [
             7.5118,
             47.5324,
@@ -37430,26 +37430,6 @@
           ]
         },
         {
-          "id": "energia/consumo-de-energia-electrica-por-sectores-economicos",
-          "title": "Consumo de energ\u00eda el\u00e9ctrica por sectores econ\u00f3micos",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
-          "id": "energia/consumo-de-energia-electrica-por-usos",
-          "title": "Consumo de energ\u00eda el\u00e9ctrica por usos",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
           "id": "energia/consumo-final-de-energia-electrica-por-sectores",
           "title": "Consumo final de energ\u00eda el\u00e9ctrica por sectores",
           "bbox": [
@@ -37472,6 +37452,26 @@
         {
           "id": "energia/registro_certificados_eficiencia_energetica",
           "title": "Registro de Certificados de Eficiencia Energ\u00e9tica de Edificios",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "energia/consumo-de-energia-electrica-por-sectores-economicos",
+          "title": "Consumo de energ\u00eda el\u00e9ctrica por sectores econ\u00f3micos",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "energia/consumo-de-energia-electrica-por-usos",
+          "title": "Consumo de energ\u00eda el\u00e9ctrica por usos",
           "bbox": [
             -180.0,
             -90.0,
@@ -49718,7 +49718,7 @@
             -180.0,
             -85.0511,
             180.0,
-            83.6651
+            83.6725
           ]
         },
         {
@@ -49748,7 +49748,7 @@
             -180.0,
             -85.0511,
             180.0,
-            83.6651
+            83.6725
           ]
         },
         {
@@ -68061,7 +68061,7 @@
     },
     {
       "id": "miroir-opendata-grenoble",
-      "collection_count": 167,
+      "collection_count": 168,
       "collections": [
         {
           "id": "acteurs-du-social",
@@ -69731,6 +69731,16 @@
             1.0,
             7.1856,
             49.2314
+          ]
+        },
+        {
+          "id": "topographie-sol",
+          "title": "Topographie Sol du territoire grenoblois \u2014 points (symboles, points, textes)",
+          "bbox": [
+            5.5117,
+            45.0169,
+            5.799,
+            45.2334
           ]
         }
       ]
@@ -73789,10 +73799,10 @@
           "id": "certified_business_enterprises",
           "title": "NYSDOT Certified Business Enterprises",
           "bbox": [
-            -124.7579,
-            15.1728,
-            -61.5551,
-            53.2349
+            -118.4568,
+            18.4338,
+            -66.5495,
+            47.9504
           ]
         },
         {
@@ -73829,10 +73839,10 @@
           "id": "dot_material_suppliers",
           "title": "NYSDOT Material Suppliers",
           "bbox": [
-            -103.2396,
-            32.0304,
-            -56.1282,
-            49.9502
+            -97.1191,
+            32.5558,
+            -61.4187,
+            45.6337
           ]
         },
         {
@@ -74029,10 +74039,10 @@
           "id": "petroleum_bulk_storage",
           "title": "Petroleum Bulk Storage Facility",
           "bbox": [
-            -84.1029,
-            0.0,
-            -71.705,
-            44.9732
+            -79.7474,
+            40.5078,
+            -71.9086,
+            45.0095
           ]
         },
         {
@@ -92459,7 +92469,7 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -123.6912,
+            -123.1585,
             31.0885,
             -71.0217,
             46.1893
