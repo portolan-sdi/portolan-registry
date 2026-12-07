@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-06T15:17:13.440435+00:00",
+  "generated": "2026-12-07T18:32:39.173790+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-06T15:17:13.440435+00:00",
+  "registry_generated": "2026-12-07T18:32:39.173790+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -5907,10 +5907,20 @@
           "id": "congress_districts_and_membership_2024_2026",
           "title": "CA Congress Districts and Membership 2024-2026",
           "bbox": [
-            -76.8911,
-            -34.7455,
-            177.1167,
-            46.5129
+            144.5634,
+            -14.6018,
+            180.0,
+            71.4398
+          ]
+        },
+        {
+          "id": "congress_districts_and_membership_2024_2026",
+          "title": "CA Congress Districts and Membership 2024-2026",
+          "bbox": [
+            -180.0,
+            -14.6018,
+            -64.5126,
+            71.4398
           ]
         },
         {
@@ -6077,10 +6087,10 @@
           "id": "groundfish_recreational_boundaries_r7_cdfw",
           "title": "Groundfish Recreational Boundaries - R7 - CDFW [ds3143]",
           "bbox": [
-            -129.0147,
-            30.2817,
-            -116.6957,
-            42.2778
+            -129.0148,
+            30.5421,
+            -117.0933,
+            42.0
           ]
         },
         {
@@ -6367,10 +6377,10 @@
           "id": "cdtfa_offices",
           "title": "CDTFA Offices",
           "bbox": [
-            -123.1617,
-            25.6999,
+            -122.7108,
+            29.7813,
             -73.9737,
-            49.1243
+            41.8837
           ]
         },
         {
@@ -6907,20 +6917,20 @@
           "id": "transit_routes",
           "title": "California Transit Routes",
           "bbox": [
-            -125.3923,
-            14.7009,
-            -68.1463,
-            54.6464
+            -124.4981,
+            18.7812,
+            -68.8107,
+            53.5888
           ]
         },
         {
           "id": "transit_stops",
           "title": "California Transit Stops",
           "bbox": [
-            -125.4942,
-            14.597,
-            -67.3788,
-            55.8073
+            -124.4976,
+            18.89,
+            -68.7992,
+            54.774
           ]
         },
         {
@@ -7147,10 +7157,10 @@
           "id": "accredited_laboratories",
           "title": "Accredited Laboratories",
           "bbox": [
-            -124.9188,
-            25.0241,
-            -70.8775,
-            51.4949
+            -124.2025,
+            28.4991,
+            -70.8774,
+            48.6551
           ]
         },
         {
@@ -7547,10 +7557,20 @@
           "id": "annualized_earthquake_loss_ael_by_state",
           "title": "Annualized Earthquake Loss (AEL) by State",
           "bbox": [
-            -160.1904,
-            10.4336,
-            167.3359,
-            56.5808
+            172.4447,
+            17.6729,
+            180.0,
+            71.3904
+          ]
+        },
+        {
+          "id": "annualized_earthquake_loss_ael_by_state",
+          "title": "Annualized Earthquake Loss (AEL) by State",
+          "bbox": [
+            -180.0,
+            17.6729,
+            -64.5648,
+            71.3904
           ]
         },
         {
@@ -7677,10 +7697,10 @@
           "id": "preferred_slip_rate_values_from_geologic_deforma",
           "title": "Map Sheet 48 (2025 update) - Preferred Slip Rate Values on Major Faults in California",
           "bbox": [
-            -127.214,
-            29.8108,
-            -100.5217,
-            48.8301
+            -126.3812,
+            30.3523,
+            -102.9172,
+            48.9921
           ]
         },
         {
@@ -7758,7 +7778,7 @@
           "title": "Setting",
           "bbox": [
             -124.1987,
-            33.5807,
+            33.5805,
             -117.3948,
             40.6787
           ]
@@ -8117,10 +8137,10 @@
           "id": "commercial_fishing_blocks_r7_cdfw",
           "title": "Commercial Fishing Blocks - R7 - CDFW [ds3204]",
           "bbox": [
-            -179.6737,
-            3.9358,
-            -74.9892,
-            51.2523
+            -158.9691,
+            30.542,
+            -116.8333,
+            56.5597
           ]
         },
         {
@@ -8618,9 +8638,9 @@
           "title": "Offshore Commercial Fishing Blocks - Pre Jan 1, 2025 - R7 - CDFW [ds3148]",
           "bbox": [
             -129.0142,
-            30.8548,
-            -116.6996,
-            42.2779
+            31.1329,
+            -117.097,
+            42.0
           ]
         },
         {
@@ -8757,10 +8777,10 @@
           "id": "risk_assessment_and_mitigation_program_ramp_fish",
           "title": "Risk Assessment and Mitigation Program (RAMP) Fishing Zones - R7 - CDFW [ds3120]",
           "bbox": [
-            -129.0112,
-            34.1628,
+            -129.0113,
+            34.45,
             -120.4709,
-            42.3193
+            42.0
           ]
         },
         {
@@ -9287,10 +9307,10 @@
           "id": "vegetation_maps",
           "title": "Vegetation - Alameda and Contra Costa County [ds3206]",
           "bbox": [
-            -124.4604,
-            32.5333,
-            -114.1286,
-            42.0035
+            -124.4384,
+            32.5343,
+            -114.1312,
+            42.0033
           ]
         },
         {
@@ -9497,9 +9517,9 @@
           "id": "state_lands_commission_leases",
           "title": "CA State Lands Commission Leases",
           "bbox": [
-            -124.3936,
-            0.9999,
-            -0.9999,
+            -124.3937,
+            32.5399,
+            -114.1373,
             41.9439
           ]
         },
@@ -9679,7 +9699,7 @@
           "bbox": [
             -124.2023,
             32.6226,
-            121.0923,
+            -114.5948,
             41.9302
           ]
         },
@@ -9697,9 +9717,9 @@
           "id": "dgs_structures",
           "title": "Structure",
           "bbox": [
-            -124.282,
+            -124.2821,
             32.5434,
-            123.5912,
+            -114.5357,
             41.9938
           ]
         },
@@ -9707,10 +9727,10 @@
           "id": "envirostor_cleanup_sites",
           "title": "cleanupsites",
           "bbox": [
-            -124.3908,
-            -0.0001,
-            27.1355,
-            45.0313
+            -124.3909,
+            32.5356,
+            -114.1671,
+            43.0149
           ]
         },
         {
@@ -9718,8 +9738,8 @@
           "title": "hazardouswastesites",
           "bbox": [
             -124.2378,
-            -0.0001,
-            0.0001,
+            32.6006,
+            -114.4924,
             41.7717
           ]
         },
@@ -9728,8 +9748,8 @@
           "title": "ICEsites",
           "bbox": [
             -124.1593,
-            -0.0001,
-            0.0001,
+            32.6591,
+            -115.6546,
             40.5926
           ]
         },
@@ -9807,20 +9827,20 @@
           "id": "hazardous_waste_tracking_system_active_facilitie",
           "title": "Hazardous Waste Tracking System - Active Facilities",
           "bbox": [
-            -32.6394,
-            -29.4476,
-            167.9014,
-            36.3009
+            -124.273,
+            32.5437,
+            -114.14,
+            41.9987
           ]
         },
         {
           "id": "hazardous_waste_tracking_system_active_transport",
           "title": "Hazardous Waste Tracking System - Active Transporters",
           "bbox": [
-            -124.9021,
-            24.9475,
-            -70.5058,
-            51.4948
+            -124.1969,
+            26.0771,
+            -70.8839,
+            49.4759
           ]
         },
         {
@@ -10108,7 +10128,7 @@
           "title": "Structures",
           "bbox": [
             -124.2613,
-            32.4428,
+            32.4497,
             -113.917,
             41.9899
           ]
@@ -54076,7 +54096,7 @@
             2.531,
             50.6742,
             5.9327,
-            51.5049
+            51.5051
           ]
         },
         {
@@ -54223,10 +54243,10 @@
           "id": "de_nds",
           "title": "Crop Fields for Lower Saxony / Bremen / Hamburg, Germany",
           "bbox": [
-            6.6071,
-            51.2798,
-            11.6519,
-            53.9089
+            6.6688,
+            51.3041,
+            11.5982,
+            53.9317
           ]
         },
         {
@@ -54393,10 +54413,10 @@
           "id": "es_an",
           "title": "Spain Andalusia Crop fields",
           "bbox": [
-            -7.5904,
-            35.9583,
-            -1.6048,
-            38.7385
+            -7.5217,
+            36.0121,
+            -1.6304,
+            38.7289
           ]
         },
         {
@@ -54563,10 +54583,10 @@
           "id": "hr",
           "title": "Croatian Field Boundaries",
           "bbox": [
-            13.438,
-            42.3895,
-            19.5168,
-            46.5355
+            13.4935,
+            42.4075,
+            19.4471,
+            46.5397
           ]
         },
         {
@@ -56466,7 +56486,7 @@
             2.531,
             50.6742,
             5.9327,
-            51.5049
+            51.5051
           ]
         },
         {
@@ -56613,10 +56633,10 @@
           "id": "de_nds",
           "title": "Crop Fields for Lower Saxony / Bremen / Hamburg, Germany",
           "bbox": [
-            6.6071,
-            51.2798,
-            11.6519,
-            53.9089
+            6.6688,
+            51.3041,
+            11.5982,
+            53.9317
           ]
         },
         {
@@ -56783,10 +56803,10 @@
           "id": "es_an",
           "title": "Spain Andalusia Crop fields",
           "bbox": [
-            -7.5904,
-            35.9583,
-            -1.6048,
-            38.7385
+            -7.5217,
+            36.0121,
+            -1.6304,
+            38.7289
           ]
         },
         {
@@ -56953,10 +56973,10 @@
           "id": "hr",
           "title": "Croatian Field Boundaries",
           "bbox": [
-            13.438,
-            42.3895,
-            19.5168,
-            46.5355
+            13.4935,
+            42.4075,
+            19.4471,
+            46.5397
           ]
         },
         {
@@ -75852,7 +75872,7 @@
             172.4362,
             14.5358,
             180.0,
-            83.0996
+            83.0866
           ]
         },
         {
@@ -75862,7 +75882,7 @@
             -180.0,
             14.5358,
             -52.6375,
-            83.0996
+            83.0866
           ]
         },
         {
@@ -92472,7 +92492,7 @@
             -123.1585,
             31.0885,
             -71.0217,
-            46.1893
+            46.1723
           ]
         },
         {
