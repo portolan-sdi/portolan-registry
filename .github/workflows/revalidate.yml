@@ -1,8 +1,16 @@
 name: Scheduled Re-validation
 
+# The only scheduled export. It also carries the entries merged since the
+# last run, so one export pull request reaches main each day.
 on:
   schedule:
-    - cron: '0 6 * * *'  # Daily at 6 AM UTC
+    # 22:07 UTC. GitHub starts this schedule late: from 0.3 to 19 hours, with
+    # a median of 7 hours, from 28 September to 7 December 2026. The export
+    # pull request then usually merges between 03:00 and 09:30 UTC. In
+    # October and November 2026, 5 of 43 pull requests by people merged in
+    # that window. Most runs start after midnight, so the Monday validation
+    # email comes from the Sunday schedule.
+    - cron: '7 22 * * *'
   workflow_dispatch:
 
 permissions:

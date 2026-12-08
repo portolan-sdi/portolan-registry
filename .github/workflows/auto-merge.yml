@@ -155,7 +155,8 @@ jobs:
 
       # An app token, not GITHUB_TOKEN. GitHub attributes the merge to whoever
       # enabled auto-merge, and a push made as GITHUB_TOKEN starts no
-      # workflow. Publish and Refresh Site Cache listen for that push.
+      # workflow. Publish Registry Site and Refresh Site Cache listen for
+      # that push.
       - name: Create merge token
         if: >
           steps.pr.outputs.decision == 'merge' ||
