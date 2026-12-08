@@ -4,16 +4,56 @@ from pathlib import Path
 import yaml
 
 UPSTREAM_REPOSITORY_GUARD = "github.repository == 'portolan-sdi/portolan-registry'"
+SYNCED_FROM_OPS = re.compile(r"synced from portolan-sdi/portolan-ops", re.IGNORECASE)
+
+
+def synced_from_ops(text: str) -> bool:
+    """Return True when the leading comment block marks the file as synced from ops."""
+    header = []
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            break
+        header.append(line)
+    return bool(SYNCED_FROM_OPS.search("\n".join(header)))
+
+
+def scheduled_workflows() -> list[tuple[Path, dict]]:
+    """Return the scheduled workflows that this repo owns.
+
+    portolan-ops owns the synced workflows, and each sync overwrites them.
+    A contract on their content belongs in ops, or each sync pull request fails.
+    """
+    found = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        text = path.read_text()
+        if synced_from_ops(text):
+            continue
+        workflow = yaml.safe_load(text)
+        # PyYAML resolves an unquoted `on` key to True.
+        triggers = workflow.get("on", workflow.get(True, ()))
+        if "schedule" in triggers:
+            found.append((path, workflow))
+    return found
+
+
+def test_synced_from_ops_reads_the_header_only():
+    assert synced_from_ops(
+        "# Thin caller — synced from portolan-sdi/portolan-ops (ci/links.yml).\nname: Links\n"
+    )
+    assert not synced_from_ops(
+        "name: Links\n# Thin caller — synced from portolan-sdi/portolan-ops.\n"
+    )
+    assert not synced_from_ops("# Registry workflow.\nname: Revalidate\n")
+
+
+def test_scheduled_job_check_covers_the_registry_workflows():
+    # Guard against a header match that skips every workflow.
+    names = {path.name for path, _ in scheduled_workflows()}
+    assert {"catalog-index.yml", "ci.yml", "revalidate.yml"} <= names
 
 
 def test_scheduled_jobs_require_the_upstream_repository():
-    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
-        workflow = yaml.safe_load(path.read_text())
-        # PyYAML resolves an unquoted `on` key to True.
-        triggers = workflow.get("on", workflow.get(True, ()))
-        if "schedule" not in triggers:
-            continue
-
+    for path, workflow in scheduled_workflows():
         for name, job in workflow["jobs"].items():
             condition = job.get("if", "").strip().removeprefix("${{").removesuffix("}}").strip()
             # Require the guard alone or conjoined with a parenthesized condition.
