@@ -101,8 +101,11 @@ def test_the_refresh_waits_for_the_cdn():
 
 
 def test_the_deploy_and_ci_build_the_same_site():
-    build = "uv run --frozen --group site scripts/build_site.py --out _site"
-    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+    for name, job, runner in (
+        ("pages.yml", "build", "uv run --frozen --group site"),
+        ("ci.yml", "site-build", "uv run --no-sync"),
+    ):
+        build = f"{runner} scripts/build_site.py --out _site"
         assert any(step.get("run") == build for step in _steps(name, job)), name
 
 
@@ -129,10 +132,11 @@ def test_ci_keeps_the_built_site():
 
 def test_the_contract_check_reads_the_base_branch():
     workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
-    job = workflow["jobs"]["contract"]
+    job = workflow["jobs"]["site-build"]
     checkout = job["steps"][0]
     assert checkout["with"]["fetch-depth"] == 0
-    assert '--base-ref "origin/$BASE_REF"' in job["steps"][-1]["run"]
+    contract = next(step for step in job["steps"] if step.get("name") == "Contract Version")
+    assert '--base-ref "origin/$BASE_REF"' in contract["run"]
     # A paths filter would leave a required check pending on most PRs.
     # PyYAML reads the `on` key as True.
     pull_request = workflow[True]["pull_request"] or {}
