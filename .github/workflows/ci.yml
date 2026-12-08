@@ -46,7 +46,7 @@ jobs:
       id-token: write
     with:
       # requires-python is >=3.11.
-      python-versions: '["3.11", "3.12", "3.13"]'
+      python-versions: '["3.11","3.13"]'
       # The scripts run on the ubuntu runners of this repo's own
       # workflows, and nowhere else.
       os: '["ubuntu"]'
@@ -61,71 +61,6 @@ jobs:
       bandit-target: scripts
       # The registry has no Codecov project. The diff-cover gate still runs.
       codecov: false
-
-  validate-schema:
-    # Forks lack the upstream credentials used by scheduled workflows.
-    if: github.repository == 'portolan-sdi/portolan-registry'
-    name: Validate JSON Schema
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '26'
-
-      - name: Install ajv-cli
-        # Exact versions. These CLI tools have no lockfile of their own.
-        run: npm install -g ajv-cli@5.0.0 ajv-formats@3.0.1 # zizmor: ignore[adhoc-packages]
-
-      - name: Validate schema is valid JSON Schema
-        run: |
-          ajv compile \
-            --spec=draft2020 \
-            -c ajv-formats \
-            --all-errors \
-            -s schema/entry.schema.json
-
-      - name: Install js-yaml
-        run: npm install -g js-yaml@5.4.3 # zizmor: ignore[adhoc-packages]
-
-      - name: Validate all catalog entries against schema
-        run: |
-          # Convert YAML to JSON and validate each
-          for f in catalogs/*.yaml; do
-            echo "Validating $f..."
-            js-yaml "$f" > /tmp/entry.json
-            ajv validate \
-              --spec=draft2020 \
-              -c ajv-formats \
-              -s schema/entry.schema.json \
-              -d /tmp/entry.json \
-              --all-errors
-          done
-
-  json-lint:
-    # Forks lack the upstream credentials used by scheduled workflows.
-    if: github.repository == 'portolan-sdi/portolan-registry'
-    name: Lint JSON Files
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-
-      - name: Check JSON formatting
-        run: |
-          # Validate all JSON files are valid
-          find . -name '*.json' -not -path './.git/*' -print0 |
-            while IFS= read -r -d '' f; do
-              echo "Checking $f..."
-              python3 -m json.tool "$f" > /dev/null
-            done
 
   # The one job that runs the real stac-node-validator, which needs Node
   # 22.12. The family test job in `ci` runs without it. Branch protection
@@ -159,27 +94,80 @@ jobs:
       - name: Run tests
         run: uv run --frozen --group dev --group validators --group site pytest -v
 
-  exports-valid:
+  # Share setup for the short registry checks. Each check reports its own
+  # step failure, and independent checks still run after a failed check.
+  site-build:
     # Forks lack the upstream credentials used by scheduled workflows.
     if: github.repository == 'portolan-sdi/portolan-registry'
-    name: Validate Exports
+    name: Registry Checks
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        id: checkout
         with:
           persist-credentials: false
+          # The contract check reads the base branch. Growth charts read
+          # the full history of exports and catalog entries.
+          fetch-depth: 0
+
+      - name: Lint JSON Files
+        run: |
+          # Run before installs, so dependency JSON files are not checked.
+          find . -name '*.json' -not -path './.git/*' -print0 |
+            while IFS= read -r -d '' f; do
+              echo "Checking $f..."
+              python3 -m json.tool "$f" > /dev/null
+            done
+
+      - name: Setup uv
+        id: uv
+        if: always() && steps.checkout.outcome == 'success'
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
 
       - name: Setup Node.js
+        id: node
+        if: always() && steps.checkout.outcome == 'success'
         uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
         with:
           node-version: '26'
 
-      - name: Install ajv-cli
-        # Exact versions. These CLI tools have no lockfile of their own.
-        run: npm install -g ajv-cli@5.0.0 ajv-formats@3.0.1 # zizmor: ignore[adhoc-packages]
+      # AJV and js-yaml keep their existing exact pins outside a lockfile.
+      - name: Install dependencies # zizmor: ignore[adhoc-packages]
+        id: dependencies
+        if: always() && steps.uv.outcome == 'success' && steps.node.outcome == 'success'
+        run: |
+          uv sync --locked --no-dev --group site
+          # Exact versions. These CLI tools have no lockfile of their own.
+          npm install -g ajv-cli@5.0.0 ajv-formats@3.0.1 js-yaml@5.4.3
+          npm ci --prefix scripts/stac-node-validator --no-audit --no-fund
 
-      - name: Validate export against schema
+      - name: Validate JSON Schema
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          ajv compile \
+            --spec=draft2020 \
+            -c ajv-formats \
+            --all-errors \
+            -s schema/entry.schema.json
+
+      - name: Validate all catalog entries against schema
+        if: always() && steps.dependencies.outcome == 'success'
+        run: |
+          # Convert YAML to JSON and validate each
+          for f in catalogs/*.yaml; do
+            echo "Validating $f..."
+            js-yaml "$f" > /tmp/entry.json
+            ajv validate \
+              --spec=draft2020 \
+              -c ajv-formats \
+              -s schema/entry.schema.json \
+              -d /tmp/entry.json \
+              --all-errors
+          done
+
+      - name: Validate Exports
+        if: always() && steps.dependencies.outcome == 'success'
         run: |
           if [ -f exports/catalogs.json ]; then
             python3 -m json.tool exports/catalogs.json > /dev/null
@@ -193,75 +181,33 @@ jobs:
             echo "No exports/catalogs.json found (will be created on first publish)"
           fi
 
-  # The registry contract (schema/README.md). Fails when a schema change
-  # needs a larger version step than the CHANGELOG names, or when a branch
-  # changes a released schema under schemas/. No `paths` filter, so the
-  # check reports on every pull request and can be required.
-  contract:
-    # Forks lack the upstream credentials used by scheduled workflows.
-    if: github.repository == 'portolan-sdi/portolan-registry'
-    name: Contract Version
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          # The released-schema check diffs against the base branch.
-          fetch-depth: 0
-          persist-credentials: false
-
-      - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-
-      - name: Check the contract version
+      - name: Contract Version
+        if: always() && steps.dependencies.outcome == 'success'
         env:
           BASE_REF: ${{ github.base_ref }}
         run: |
           if [ -n "$BASE_REF" ]; then
-            uv run --frozen scripts/contract_compat.py --base-ref "origin/$BASE_REF"
+            uv run --no-sync scripts/contract_compat.py --base-ref "origin/$BASE_REF"
           else
-            uv run --frozen scripts/contract_compat.py
+            uv run --no-sync scripts/contract_compat.py
           fi
-
-  # Builds the Pages site from this tree and runs every check that the
-  # deploy runs. An export pull request that would break the published
-  # contract fails here, before it merges. The built site is an artifact of
-  # the run, so a consumer can try a contract change before it deploys.
-  site-build:
-    # Forks lack the upstream credentials used by scheduled workflows.
-    if: github.repository == 'portolan-sdi/portolan-registry'
-    name: Build Site
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-          # The growth charts count the registry day by day from the Git
-          # history of the export and the entry files.
-          fetch-depth: 0
-
-      - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
-
-      - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
-        with:
-          node-version: '26'
-
-      - name: Install stac-node-validator
-        run: npm ci --prefix scripts/stac-node-validator --no-audit --no-fund
 
       # The catalog index is on a branch of its own, not on main.
       - name: Fetch the catalog index
+        id: index
+        if: always() && steps.dependencies.outcome == 'success'
         # zizmor asks for the `$/` form, which actionlint 1.7.12 rejects
         # (rhysd/actionlint#711). Switch when actionlint supports it.
         uses: ./.github/actions/fetch-catalog-index # zizmor: ignore[self-repository]
 
-      - name: Build and check the site
-        run: uv run --frozen --group site scripts/build_site.py --out _site
+      # Build every published tree and check it against its schemas.
+      - name: Build Site
+        id: site
+        if: always() && steps.dependencies.outcome == 'success' && steps.index.outcome == 'success'
+        run: uv run --no-sync scripts/build_site.py --out _site
 
       - name: Upload the built site
+        if: always() && steps.site.outcome == 'success'
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: registry-site

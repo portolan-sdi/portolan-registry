@@ -63,9 +63,31 @@ def test_scheduled_jobs_require_the_upstream_repository():
             ), f"{path}: {name} must require the upstream repository"
 
 
+def test_the_export_reaches_main_once_a_day():
+    """Each export merge puts every open pull request behind main, which
+    requires up-to-date branches. So one schedule proposes the export, and
+    no push or merge does. A person can still start each workflow."""
+    scheduled = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        workflow = yaml.safe_load(path.read_text())
+        steps = [step for job in workflow["jobs"].values() for step in job.get("steps", [])]
+        if not any("propose-export" in step.get("uses", "") for step in steps):
+            continue
+        # PyYAML reads the `on` key as True.
+        triggers = workflow[True]
+        assert "workflow_dispatch" in triggers, path.name
+        assert not {"push", "pull_request", "pull_request_target"} & set(triggers), path.name
+        scheduled.extend((path.name, entry["cron"]) for entry in triggers.get("schedule", []))
+    assert len(scheduled) == 1, scheduled
+    name, cron = scheduled[0]
+    assert name == "revalidate.yml"
+    minute, hour, *days = cron.split()
+    assert minute.isdigit() and hour.isdigit() and days == ["*", "*", "*"], cron
+
+
 def test_auto_merge_runs_as_the_app():
-    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish and
-    # Refresh Site Cache never run after it.
+    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish
+    # Registry Site and Refresh Site Cache never run after it.
     path = Path(".github/workflows/auto-merge.yml")
     workflow = yaml.safe_load(path.read_text())
     steps = workflow["jobs"]["auto-merge"]["steps"]
@@ -141,8 +163,11 @@ def test_the_refresh_waits_for_the_cdn():
 
 
 def test_the_deploy_and_ci_build_the_same_site():
-    build = "uv run --frozen --group site scripts/build_site.py --out _site"
-    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+    for name, job, runner in (
+        ("pages.yml", "build", "uv run --frozen --group site"),
+        ("ci.yml", "site-build", "uv run --no-sync"),
+    ):
+        build = f"{runner} scripts/build_site.py --out _site"
         assert any(step.get("run") == build for step in _steps(name, job)), name
 
 
@@ -169,10 +194,11 @@ def test_ci_keeps_the_built_site():
 
 def test_the_contract_check_reads_the_base_branch():
     workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
-    job = workflow["jobs"]["contract"]
+    job = workflow["jobs"]["site-build"]
     checkout = job["steps"][0]
     assert checkout["with"]["fetch-depth"] == 0
-    assert '--base-ref "origin/$BASE_REF"' in job["steps"][-1]["run"]
+    contract = next(step for step in job["steps"] if step.get("name") == "Contract Version")
+    assert '--base-ref "origin/$BASE_REF"' in contract["run"]
     # A paths filter would leave a required check pending on most PRs.
     # PyYAML reads the `on` key as True.
     pull_request = workflow[True]["pull_request"] or {}

@@ -27,3 +27,11 @@ Files between `ops-sync` markers are synced from [portolan-ops](https://github.c
 
 One canonical home per fact. If a value like a color, URL, or policy line exists in portolan-ops, link to it rather than copying it.
 <!-- ops-sync:end -->
+
+## Registry entry points
+
+Read [README.md](README.md) for submission methods and released registry
+exports. Read [schema/README.md](schema/README.md) before you change published
+contracts. For local validation, use the dependency groups and commands in
+[the CI workflow](.github/workflows/ci.yml). Registry metadata is not a complete
+inventory of item-asset bytes.

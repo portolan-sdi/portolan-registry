@@ -1,13 +1,13 @@
 name: Publish Catalog Export
 
+# The urgent export. Scheduled Re-validation publishes the export once a day
+# and carries each merged entry. A merge does not start this workflow: each
+# export merge puts every open pull request behind main, and main requires
+# up-to-date branches. Start it by hand when a catalog must appear before the
+# next scheduled run.
 on:
   workflow_dispatch:
   workflow_call:
-  push:
-    branches:
-      - main
-    paths:
-      - 'catalogs/*.yaml'
 
 permissions:
   contents: write
@@ -21,7 +21,7 @@ concurrency:
 
 jobs:
   publish:
-    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # The run crawls and mirrors every catalog with 4 workers. It took
     # about 30 minutes on 12 October 2026. epoch-forest-typology-2020
