@@ -18,6 +18,7 @@ from registry.history import (
     deprecated_since,
     entry_at,
     first_registered,
+    last_changed,
     url_at,
 )
 
@@ -81,6 +82,27 @@ def test_reports_the_oldest_add_after_a_later_edit(repo):
     git("add", "catalogs/example.yaml", cwd=repo)
     git("commit", "-q", "-m", "move example", cwd=repo)
     assert first_registered(entry).startswith("2026-03-04")
+
+
+def test_reads_the_newest_change(repo):
+    entry = repo / "catalogs" / "example.yaml"
+    assert last_changed(entry) == "2026-03-04T09:00:00+00:00"
+    entry.write_text("url: https://ex.org/moved/catalog.json\n")
+    git("add", "catalogs/example.yaml", cwd=repo)
+    subprocess.run(
+        ["git", "commit", "-q", "-m", "move example"],
+        cwd=repo,
+        check=True,
+        capture_output=True,
+        env={**os.environ, "GIT_COMMITTER_DATE": "2026-05-06T07:00:00+00:00"},
+    )
+    assert last_changed(entry) == "2026-05-06T07:00:00+00:00"
+
+
+def test_has_no_change_date_for_an_uncommitted_file(repo):
+    fresh = repo / "catalogs" / "unregistered.yaml"
+    fresh.write_text("url: https://ex.org/other/catalog.json\n")
+    assert last_changed(fresh) is None
 
 
 def test_returns_none_for_an_uncommitted_file(repo):
