@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-07T18:32:39.173790+00:00",
+  "generated": "2026-12-09T06:36:15.008799+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-07T18:32:39.173790+00:00",
+  "registry_generated": "2026-12-09T06:36:15.008799+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -52255,8 +52255,8 @@
           "bbox": [
             -102.4039,
             -38.9261,
-            145.6675,
-            67.7099
+            145.7658,
+            67.8946
           ]
         },
         {
@@ -92490,9 +92490,9 @@
           "title": "Active fire perimeters",
           "bbox": [
             -123.1585,
-            31.0885,
+            33.8765,
             -71.0217,
-            46.1723
+            48.6682
           ]
         },
         {
@@ -96801,10 +96801,10 @@
           "id": "salish_sea_basin_boundary",
           "title": "Salish Sea basin boundary",
           "bbox": [
-            -126.0941,
-            46.4987,
-            -120.6784,
-            51.4781
+            -125.9276,
+            46.6018,
+            -120.6856,
+            51.3948
           ]
         },
         {
@@ -96831,10 +96831,10 @@
           "id": "state_boundary_mask",
           "title": "WA State Boundary Mask",
           "bbox": [
-            -58.5503,
-            -75.1205,
-            177.5502,
-            -71.2799
+            -180.0,
+            -66.2259,
+            180.0,
+            85.0007
           ]
         },
         {
@@ -97461,10 +97461,10 @@
           "id": "geotech_data_aggregate_resource_sites",
           "title": "WSDOT - Geotech Data Aggregate Resource Sites",
           "bbox": [
-            -127.1492,
-            37.2892,
-            -110.2225,
-            50.5939
+            -124.6633,
+            43.6855,
+            -116.4724,
+            49.8403
           ]
         },
         {
@@ -98481,30 +98481,30 @@
           "id": "ecology_facilities_and_sites",
           "title": "Department of Ecology Facilities and Sites",
           "bbox": [
-            -128.2516,
-            -9.5895,
-            90.7819,
-            87.9257
+            -125.6301,
+            45.3919,
+            -116.3334,
+            49.5559
           ]
         },
         {
           "id": "ecology_facility_site_interactions",
           "title": "Department of Ecology Facility and Site Interactions",
           "bbox": [
-            -128.2516,
-            -9.5895,
-            90.7819,
-            87.9257
+            -125.6301,
+            45.3919,
+            -116.3334,
+            49.5559
           ]
         },
         {
           "id": "eim_monitoring_stations",
           "title": "Environmental Information Monitoring System (EIM) Monitoring Stations",
           "bbox": [
-            -126.2893,
-            23.4183,
-            -69.5904,
-            55.1978
+            -125.4713,
+            43.6141,
+            -115.5159,
+            49.358
           ]
         },
         {
@@ -98821,10 +98821,10 @@
           "id": "well_construction_reports",
           "title": "Well Construction Reports",
           "bbox": [
-            -133.3318,
-            24.3568,
-            42.223,
-            70.1931
+            -126.7288,
+            45.0513,
+            -116.9278,
+            49.9886
           ]
         },
         {
@@ -99001,10 +99001,10 @@
           "id": "quaternary_active_faults",
           "title": "Quaternary Active Faults",
           "bbox": [
-            -127.1155,
-            45.371,
-            -117.4775,
-            48.9752
+            -126.8446,
+            45.5284,
+            -117.6182,
+            48.9921
           ]
         },
         {
@@ -99281,10 +99281,10 @@
           "id": "channel_migration_potential",
           "title": "Pacific Northwest Channel Migration Potential (CHAMP)",
           "bbox": [
-            -125.0165,
-            42.5174,
-            -120.6718,
-            49.0191
+            -124.707,
+            42.5259,
+            -120.6919,
+            49.0024
           ]
         },
         {
@@ -99661,10 +99661,10 @@
           "id": "salvage_permits",
           "title": "Salvage Permits (Public Read)",
           "bbox": [
-            -83.5942,
-            15.7439,
-            173.4692,
-            55.9923
+            -124.6273,
+            45.5626,
+            -116.962,
+            48.9943
           ]
         },
         {
@@ -100031,10 +100031,10 @@
           "id": "rco_funded_projects",
           "title": "WA RCO Funded Projects",
           "bbox": [
-            -124.7751,
-            40.6656,
-            -110.5175,
-            48.9491
+            -124.7263,
+            44.5704,
+            -116.8579,
+            49.002
           ]
         },
         {
@@ -100261,10 +100261,10 @@
           "id": "winter_rec_temporary_closure",
           "title": "PARKS - Winter Rec Temporary Closure",
           "bbox": [
-            -121.97,
-            45.975,
-            -117.1573,
-            48.8102
+            -121.9706,
+            45.9716,
+            -117.0327,
+            48.8317
           ]
         },
         {
@@ -100571,10 +100571,10 @@
           "id": "general_land_use_2012",
           "title": "General Land Use Final Dataset",
           "bbox": [
-            -58.5503,
-            -75.1205,
-            177.5502,
-            -71.2799
+            -124.8491,
+            46.728,
+            -120.6547,
+            49.0025
           ]
         },
         {
@@ -100601,10 +100601,10 @@
           "id": "historic_property_inventory_points",
           "title": "HistoricPropertyInventory pnts",
           "bbox": [
-            -129.4918,
-            -9.5165,
-            141.4756,
-            87.4512
+            -125.9263,
+            45.559,
+            -115.5558,
+            49.3952
           ]
         },
         {
@@ -100741,10 +100741,10 @@
           "id": "long_term_care_residential_care",
           "title": "Long Term Care - Residential Care",
           "bbox": [
-            -124.4601,
-            31.4879,
-            -92.7738,
-            48.9534
+            -124.3844,
+            45.5803,
+            -117.0455,
+            48.9985
           ]
         },
         {
