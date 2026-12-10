@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-09T06:36:15.008799+00:00",
+  "generated": "2026-12-10T10:19:02.511871+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-09T06:36:15.008799+00:00",
+  "registry_generated": "2026-12-10T10:19:02.511871+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -47921,7 +47921,7 @@
     },
     {
       "id": "dynamical-org",
-      "collection_count": 49,
+      "collection_count": 51,
       "collections": [
         {
           "id": "noaa-gfs-analysis",
@@ -48236,6 +48236,26 @@
         {
           "id": "ecmwf-ifs-ens-forecast-46-day-6-hourly-1-5-degree",
           "title": "ECMWF IFS ENS forecast, 46 day, 6 hourly, 1.5 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            178.5,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-subs-forecast-46-day-daily-1-5-degree",
+          "title": "ECMWF IFS SUBS forecast, 46 day, daily, 1.5 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            178.5,
+            90.0
+          ]
+        },
+        {
+          "id": "ecmwf-ifs-subs-forecast-46-day-6-hourly-1-5-degree",
+          "title": "ECMWF IFS SUBS forecast, 46 day, 6 hourly, 1.5 degree",
           "bbox": [
             -180.0,
             -90.0,
@@ -54073,9 +54093,9 @@
           "id": "at",
           "title": "Field boundaries for Austria",
           "bbox": [
-            9.4053,
-            46.3459,
-            17.2322,
+            9.5314,
+            46.4014,
+            17.1605,
             49.0179
           ]
         },
@@ -54283,10 +54303,10 @@
           "id": "de_sh",
           "title": "Field blocks for Schleswig-Holstein (SH), Germany",
           "bbox": [
-            7.8481,
-            53.3502,
-            11.3482,
-            55.0419
+            7.872,
+            53.3611,
+            11.3125,
+            55.0458
           ]
         },
         {
@@ -56463,9 +56483,9 @@
           "id": "at",
           "title": "Field boundaries for Austria",
           "bbox": [
-            9.4053,
-            46.3459,
-            17.2322,
+            9.5314,
+            46.4014,
+            17.1605,
             49.0179
           ]
         },
@@ -56673,10 +56693,10 @@
           "id": "de_sh",
           "title": "Field blocks for Schleswig-Holstein (SH), Germany",
           "bbox": [
-            7.8481,
-            53.3502,
-            11.3482,
-            55.0419
+            7.872,
+            53.3611,
+            11.3125,
+            55.0458
           ]
         },
         {
@@ -64715,10 +64735,10 @@
           "id": "l3_misc_poly",
           "title": "Property Tax Parcels: Miscellaneous Features",
           "bbox": [
-            -73.5259,
-            36.455,
-            -69.9045,
-            42.8789
+            -73.5005,
+            36.4629,
+            -69.933,
+            42.8884
           ]
         },
         {
@@ -66945,10 +66965,10 @@
           "id": "cpa_projects_new_pub",
           "title": "Community Preservation Act (CPA) Projects",
           "bbox": [
-            -95.6414,
-            36.0851,
-            -69.9187,
-            42.8352
+            -73.412,
+            41.2437,
+            -69.9474,
+            42.8444
           ]
         },
         {
@@ -67805,30 +67825,30 @@
           "id": "atlnprov_poly",
           "title": "Atlantic Canadian Provinces",
           "bbox": [
-            -69.1974,
-            43.0085,
-            -58.9548,
-            48.1942
+            -69.0501,
+            43.4405,
+            -60.363,
+            48.0722
           ]
         },
         {
           "id": "bathymgm_arc",
           "title": "Bathymetry of the Gulf of Maine (Arcs)",
           "bbox": [
-            -71.8239,
-            39.1296,
-            -62.2043,
-            46.0503
+            -71.8007,
+            39.4375,
+            -63.0869,
+            45.7903
           ]
         },
         {
           "id": "bathymgm_poly",
           "title": "Bathymetry of the Gulf of Maine (Polygons)",
           "bbox": [
-            -71.8239,
-            39.1296,
-            -62.2043,
-            46.0503
+            -71.8007,
+            39.4375,
+            -63.0869,
+            45.7903
           ]
         },
         {
@@ -67875,120 +67895,120 @@
           "id": "lobharv_arc",
           "title": "Lobster Harvest Zones (Arcs)",
           "bbox": [
-            -71.7078,
-            39.6832,
-            -65.3386,
-            44.1147
+            -71.6989,
+            39.8335,
+            -65.6659,
+            44.0959
           ]
         },
         {
           "id": "lobharv_poly",
           "title": "Lobster Harvest Zones (Polygons)",
           "bbox": [
-            -71.7078,
-            39.6832,
-            -65.3386,
-            44.1147
+            -71.6989,
+            39.8335,
+            -65.6659,
+            44.0959
           ]
         },
         {
           "id": "metowns_arc",
           "title": "Maine Towns (Arcs)",
           "bbox": [
-            -71.0952,
-            42.9841,
-            -66.7495,
-            47.4798
+            -71.0802,
+            43.0652,
+            -66.9514,
+            47.4599
           ]
         },
         {
           "id": "metowns_poly",
           "title": "Maine Towns (Polygons)",
           "bbox": [
-            -71.0952,
-            42.9841,
-            -66.7495,
-            47.4798
+            -71.0802,
+            43.0652,
+            -66.9514,
+            47.4599
           ]
         },
         {
           "id": "nemask_arc",
           "title": "New England Mask (Arcs)",
           "bbox": [
-            -76.7402,
-            40.4316,
-            -66.7495,
-            47.3907
+            -76.5208,
+            40.496,
+            -66.9514,
+            47.4599
           ]
         },
         {
           "id": "nemask_poly",
           "title": "New England Mask (Polygons)",
           "bbox": [
-            -76.7402,
-            40.4316,
-            -66.7495,
-            47.3907
+            -76.5208,
+            40.496,
+            -66.9514,
+            47.4599
           ]
         },
         {
           "id": "newengland_poly",
           "title": "New England States",
           "bbox": [
-            -73.9686,
-            40.9379,
-            -66.7566,
-            47.449
+            -73.7253,
+            40.9984,
+            -66.9572,
+            47.4527
           ]
         },
         {
           "id": "nhtowns_arc",
           "title": "New Hampshire Towns (Arcs)",
           "bbox": [
-            -72.6061,
-            42.6925,
-            -70.6689,
-            45.3044
+            -72.563,
+            42.6972,
+            -70.6988,
+            45.3065
           ]
         },
         {
           "id": "nhtowns_poly",
           "title": "New Hampshire Towns (Polygons)",
           "bbox": [
-            -72.6061,
-            42.6925,
-            -70.6689,
-            45.3044
+            -72.563,
+            42.6972,
+            -70.6988,
+            45.3065
           ]
         },
         {
           "id": "nytowns_arc",
           "title": "New York Towns (Arcs)",
           "bbox": [
-            -80.1367,
-            40.2397,
-            -71.853,
-            45.0612
+            -79.7621,
+            40.496,
+            -71.8559,
+            45.0158
           ]
         },
         {
           "id": "nytowns_poly",
           "title": "New York Towns (Polygons)",
           "bbox": [
-            -80.1367,
-            40.2397,
-            -71.853,
-            45.0612
+            -79.7621,
+            40.496,
+            -71.8559,
+            45.0158
           ]
         },
         {
           "id": "oceanmask_poly",
           "title": "Ocean Mask",
           "bbox": [
-            -75.9203,
+            -75.6577,
             38.2742,
             -65.9459,
-            44.7882
+            44.8647
           ]
         },
         {
@@ -68045,20 +68065,20 @@
           "id": "vttowns_arc",
           "title": "Vermont Towns (Arcs)",
           "bbox": [
-            -73.4762,
-            42.7154,
+            -73.4419,
+            42.7271,
             -71.4644,
-            45.0295
+            45.0213
           ]
         },
         {
           "id": "vttowns_poly",
           "title": "Vermont Towns (Polygons)",
           "bbox": [
-            -73.4762,
-            42.7154,
+            -73.4419,
+            42.7271,
             -71.4644,
-            45.0295
+            45.0213
           ]
         }
       ]
@@ -81069,7 +81089,7 @@
           "id": "housing/electrical-permits",
           "title": "Electrical Permits",
           "bbox": [
-            -90.3204,
+            -90.3203,
             38.5341,
             -90.1804,
             38.774
@@ -81099,10 +81119,10 @@
           "id": "housing/occupancy-permits",
           "title": "Occupancy Permits",
           "bbox": [
-            -90.3199,
+            -90.3198,
             38.535,
             -90.1784,
-            38.7701
+            38.77
           ]
         },
         {
@@ -81319,7 +81339,7 @@
           "id": "environment/city-trees",
           "title": "City Trees (Planting Sites)",
           "bbox": [
-            -90.3191,
+            -90.319,
             38.538,
             -90.1817,
             38.7723
@@ -93603,10 +93623,10 @@
           "id": "mrgp_opendrainage",
           "title": "MRGP OpenDrainage",
           "bbox": [
-            -131.3963,
-            30.469,
-            -24.2369,
-            69.6131
+            -73.9846,
+            40.7483,
+            -70.864,
+            45.02
           ]
         },
         {
@@ -93733,10 +93753,10 @@
           "id": "roadside_historic_markers",
           "title": "Roadside Historic Markers",
           "bbox": [
-            -78.8457,
-            39.0195,
-            -71.6107,
-            45.0015
+            -73.419,
+            42.7301,
+            -71.6185,
+            45.0043
           ]
         },
         {
@@ -94273,10 +94293,10 @@
           "id": "water_quality_monitoring_sites",
           "title": "Water Quality Monitoring Sites",
           "bbox": [
-            -73.6051,
-            41.2535,
-            -68.4117,
-            46.7215
+            -73.55,
+            41.314,
+            -69.557,
+            45.2657
           ]
         },
         {
@@ -94703,10 +94723,10 @@
           "id": "municipal_tree_inventory",
           "title": "Municipal Tree Inventory",
           "bbox": [
-            -88.3859,
-            41.7964,
-            -71.676,
-            44.9381
+            -73.3064,
+            42.838,
+            -71.6827,
+            44.9407
           ]
         },
         {
@@ -95263,10 +95283,10 @@
           "id": "food_scrap_generators",
           "title": "Food Scrap Generators",
           "bbox": [
-            -84.6928,
-            36.2381,
+            -73.4177,
+            41.6685,
             -71.5071,
-            45.0109
+            45.0118
           ]
         },
         {
@@ -95353,10 +95373,10 @@
           "id": "ambulance_interfacility_transfers",
           "title": "Ambulance Interfacility Transfers 2024",
           "bbox": [
-            -77.7778,
-            39.9989,
-            -69.8254,
-            44.9735
+            -77.6236,
+            40.0726,
+            -69.9653,
+            45.0041
           ]
         },
         {
@@ -95603,10 +95623,10 @@
           "id": "tick_tracker_reports",
           "title": "TickTracker Reports, prior years",
           "bbox": [
-            -79.8751,
-            36.4044,
-            -70.6266,
-            45.3335
+            -75.1788,
+            42.5975,
+            -70.6524,
+            45.0349
           ]
         },
         {
