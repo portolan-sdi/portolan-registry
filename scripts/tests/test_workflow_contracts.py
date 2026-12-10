@@ -1,11 +1,93 @@
+import re
 from pathlib import Path
 
 import yaml
 
+UPSTREAM_REPOSITORY_GUARD = "github.repository == 'portolan-sdi/portolan-registry'"
+SYNCED_FROM_OPS = re.compile(r"synced from portolan-sdi/portolan-ops", re.IGNORECASE)
+
+
+def synced_from_ops(text: str) -> bool:
+    """Return True when the leading comment block marks the file as synced from ops."""
+    header = []
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            break
+        header.append(line)
+    return bool(SYNCED_FROM_OPS.search("\n".join(header)))
+
+
+def scheduled_workflows() -> list[tuple[Path, dict]]:
+    """Return the scheduled workflows that this repo owns.
+
+    portolan-ops owns the synced workflows, and each sync overwrites them.
+    A contract on their content belongs in ops, or each sync pull request fails.
+    """
+    found = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        text = path.read_text()
+        if synced_from_ops(text):
+            continue
+        workflow = yaml.safe_load(text)
+        # PyYAML resolves an unquoted `on` key to True.
+        triggers = workflow.get("on", workflow.get(True, ()))
+        if "schedule" in triggers:
+            found.append((path, workflow))
+    return found
+
+
+def test_synced_from_ops_reads_the_header_only():
+    assert synced_from_ops(
+        "# Thin caller — synced from portolan-sdi/portolan-ops (ci/links.yml).\nname: Links\n"
+    )
+    assert not synced_from_ops(
+        "name: Links\n# Thin caller — synced from portolan-sdi/portolan-ops.\n"
+    )
+    assert not synced_from_ops("# Registry workflow.\nname: Revalidate\n")
+
+
+def test_scheduled_job_check_covers_the_registry_workflows():
+    # Guard against a header match that skips every workflow.
+    names = {path.name for path, _ in scheduled_workflows()}
+    assert {"catalog-index.yml", "ci.yml", "revalidate.yml"} <= names
+
+
+def test_scheduled_jobs_require_the_upstream_repository():
+    for path, workflow in scheduled_workflows():
+        for name, job in workflow["jobs"].items():
+            condition = job.get("if", "").strip().removeprefix("${{").removesuffix("}}").strip()
+            # Require the guard alone or conjoined with a parenthesized condition.
+            assert re.fullmatch(
+                rf"{re.escape(UPSTREAM_REPOSITORY_GUARD)}(?:\s*&&\s*\([^()]+\))?",
+                condition,
+            ), f"{path}: {name} must require the upstream repository"
+
+
+def test_the_export_reaches_main_once_a_day():
+    """Each export merge puts every open pull request behind main, which
+    requires up-to-date branches. So one schedule proposes the export, and
+    no push or merge does. A person can still start each workflow."""
+    scheduled = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        workflow = yaml.safe_load(path.read_text())
+        steps = [step for job in workflow["jobs"].values() for step in job.get("steps", [])]
+        if not any("propose-export" in step.get("uses", "") for step in steps):
+            continue
+        # PyYAML reads the `on` key as True.
+        triggers = workflow[True]
+        assert "workflow_dispatch" in triggers, path.name
+        assert not {"push", "pull_request", "pull_request_target"} & set(triggers), path.name
+        scheduled.extend((path.name, entry["cron"]) for entry in triggers.get("schedule", []))
+    assert len(scheduled) == 1, scheduled
+    name, cron = scheduled[0]
+    assert name == "revalidate.yml"
+    minute, hour, *days = cron.split()
+    assert minute.isdigit() and hour.isdigit() and days == ["*", "*", "*"], cron
+
 
 def test_auto_merge_runs_as_the_app():
-    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish and
-    # Refresh Site Cache never run after it.
+    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish
+    # Registry Site and Refresh Site Cache never run after it.
     path = Path(".github/workflows/auto-merge.yml")
     workflow = yaml.safe_load(path.read_text())
     steps = workflow["jobs"]["auto-merge"]["steps"]
@@ -81,9 +163,23 @@ def test_the_refresh_waits_for_the_cdn():
 
 
 def test_the_deploy_and_ci_build_the_same_site():
-    build = "uv run --frozen --group site scripts/build_site.py --out _site"
-    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+    for name, job, runner in (
+        ("pages.yml", "build", "uv run --frozen --group site"),
+        ("ci.yml", "site-build", "uv run --no-sync"),
+    ):
+        build = f"{runner} scripts/build_site.py --out _site"
         assert any(step.get("run") == build for step in _steps(name, job)), name
+
+
+def test_the_deploy_and_ci_build_from_the_full_history():
+    """The growth charts read every export commit. A shallow clone fails the build."""
+    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+        checkout = next(
+            step
+            for step in _steps(name, job)
+            if step.get("uses", "").startswith("actions/checkout@")
+        )
+        assert checkout["with"]["fetch-depth"] == 0, name
 
 
 def test_ci_keeps_the_built_site():
@@ -98,10 +194,11 @@ def test_ci_keeps_the_built_site():
 
 def test_the_contract_check_reads_the_base_branch():
     workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
-    job = workflow["jobs"]["contract"]
+    job = workflow["jobs"]["site-build"]
     checkout = job["steps"][0]
     assert checkout["with"]["fetch-depth"] == 0
-    assert '--base-ref "origin/$BASE_REF"' in job["steps"][-1]["run"]
+    contract = next(step for step in job["steps"] if step.get("name") == "Contract Version")
+    assert '--base-ref "origin/$BASE_REF"' in contract["run"]
     # A paths filter would leave a required check pending on most PRs.
     # PyYAML reads the `on` key as True.
     pull_request = workflow[True]["pull_request"] or {}
@@ -265,7 +362,9 @@ def test_the_index_workflow_publishes_only_a_changed_index():
 
     publish = workflow["jobs"]["publish"]
     assert publish["needs"] == "build"
-    assert publish["if"] == "needs.build.outputs.changed == 'true'"
+    assert publish["if"] == (
+        f"{UPSTREAM_REPOSITORY_GUARD} && (needs.build.outputs.changed == 'true')"
+    )
     # Only the job that reads no outside document can write.
     assert publish["permissions"] == {"contents": "write", "actions": "write"}
     assert all("uses" not in step or "checkout" not in step["uses"] for step in publish["steps"])

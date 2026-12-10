@@ -78,7 +78,7 @@ CARRIED_DEFAULTS: dict[str, object] = {
 }
 
 
-def _child_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
+def current_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Child links from a loaded export, every registry field current.
 
     Renames, drops, and backfills so a link read here has the field set this
@@ -113,7 +113,7 @@ def load_state(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
 
     state: dict[str, dict[str, Any]] = {}
-    for link in _child_links(existing):
+    for link in current_links(existing):
         if not link.get("portolan_registry:id"):
             continue
         state[link["portolan_registry:id"]] = {
@@ -139,7 +139,7 @@ def load_links(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
     return {
         link["portolan_registry:id"]: link
-        for link in _child_links(existing)
+        for link in current_links(existing)
         if link.get("portolan_registry:id")
     }
 

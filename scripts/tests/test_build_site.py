@@ -3,8 +3,11 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import shutil
+import subprocess
+import xml.etree.ElementTree as ET
 from datetime import UTC, date, datetime
 from html.parser import HTMLParser
 from pathlib import Path
@@ -445,3 +448,102 @@ class TestIndex:
         assert "The registry has not published a release yet." not in page
         assert page.index("<code>v0.1/</code>") < page.index("<code>next/</code>")
         assert 'href="schemas/v0.1.0/extension.json"' in page
+
+
+def commit_all(root, when):
+    env = {**os.environ, "GIT_AUTHOR_DATE": when, "GIT_COMMITTER_DATE": when}
+    for args in (("add", "-A"), ("commit", "-q", "-m", f"snapshot {when}")):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, env=env)
+
+
+@pytest.fixture
+def git_root(root):
+    """The repository copy with two days of history.
+
+    The first export predates the size and feature fields.
+    """
+    for args in (
+        ("init", "-q", "-b", "main"),
+        ("config", "user.email", "test@example.org"),
+        ("config", "user.name", "Test"),
+        ("config", "commit.gpgsign", "false"),
+    ):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+    path = root / "exports" / "catalogs.json"
+    store = read(path)
+    early = json.loads(json.dumps(store))
+    for link in early["links"]:
+        link.pop(PREFIX + "total_size_bytes", None)
+        link.pop(PREFIX + "feature_count", None)
+    path.write_text(json.dumps(early))
+    (root / "catalogs").mkdir()
+    (root / "catalogs" / "a.yaml").write_text("url: https://a.example/\nsubmitter_email: a@x.org\n")
+    commit_all(root, "2026-07-01T09:00:00+00:00")
+    path.write_text(json.dumps(store))
+    (root / "catalogs" / "b.yaml").write_text("url: https://b.example/\nsubmitter_email: b@x.org\n")
+    commit_all(root, "2026-07-03T09:00:00+00:00")
+    return root
+
+
+class TestGrowth:
+    def test_writes_the_charts_and_the_csv(self, git_root):
+        out, _ = build(git_root)
+        rows = (out / "growth" / "history.csv").read_text().splitlines()
+        assert rows[0] == "day,catalogs,submitters,producers,total_size_bytes,feature_count"
+        assert [row.split(",")[:3] for row in rows[1:]] == [
+            ["2026-07-01", str(len(store_ids(git_root))), "1"],
+            ["2026-07-02", str(len(store_ids(git_root))), "1"],
+            ["2026-07-03", str(len(store_ids(git_root))), "2"],
+        ]
+        for name in ("catalogs", "submitters", "producers", "size", "features"):
+            svg = ET.fromstring((out / "growth" / f"{name}.svg").read_text())
+            assert svg.get("viewBox") == "0 0 720 320"
+
+    def test_the_page_has_a_tab_and_a_panel_for_each_chart(self, git_root):
+        out, _ = build(git_root)
+        page = (out / "index.html").read_text()
+        assert page.count('role="tab"') == 5
+        assert page.count('class="growth-panel"') == 5
+        assert page.count('class="chart-wide"') == page.count('class="chart-narrow"') == 5
+        assert page.index('id="growth"') < page.index("<h2>Registry data</h2>")
+        assert (
+            'href="growth/size.svg" download="portolan-registry-size.png" data-png hidden' in page
+        )
+
+    def test_says_when_size_and_feature_counts_start(self, git_root):
+        out, _ = build(git_root)
+        assert "Size and feature counts start on 2026-07-03" in (out / "index.html").read_text()
+
+    def test_every_local_link_resolves(self, git_root):
+        out, _ = build(git_root)
+        links = local_links((out / "index.html").read_text())
+        assert "growth.js" in links and "growth/history.csv" in links
+        assert [link for link in links if not (out / link).is_file()] == []
+
+    def test_a_copy_without_git_history_has_no_charts(self, root):
+        out, _ = build(root)
+        assert 'id="growth"' not in (out / "index.html").read_text()
+        assert not (out / "growth").exists()
+
+    def test_refuses_a_shallow_clone(self, git_root, tmp_path):
+        shallow = tmp_path / "shallow"
+        subprocess.run(
+            ["git", "clone", "-q", "--depth", "1", f"file://{git_root}", str(shallow)],
+            check=True,
+            capture_output=True,
+        )
+        with pytest.raises(BuildError, match="shallow clone"):
+            build(shallow)
+
+    def test_refuses_a_brand_file_without_a_chart_color(self, git_root):
+        path = git_root / "site" / "_brand-vars.css"
+        path.write_text(path.read_text().replace("--palette-rule-soft", "--palette-renamed"))
+        with pytest.raises(BuildError, match="no --palette-rule-soft color"):
+            build(git_root)
+
+    def test_draws_in_the_brand_colors(self, git_root):
+        out, _ = build(git_root)
+        brand = (git_root / "site" / "_brand-vars.css").read_text()
+        svg = (out / "growth" / "catalogs.svg").read_text()
+        colors = set(re.findall(r'(?:fill|stroke)="(#[0-9a-fA-F]{6})"', svg))
+        assert colors and all(color in brand for color in colors)
