@@ -26,12 +26,13 @@ jobs:
   revalidate:
     # Forks lack the upstream credentials used by scheduled workflows.
     if: github.repository == 'portolan-sdi/portolan-registry'
-    # RunsOn: a 4-CPU AWS runner. Any run where the org variable
-    # RUNSON_ENABLED is not 'true' falls back to ubuntu-latest.
+    # RunsOn: a 4-CPU on-demand AWS runner, which Spot cannot reclaim
+    # mid-crawl. Any run where the org variable RUNSON_ENABLED is not
+    # 'true' falls back to ubuntu-latest.
     runs-on: >-
       ${{
         vars.RUNSON_ENABLED == 'true'
-        && format('runs-on={0}/runner=4cpu-linux-x64', github.run_id)
+        && format('runs-on={0}/runner=4cpu-linux-x64/spot=false', github.run_id)
         || 'ubuntu-latest'
       }}
     # The run crawls and mirrors every catalog, one after
