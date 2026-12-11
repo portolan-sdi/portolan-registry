@@ -61,6 +61,18 @@ jobs:
       bandit-target: scripts
       # The registry has no Codecov project. The diff-cover gate still runs.
       codecov: false
+      # Linux jobs run on a 16-CPU RunsOn runner. Pull requests from forks,
+      # and any run where the org variable RUNSON_ENABLED is not 'true',
+      # fall back to ubuntu-latest.
+      runner-linux: >-
+        ${{
+          vars.RUNSON_ENABLED == 'true'
+          && (!github.event.pull_request
+              || github.event.pull_request.head.repo.full_name
+                 == github.repository)
+          && format('runs-on={0}/runner=16cpu-linux-x64', github.run_id)
+          || 'ubuntu-latest'
+        }}
 
   # The one job that runs the real stac-node-validator, which needs Node
   # 22.12. The family test job in `ci` runs without it. Branch protection
