@@ -22,7 +22,14 @@ concurrency:
 jobs:
   publish:
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    # RunsOn: a 4-CPU AWS runner. Any run where the org variable
+    # RUNSON_ENABLED is not 'true' falls back to ubuntu-latest.
+    runs-on: >-
+      ${{
+        vars.RUNSON_ENABLED == 'true'
+        && format('runs-on={0}/runner=4cpu-linux-x64', github.run_id)
+        || 'ubuntu-latest'
+      }}
     # The run crawls and mirrors every catalog with 4 workers. It took
     # about 30 minutes on 12 October 2026. epoch-forest-typology-2020
     # alone mirrors 135,914 documents, and rashid takes more than 25
@@ -44,6 +51,9 @@ jobs:
 
       - name: Setup uv
         uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        with:
+          # setup-uv leaves the cache off on self-hosted runners.
+          enable-cache: true
 
       # The export publishes what rashid and stac-node-validator find as
       # portolan_registry:stac_valid. Without them it publishes null.
