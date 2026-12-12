@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-10T10:19:02.511871+00:00",
+  "generated": "2026-12-12T11:49:09.700587+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-10T10:19:02.511871+00:00",
+  "registry_generated": "2026-12-12T11:49:09.700587+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -33050,6 +33050,16 @@
           ]
         },
         {
+          "id": "economia/i-2/precios_hoteleros",
+          "title": "\u00cdndice de Precios hoteleros (IPH). Comunidad de Madrid y Espa\u00f1a",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
           "id": "economia/i-2/ipvcm_base_2022_antiguedad",
           "title": "\u00cdndice de precios de vivienda de segunda mano de la Comunidad de Madrid (IPVCM). Base 2022. Por antig\u00fcedad del edificio",
           "bbox": [
@@ -33092,16 +33102,6 @@
         {
           "id": "economia/i-2/ipvcm_base_2022_zona_estadistica",
           "title": "\u00cdndice de precios de vivienda de segunda mano de la Comunidad de Madrid (IPVCM). Base 2022. Por zona estad\u00edstica",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
-          "id": "economia/i-2/precios_hoteleros",
-          "title": "\u00cdndice de Precios hoteleros (IPH). Comunidad de Madrid y Espa\u00f1a",
           "bbox": [
             -180.0,
             -90.0,
@@ -39820,16 +39820,6 @@
           ]
         },
         {
-          "id": "medio-ambiente/m-p/participa_educacion_ambiental",
-          "title": "Participaci\u00f3n en actividades de educaci\u00f3n ambiental",
-          "bbox": [
-            -4.2044,
-            40.2981,
-            -3.4895,
-            41.1037
-          ]
-        },
-        {
           "id": "medio-ambiente/m-p/precipitacion-total-por-observatorios",
           "title": "Precipitaci\u00f3n total por observatorios",
           "bbox": [
@@ -39877,6 +39867,16 @@
             -90.0,
             180.0,
             90.0
+          ]
+        },
+        {
+          "id": "medio-ambiente/m-p/participa_educacion_ambiental",
+          "title": "Participaci\u00f3n en actividades de educaci\u00f3n ambiental",
+          "bbox": [
+            -4.2044,
+            40.2981,
+            -3.4895,
+            41.1037
           ]
         },
         {
@@ -47921,7 +47921,7 @@
     },
     {
       "id": "dynamical-org",
-      "collection_count": 51,
+      "collection_count": 55,
       "collections": [
         {
           "id": "noaa-gfs-analysis",
@@ -48296,6 +48296,46 @@
         {
           "id": "ecmwf-ifs-ens-forecast-15-day-0-1-degree-virtual",
           "title": "ECMWF IFS ENS forecast, 15 day, 0.1 degree, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-pardig-lr-analysis",
+          "title": "Google PARDIG-LR analysis",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-pardig-lr-analysis-virtual",
+          "title": "Google PARDIG-LR analysis, virtual",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-pardig-nrt-analysis",
+          "title": "Google PARDIG-NRT analysis",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9,
+            90.0
+          ]
+        },
+        {
+          "id": "google-pardig-nrt-analysis-virtual",
+          "title": "Google PARDIG-NRT analysis, virtual",
           "bbox": [
             -180.0,
             -90.0,
@@ -48823,7 +48863,7 @@
     },
     {
       "id": "epoch-forest-typology-2020",
-      "collection_count": 2,
+      "collection_count": 10,
       "collections": [
         {
           "id": "v1",
@@ -48836,8 +48876,88 @@
           ]
         },
         {
-          "id": "v2_beta",
-          "title": "ForTy v2 beta \u2014 2017\u20132025 [BETA]",
+          "id": "2017",
+          "title": "ForTy v2 beta \u2014 2017 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2018",
+          "title": "ForTy v2 beta \u2014 2018 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2019",
+          "title": "ForTy v2 beta \u2014 2019 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2020",
+          "title": "ForTy v2 beta \u2014 2020 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2021",
+          "title": "ForTy v2 beta \u2014 2021 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2022",
+          "title": "ForTy v2 beta \u2014 2022 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2023",
+          "title": "ForTy v2 beta \u2014 2023 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2024",
+          "title": "ForTy v2 beta \u2014 2024 [BETA]",
+          "bbox": [
+            -180.0,
+            -59.5973,
+            180.0,
+            82.844
+          ]
+        },
+        {
+          "id": "2025",
+          "title": "ForTy v2 beta \u2014 2025 [BETA]",
           "bbox": [
             -180.0,
             -59.5973,
@@ -48875,6 +48995,52 @@
             -60.0,
             180.0,
             85.0002
+          ]
+        }
+      ]
+    },
+    {
+      "id": "epoch-hansen-global-forest-change",
+      "collection_count": 4,
+      "collections": [
+        {
+          "id": "treecover2000/v1_1",
+          "title": "Tree cover 2000 (v1.1 to v1.13)",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            80.0
+          ]
+        },
+        {
+          "id": "gain/v1_1",
+          "title": "Forest gain 2000-2012 (v1.1 to v1.13)",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            80.0
+          ]
+        },
+        {
+          "id": "datamask/v1_1",
+          "title": "Data mask (v1.1 to v1.13)",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            80.0
+          ]
+        },
+        {
+          "id": "lossyear/v1_13",
+          "title": "Forest loss year (v1.13)",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            80.0
           ]
         }
       ]
@@ -49869,6 +50035,5272 @@
             -78.0596,
             177.962,
             80.8262
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fieldmaps-subnational",
+      "collection_count": 526,
+      "collections": [
+        {
+          "id": "global/adm1-lines",
+          "title": "ADM1 lines (humanitarian view, ODbL)",
+          "bbox": [
+            -172.7161,
+            -49.2114,
+            178.4528,
+            80.9235
+          ]
+        },
+        {
+          "id": "global/adm1-points",
+          "title": "ADM1 points (humanitarian view, ODbL)",
+          "bbox": [
+            -179.091,
+            -77.9022,
+            179.8581,
+            80.8268
+          ]
+        },
+        {
+          "id": "global/adm1-polygons",
+          "title": "ADM1 polygons (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6725
+          ]
+        },
+        {
+          "id": "global/adm2-lines",
+          "title": "ADM2 lines (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -54.7479,
+            180.0,
+            80.9235
+          ]
+        },
+        {
+          "id": "global/adm2-points",
+          "title": "ADM2 points (humanitarian view, ODbL)",
+          "bbox": [
+            -179.091,
+            -77.9022,
+            179.8581,
+            80.8268
+          ]
+        },
+        {
+          "id": "global/adm2-polygons",
+          "title": "ADM2 polygons (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6725
+          ]
+        },
+        {
+          "id": "global/adm3-lines",
+          "title": "ADM3 lines (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -54.7479,
+            180.0,
+            80.9235
+          ]
+        },
+        {
+          "id": "global/adm3-points",
+          "title": "ADM3 points (humanitarian view, ODbL)",
+          "bbox": [
+            -179.9731,
+            -77.9022,
+            179.9554,
+            80.8268
+          ]
+        },
+        {
+          "id": "global/adm3-polygons",
+          "title": "ADM3 polygons (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6725
+          ]
+        },
+        {
+          "id": "global/adm4-lines",
+          "title": "ADM4 lines (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -54.7479,
+            180.0,
+            80.9235
+          ]
+        },
+        {
+          "id": "global/adm4-points",
+          "title": "ADM4 points (humanitarian view, ODbL)",
+          "bbox": [
+            -179.9731,
+            -77.9022,
+            179.9554,
+            80.8268
+          ]
+        },
+        {
+          "id": "global/adm4-polygons",
+          "title": "ADM4 polygons (humanitarian view, ODbL)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6725
+          ]
+        },
+        {
+          "id": "source/afg",
+          "title": "Afghanistan",
+          "bbox": [
+            46.0623,
+            14.9634,
+            89.3032,
+            52.9045
+          ]
+        },
+        {
+          "id": "source/ago",
+          "title": "Angola",
+          "bbox": [
+            -2.001,
+            -31.7116,
+            37.7516,
+            9.2969
+          ]
+        },
+        {
+          "id": "source/ala",
+          "title": "\u00c5land Islands",
+          "bbox": [
+            16.8217,
+            57.1925,
+            23.6066,
+            63.1383
+          ]
+        },
+        {
+          "id": "source/alb",
+          "title": "Albania",
+          "bbox": [
+            16.2528,
+            36.6399,
+            24.06,
+            45.6711
+          ]
+        },
+        {
+          "id": "source/and",
+          "title": "Andorra",
+          "bbox": [
+            1.0379,
+            42.0553,
+            2.1611,
+            43.0297
+          ]
+        },
+        {
+          "id": "source/are",
+          "title": "United Arab Emirates",
+          "bbox": [
+            46.6783,
+            17.7801,
+            61.2327,
+            31.1339
+          ]
+        },
+        {
+          "id": "source/arg",
+          "title": "Argentina",
+          "bbox": [
+            -106.849,
+            -85.0511,
+            -20.355,
+            11.5013
+          ]
+        },
+        {
+          "id": "source/arm",
+          "title": "Armenia",
+          "bbox": [
+            40.2613,
+            35.654,
+            49.8219,
+            44.4887
+          ]
+        },
+        {
+          "id": "source/asm",
+          "title": "American Samoa",
+          "bbox": [
+            -174.4158,
+            -17.6996,
+            -166.0929,
+            -7.7219
+          ]
+        },
+        {
+          "id": "source/atg",
+          "title": "Antigua and Barbuda",
+          "bbox": [
+            -63.1471,
+            16.1335,
+            -60.8585,
+            18.5276
+          ]
+        },
+        {
+          "id": "source/aus",
+          "title": "Australia",
+          "bbox": [
+            66.733,
+            -85.0511,
+            180.0,
+            37.0459
+          ]
+        },
+        {
+          "id": "source/aut",
+          "title": "Austria",
+          "bbox": [
+            1.9009,
+            38.7424,
+            24.7906,
+            56.6504
+          ]
+        },
+        {
+          "id": "source/aze",
+          "title": "Azerbaijan",
+          "bbox": [
+            38.9374,
+            32.5618,
+            56.4432,
+            47.7409
+          ]
+        },
+        {
+          "id": "source/bdi",
+          "title": "Burundi",
+          "bbox": [
+            26.8416,
+            -6.6287,
+            33.009,
+            -0.1505
+          ]
+        },
+        {
+          "id": "source/bel",
+          "title": "Belgium",
+          "bbox": [
+            -1.3157,
+            45.6355,
+            10.2696,
+            55.3669
+          ]
+        },
+        {
+          "id": "source/ben",
+          "title": "B\u00e9nin",
+          "bbox": [
+            -5.4082,
+            0.043,
+            10.0345,
+            18.5914
+          ]
+        },
+        {
+          "id": "source/bes",
+          "title": "Caribbean Netherlands",
+          "bbox": [
+            -68.7082,
+            11.7368,
+            -62.8743,
+            17.6957
+          ]
+        },
+        {
+          "id": "source/bfa",
+          "title": "Burkina Faso",
+          "bbox": [
+            -13.4299,
+            1.4967,
+            10.326,
+            23.0017
+          ]
+        },
+        {
+          "id": "source/bgd",
+          "title": "Bangladesh",
+          "bbox": [
+            81.9642,
+            14.5467,
+            98.724,
+            32.6785
+          ]
+        },
+        {
+          "id": "source/bgr",
+          "title": "Bulgaria",
+          "bbox": [
+            16.1051,
+            34.9834,
+            34.8612,
+            50.4687
+          ]
+        },
+        {
+          "id": "source/bhr",
+          "title": "Bahrain",
+          "bbox": [
+            49.613,
+            24.8122,
+            51.5825,
+            27.0911
+          ]
+        },
+        {
+          "id": "source/bhs",
+          "title": "Bahamas",
+          "bbox": [
+            -88.2399,
+            13.1482,
+            -64.9482,
+            35.0353
+          ]
+        },
+        {
+          "id": "source/bih",
+          "title": "Bosnia and Herzegovina",
+          "bbox": [
+            11.8343,
+            38.6607,
+            23.5183,
+            49.1712
+          ]
+        },
+        {
+          "id": "source/blm",
+          "title": "Saint Barth\u00e9lemy",
+          "bbox": [
+            -63.0641,
+            17.7332,
+            -62.6514,
+            18.1116
+          ]
+        },
+        {
+          "id": "source/blr",
+          "title": "Belarus",
+          "bbox": [
+            13.5831,
+            41.6626,
+            42.3646,
+            65.7596
+          ]
+        },
+        {
+          "id": "source/blz",
+          "title": "Belize",
+          "bbox": [
+            -91.8288,
+            13.288,
+            -84.8813,
+            21.1019
+          ]
+        },
+        {
+          "id": "source/bmu",
+          "title": "Bermuda",
+          "bbox": [
+            -65.1294,
+            32.0051,
+            -64.4046,
+            32.7188
+          ]
+        },
+        {
+          "id": "source/bol",
+          "title": "Bolivia (Estado Plurinacional de)",
+          "bbox": [
+            -82.8821,
+            -36.1434,
+            -44.2176,
+            3.5672
+          ]
+        },
+        {
+          "id": "source/bra",
+          "title": "Brasil",
+          "bbox": [
+            -119.1318,
+            -78.8921,
+            16.2921,
+            50.4124
+          ]
+        },
+        {
+          "id": "source/brb",
+          "title": "Barbados",
+          "bbox": [
+            -59.9413,
+            12.754,
+            -59.1287,
+            13.6257
+          ]
+        },
+        {
+          "id": "source/brn",
+          "title": "Brunei",
+          "bbox": [
+            112.7845,
+            2.7058,
+            116.6726,
+            6.3415
+          ]
+        },
+        {
+          "id": "source/btn",
+          "title": "Bhutan",
+          "bbox": [
+            85.3674,
+            23.322,
+            95.5034,
+            31.6263
+          ]
+        },
+        {
+          "id": "source/bwa",
+          "title": "Botswana",
+          "bbox": [
+            10.6225,
+            -36.2839,
+            38.7517,
+            -8.4017
+          ]
+        },
+        {
+          "id": "source/caf",
+          "title": "R\u00e9publique centrafricaine",
+          "bbox": [
+            1.3768,
+            -10.8198,
+            40.5067,
+            24.0508
+          ]
+        },
+        {
+          "id": "source/can",
+          "title": "Canada",
+          "bbox": [
+            -180.0,
+            -46.7172,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/che",
+          "title": "Switzerland",
+          "bbox": [
+            1.4201,
+            41.282,
+            15.028,
+            52.3444
+          ]
+        },
+        {
+          "id": "source/chl",
+          "title": "Chile",
+          "bbox": [
+            -152.4916,
+            -85.0511,
+            -23.3815,
+            25.5382
+          ]
+        },
+        {
+          "id": "source/chn",
+          "title": "China",
+          "bbox": [
+            12.389,
+            -43.0073,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/civ",
+          "title": "C\u00f4te d'Ivoire",
+          "bbox": [
+            -14.9692,
+            -2.0245,
+            3.8928,
+            17.1307
+          ]
+        },
+        {
+          "id": "source/cmr",
+          "title": "Cameroon",
+          "bbox": [
+            -2.9296,
+            -9.7738,
+            27.6207,
+            24.5119
+          ]
+        },
+        {
+          "id": "source/cod",
+          "title": "R\u00e9publique d\u00e9mocratique du Congo",
+          "bbox": [
+            -6.8938,
+            -32.5555,
+            50.4048,
+            24.4856
+          ]
+        },
+        {
+          "id": "source/cog",
+          "title": "Congo",
+          "bbox": [
+            2.4987,
+            -13.7017,
+            27.3496,
+            12.4055
+          ]
+        },
+        {
+          "id": "source/col",
+          "title": "Colombia",
+          "bbox": [
+            -99.3597,
+            -21.8535,
+            -49.2231,
+            31.0188
+          ]
+        },
+        {
+          "id": "source/com",
+          "title": "Comores",
+          "bbox": [
+            41.9165,
+            -13.7348,
+            45.8527,
+            -10.0532
+          ]
+        },
+        {
+          "id": "source/cpv",
+          "title": "Cabo Verde",
+          "bbox": [
+            -28.0648,
+            12.099,
+            -19.9539,
+            19.9088
+          ]
+        },
+        {
+          "id": "source/cri",
+          "title": "Costa Rica",
+          "bbox": [
+            -92.8224,
+            -0.2214,
+            -76.8323,
+            16.9401
+          ]
+        },
+        {
+          "id": "source/cub",
+          "title": "Cuba",
+          "bbox": [
+            -95.7735,
+            9.0048,
+            -63.31,
+            34.0988
+          ]
+        },
+        {
+          "id": "source/cym",
+          "title": "Cayman Islands",
+          "bbox": [
+            -83.1176,
+            17.5651,
+            -78.0251,
+            21.4549
+          ]
+        },
+        {
+          "id": "source/cyp",
+          "title": "Cyprus",
+          "bbox": [
+            29.9326,
+            32.2258,
+            36.9431,
+            38.0455
+          ]
+        },
+        {
+          "id": "source/cze",
+          "title": "Czechia",
+          "bbox": [
+            5.3224,
+            41.7834,
+            25.6277,
+            57.8241
+          ]
+        },
+        {
+          "id": "source/deu",
+          "title": "Germany",
+          "bbox": [
+            -3.3093,
+            38.0946,
+            24.2174,
+            64.2343
+          ]
+        },
+        {
+          "id": "source/dji",
+          "title": "Djibouti",
+          "bbox": [
+            39.9502,
+            9.1107,
+            45.2157,
+            14.5048
+          ]
+        },
+        {
+          "id": "source/dma",
+          "title": "Dominica",
+          "bbox": [
+            -61.9133,
+            14.7738,
+            -60.8068,
+            16.0744
+          ]
+        },
+        {
+          "id": "source/dnk",
+          "title": "Denmark",
+          "bbox": [
+            0.9565,
+            47.4409,
+            22.3115,
+            64.8701
+          ]
+        },
+        {
+          "id": "source/dom",
+          "title": "Rep\u00fablica Dominicana",
+          "bbox": [
+            -75.6999,
+            13.7817,
+            -64.6345,
+            23.6206
+          ]
+        },
+        {
+          "id": "source/dza",
+          "title": "Algeria",
+          "bbox": [
+            -29.3318,
+            -1.7019,
+            32.6637,
+            57.7586
+          ]
+        },
+        {
+          "id": "source/ecu",
+          "title": "Ecuador",
+          "bbox": [
+            -108.8306,
+            -21.8379,
+            -58.3655,
+            18.5035
+          ]
+        },
+        {
+          "id": "source/egy",
+          "title": "Egypt",
+          "bbox": [
+            12.4803,
+            9.7849,
+            49.1229,
+            43.8845
+          ]
+        },
+        {
+          "id": "source/eri",
+          "title": "Eritrea",
+          "bbox": [
+            29.7159,
+            5.6363,
+            49.8702,
+            24.7229
+          ]
+        },
+        {
+          "id": "source/esh",
+          "title": "Western Sahara",
+          "bbox": [
+            -25.5408,
+            12.3342,
+            -0.2346,
+            36.1185
+          ]
+        },
+        {
+          "id": "source/esp",
+          "title": "Spain",
+          "bbox": [
+            -40.65,
+            5.149,
+            26.8169,
+            66.2789
+          ]
+        },
+        {
+          "id": "source/est",
+          "title": "Estonia",
+          "bbox": [
+            15.3191,
+            51.0639,
+            34.6554,
+            66.1311
+          ]
+        },
+        {
+          "id": "source/eth",
+          "title": "Ethiopia",
+          "bbox": [
+            17.9954,
+            -11.5897,
+            62.9846,
+            29.8417
+          ]
+        },
+        {
+          "id": "source/fin",
+          "title": "Finland",
+          "bbox": [
+            8.7471,
+            48.0559,
+            43.0065,
+            81.5121
+          ]
+        },
+        {
+          "id": "source/fji",
+          "title": "Fiji",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/fra",
+          "title": "France",
+          "bbox": [
+            -19.8431,
+            26.6321,
+            24.2615,
+            65.7909
+          ]
+        },
+        {
+          "id": "source/fro",
+          "title": "Faroe Islands",
+          "bbox": [
+            -9.1237,
+            59.9017,
+            -4.8162,
+            63.8305
+          ]
+        },
+        {
+          "id": "source/fsm",
+          "title": "Federated States of Micronesia",
+          "bbox": [
+            111.9364,
+            -24.5233,
+            180.0,
+            35.6399
+          ]
+        },
+        {
+          "id": "source/gab",
+          "title": "Gabon",
+          "bbox": [
+            2.3941,
+            -10.2802,
+            20.8038,
+            8.624
+          ]
+        },
+        {
+          "id": "source/gbr",
+          "title": "United Kingdom",
+          "bbox": [
+            -19.6464,
+            38.8669,
+            12.7659,
+            71.8578
+          ]
+        },
+        {
+          "id": "source/geo",
+          "title": "Georgia",
+          "bbox": [
+            36.3737,
+            35.878,
+            51.9032,
+            48.4334
+          ]
+        },
+        {
+          "id": "source/gha",
+          "title": "Ghana",
+          "bbox": [
+            -9.6959,
+            -1.6932,
+            7.6342,
+            17.6085
+          ]
+        },
+        {
+          "id": "source/gin",
+          "title": "Guin\u00e9e",
+          "bbox": [
+            -22.5314,
+            -0.2515,
+            -0.196,
+            20.1213
+          ]
+        },
+        {
+          "id": "source/glp",
+          "title": "Guadeloupe",
+          "bbox": [
+            -62.617,
+            15.0246,
+            -60.1946,
+            17.3219
+          ]
+        },
+        {
+          "id": "source/gmb",
+          "title": "Gambia",
+          "bbox": [
+            -19.8374,
+            10.0204,
+            -10.768,
+            16.8458
+          ]
+        },
+        {
+          "id": "source/gnb",
+          "title": "Guinea-Bissau",
+          "bbox": [
+            -19.7985,
+            7.779,
+            -10.5556,
+            15.7617
+          ]
+        },
+        {
+          "id": "source/gnq",
+          "title": "Guinea Ecuatorial",
+          "bbox": [
+            -0.1045,
+            -7.1886,
+            17.0584,
+            9.5097
+          ]
+        },
+        {
+          "id": "source/grc",
+          "title": "Greece",
+          "bbox": [
+            9.1024,
+            24.53,
+            39.9165,
+            52.0204
+          ]
+        },
+        {
+          "id": "source/grd",
+          "title": "Grenada",
+          "bbox": [
+            -62.3456,
+            11.4439,
+            -60.835,
+            13.0732
+          ]
+        },
+        {
+          "id": "source/grl",
+          "title": "Greenland",
+          "bbox": [
+            -135.0139,
+            -2.0172,
+            50.2834,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/gtm",
+          "title": "Guatemala",
+          "bbox": [
+            -96.3202,
+            9.6594,
+            -84.1416,
+            21.8995
+          ]
+        },
+        {
+          "id": "source/guf",
+          "title": "French Guiana",
+          "bbox": [
+            -58.2395,
+            -1.526,
+            -47.9821,
+            9.3852
+          ]
+        },
+        {
+          "id": "source/gum",
+          "title": "Guam",
+          "bbox": [
+            144.1979,
+            12.814,
+            145.3769,
+            14.0746
+          ]
+        },
+        {
+          "id": "source/guy",
+          "title": "GUYANA",
+          "bbox": [
+            -68.78,
+            -6.2148,
+            -49.0946,
+            15.9437
+          ]
+        },
+        {
+          "id": "source/hnd",
+          "title": "Honduras",
+          "bbox": [
+            -95.5636,
+            6.7761,
+            -76.9427,
+            22.7238
+          ]
+        },
+        {
+          "id": "source/hrv",
+          "title": "Croatia",
+          "bbox": [
+            7.5347,
+            36.4322,
+            25.4016,
+            52.5105
+          ]
+        },
+        {
+          "id": "source/hti",
+          "title": "Haiti",
+          "bbox": [
+            -77.3386,
+            15.1639,
+            -68.7639,
+            22.9474
+          ]
+        },
+        {
+          "id": "source/hun",
+          "title": "Magyarorsz\u00e1g",
+          "bbox": [
+            9.3302,
+            38.9534,
+            29.6814,
+            55.369
+          ]
+        },
+        {
+          "id": "source/idn",
+          "title": "Indonesia",
+          "bbox": [
+            -180.0,
+            -57.0161,
+            180.0,
+            52.0855
+          ]
+        },
+        {
+          "id": "source/ind",
+          "title": "India",
+          "bbox": [
+            38.9408,
+            -22.4841,
+            126.6346,
+            62.4862
+          ]
+        },
+        {
+          "id": "source/irl",
+          "title": "Ireland",
+          "bbox": [
+            -15.3289,
+            46.7539,
+            -1.3304,
+            60.1013
+          ]
+        },
+        {
+          "id": "source/irn",
+          "title": "Iran (Islamic Republic of)",
+          "bbox": [
+            24.7305,
+            5.758,
+            82.6346,
+            59.083
+          ]
+        },
+        {
+          "id": "source/irq",
+          "title": "Iraq",
+          "bbox": [
+            28.9661,
+            19.2407,
+            58.4526,
+            47.2061
+          ]
+        },
+        {
+          "id": "source/isl",
+          "title": "Iceland",
+          "bbox": [
+            -35.5691,
+            52.2589,
+            -2.4579,
+            77.6032
+          ]
+        },
+        {
+          "id": "source/isr",
+          "title": "Israel",
+          "bbox": [
+            30.424,
+            25.6473,
+            39.7386,
+            37.1778
+          ]
+        },
+        {
+          "id": "source/ita",
+          "title": "Italy",
+          "bbox": [
+            -5.2668,
+            23.5994,
+            30.4141,
+            58.9857
+          ]
+        },
+        {
+          "id": "source/jam",
+          "title": "Jamaica",
+          "bbox": [
+            -80.5551,
+            15.5199,
+            -73.9974,
+            20.7109
+          ]
+        },
+        {
+          "id": "source/jor",
+          "title": "the Hashemite Kingdom of Jordan",
+          "bbox": [
+            30.6166,
+            24.8423,
+            43.6429,
+            37.7173
+          ]
+        },
+        {
+          "id": "source/jpn",
+          "title": "Japan",
+          "bbox": [
+            91.881,
+            -7.0071,
+            180.0,
+            76.5755
+          ]
+        },
+        {
+          "id": "source/kaz",
+          "title": "KAZ",
+          "bbox": [
+            5.6708,
+            -0.2538,
+            128.138,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/ken",
+          "title": "Kenya",
+          "bbox": [
+            23.8193,
+            -14.7678,
+            51.997,
+            15.5051
+          ]
+        },
+        {
+          "id": "source/kgz",
+          "title": "Kyrgyzstan",
+          "bbox": [
+            58.3013,
+            28.2178,
+            91.189,
+            54.2287
+          ]
+        },
+        {
+          "id": "source/khm",
+          "title": "Cambodia",
+          "bbox": [
+            97.0421,
+            5.1017,
+            112.9205,
+            19.982
+          ]
+        },
+        {
+          "id": "source/kir",
+          "title": "Kiribati",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/kna",
+          "title": "Saint Kitts and Nevis",
+          "bbox": [
+            -63.1893,
+            16.7685,
+            -62.2143,
+            17.7432
+          ]
+        },
+        {
+          "id": "source/kor",
+          "title": "Republic of Korea",
+          "bbox": [
+            117.348,
+            25.8506,
+            139.1332,
+            45.8755
+          ]
+        },
+        {
+          "id": "source/kwt",
+          "title": "Kuwait",
+          "bbox": [
+            44.4472,
+            26.4212,
+            50.7574,
+            32.1878
+          ]
+        },
+        {
+          "id": "source/lao",
+          "title": "Lao People's Democratic Republic",
+          "bbox": [
+            91.4838,
+            5.3105,
+            116.2344,
+            31.1086
+          ]
+        },
+        {
+          "id": "source/lbn",
+          "title": "Lebanon",
+          "bbox": [
+            33.4664,
+            31.4179,
+            38.26,
+            36.3291
+          ]
+        },
+        {
+          "id": "source/lbr",
+          "title": "Liberia",
+          "bbox": [
+            -15.6988,
+            0.1556,
+            -3.1701,
+            12.7509
+          ]
+        },
+        {
+          "id": "source/lby",
+          "title": "Libya",
+          "bbox": [
+            -6.3703,
+            3.7476,
+            40.9111,
+            48.9256
+          ]
+        },
+        {
+          "id": "source/lca",
+          "title": "Saint Lucia",
+          "bbox": [
+            -61.4824,
+            13.3026,
+            -60.4695,
+            14.5119
+          ]
+        },
+        {
+          "id": "source/lie",
+          "title": "Liechtenstein",
+          "bbox": [
+            9.2503,
+            46.8266,
+            9.8577,
+            47.4925
+          ]
+        },
+        {
+          "id": "source/lka",
+          "title": "Sri Lanka",
+          "bbox": [
+            75.6041,
+            2.0015,
+            85.7962,
+            13.753
+          ]
+        },
+        {
+          "id": "source/lso",
+          "title": "Lesotho",
+          "bbox": [
+            24.5651,
+            -33.124,
+            31.9035,
+            -26.1245
+          ]
+        },
+        {
+          "id": "source/ltu",
+          "title": "Lithuania",
+          "bbox": [
+            15.0726,
+            48.0152,
+            32.7171,
+            62.3319
+          ]
+        },
+        {
+          "id": "source/lux",
+          "title": "Luxembourg",
+          "bbox": [
+            4.9408,
+            48.6529,
+            7.3257,
+            50.9777
+          ]
+        },
+        {
+          "id": "source/lva",
+          "title": "Latvia",
+          "bbox": [
+            13.6998,
+            48.4038,
+            35.5125,
+            65.3564
+          ]
+        },
+        {
+          "id": "source/maf",
+          "title": "Saint Martin",
+          "bbox": [
+            -63.3367,
+            17.8632,
+            -62.7874,
+            18.3083
+          ]
+        },
+        {
+          "id": "source/mar",
+          "title": "Morocco",
+          "bbox": [
+            -22.5654,
+            16.8785,
+            9.7851,
+            46.7059
+          ]
+        },
+        {
+          "id": "source/mco",
+          "title": "Monaco",
+          "bbox": [
+            7.3782,
+            43.6939,
+            7.4707,
+            43.7828
+          ]
+        },
+        {
+          "id": "source/mda",
+          "title": "Moldova",
+          "bbox": [
+            23.0697,
+            41.9202,
+            33.7098,
+            52.0382
+          ]
+        },
+        {
+          "id": "source/mdg",
+          "title": "Madagascar",
+          "bbox": [
+            29.5226,
+            -39.2601,
+            64.1392,
+            1.703
+          ]
+        },
+        {
+          "id": "source/mdv",
+          "title": "Maldives",
+          "bbox": [
+            64.8286,
+            -8.5136,
+            81.5696,
+            14.9162
+          ]
+        },
+        {
+          "id": "source/mex",
+          "title": "M\u00e9xico",
+          "bbox": [
+            -150.0221,
+            -17.1206,
+            -55.0551,
+            64.3743
+          ]
+        },
+        {
+          "id": "source/mhl",
+          "title": "Republic of the Marshall Islands",
+          "bbox": [
+            152.4687,
+            -5.2757,
+            180.0,
+            21.4856
+          ]
+        },
+        {
+          "id": "source/mkd",
+          "title": "North Macedonia",
+          "bbox": [
+            17.8722,
+            38.2736,
+            25.6151,
+            44.9549
+          ]
+        },
+        {
+          "id": "source/mli",
+          "title": "Mali",
+          "bbox": [
+            -28.7231,
+            -6.3425,
+            20.7286,
+            41.4834
+          ]
+        },
+        {
+          "id": "source/mlt",
+          "title": "Malta",
+          "bbox": [
+            13.7913,
+            35.4138,
+            14.9688,
+            36.4748
+          ]
+        },
+        {
+          "id": "source/mmr",
+          "title": "Myanmar",
+          "bbox": [
+            73.2325,
+            -9.3337,
+            120.1096,
+            47.4851
+          ]
+        },
+        {
+          "id": "source/mne",
+          "title": "Montenegro",
+          "bbox": [
+            16.5128,
+            39.9258,
+            22.2747,
+            45.4791
+          ]
+        },
+        {
+          "id": "source/mng",
+          "title": "Mongolia",
+          "bbox": [
+            55.5373,
+            9.3848,
+            152.1286,
+            84.3455
+          ]
+        },
+        {
+          "id": "source/mnp",
+          "title": "Northern Mariana Islands",
+          "bbox": [
+            138.443,
+            7.6672,
+            152.5082,
+            26.997
+          ]
+        },
+        {
+          "id": "source/moz",
+          "title": "Mo\u00e7ambique",
+          "bbox": [
+            13.8222,
+            -43.2605,
+            57.2331,
+            5.9198
+          ]
+        },
+        {
+          "id": "source/mrt",
+          "title": "Mauritanie",
+          "bbox": [
+            -29.6392,
+            2.1517,
+            7.759,
+            39.8475
+          ]
+        },
+        {
+          "id": "source/msr",
+          "title": "Montserrat",
+          "bbox": [
+            -62.3912,
+            16.5254,
+            -61.9951,
+            16.9737
+          ]
+        },
+        {
+          "id": "source/mtq",
+          "title": "Martinique",
+          "bbox": [
+            -61.7194,
+            13.8986,
+            -60.3195,
+            15.3689
+          ]
+        },
+        {
+          "id": "source/mus",
+          "title": "Mauritius",
+          "bbox": [
+            46.3972,
+            -30.714,
+            73.6919,
+            -0.1486
+          ]
+        },
+        {
+          "id": "source/mwi",
+          "title": "Malawi",
+          "bbox": [
+            24.9093,
+            -24.8921,
+            43.6808,
+            -1.605
+          ]
+        },
+        {
+          "id": "source/mys",
+          "title": "Malaysia",
+          "bbox": [
+            80.0117,
+            -18.774,
+            138.8987,
+            27.0096
+          ]
+        },
+        {
+          "id": "source/myt",
+          "title": "Mayotte",
+          "bbox": [
+            44.6497,
+            -13.3741,
+            45.6687,
+            -12.2679
+          ]
+        },
+        {
+          "id": "source/nam",
+          "title": "Namibia",
+          "bbox": [
+            -1.7886,
+            -42.495,
+            38.7876,
+            -3.4383
+          ]
+        },
+        {
+          "id": "source/ner",
+          "title": "Niger",
+          "bbox": [
+            -15.6645,
+            -4.1337,
+            31.8277,
+            39.3558
+          ]
+        },
+        {
+          "id": "source/nga",
+          "title": "Nigeria",
+          "bbox": [
+            -9.3417,
+            -7.7372,
+            26.6891,
+            25.9047
+          ]
+        },
+        {
+          "id": "source/nic",
+          "title": "Nicaragua",
+          "bbox": [
+            -92.6397,
+            5.7599,
+            -77.7968,
+            19.9772
+          ]
+        },
+        {
+          "id": "source/niu",
+          "title": "Niue",
+          "bbox": [
+            -170.1528,
+            -19.3585,
+            -169.5707,
+            -18.7495
+          ]
+        },
+        {
+          "id": "source/nld",
+          "title": "Netherlands",
+          "bbox": [
+            -0.611,
+            46.8316,
+            11.1461,
+            57.4851
+          ]
+        },
+        {
+          "id": "source/nor",
+          "title": "Norway",
+          "bbox": [
+            -23.5865,
+            30.0849,
+            59.4357,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/npl",
+          "title": "Nepal",
+          "bbox": [
+            71.9154,
+            18.2047,
+            96.3446,
+            38.5903
+          ]
+        },
+        {
+          "id": "source/nru",
+          "title": "Nauru",
+          "bbox": [
+            166.858,
+            -0.6057,
+            167.0101,
+            -0.4522
+          ]
+        },
+        {
+          "id": "source/nzl",
+          "title": "New Zealand",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/omn",
+          "title": "Oman",
+          "bbox": [
+            42.1356,
+            6.7779,
+            69.7037,
+            36.3712
+          ]
+        },
+        {
+          "id": "source/pak",
+          "title": "Pakistan",
+          "bbox": [
+            46.3757,
+            9.1916,
+            89.8849,
+            51.4106
+          ]
+        },
+        {
+          "id": "source/pan",
+          "title": "Panam\u00e1",
+          "bbox": [
+            -88.9271,
+            1.3254,
+            -71.2963,
+            15.5243
+          ]
+        },
+        {
+          "id": "source/per",
+          "title": "Per\u00fa",
+          "bbox": [
+            -99.6405,
+            -36.6632,
+            -50.34,
+            18.2737
+          ]
+        },
+        {
+          "id": "source/phl",
+          "title": "Philippines",
+          "bbox": [
+            97.7433,
+            -11.9473,
+            143.1396,
+            37.6565
+          ]
+        },
+        {
+          "id": "source/plw",
+          "title": "Palau",
+          "bbox": [
+            125.9965,
+            -2.1533,
+            139.8448,
+            13.2177
+          ]
+        },
+        {
+          "id": "source/png",
+          "title": "Papua New Guinea",
+          "bbox": [
+            122.1993,
+            -30.2974,
+            178.123,
+            17.8836
+          ]
+        },
+        {
+          "id": "source/pol",
+          "title": "Poland",
+          "bbox": [
+            4.1,
+            38.9791,
+            34.1687,
+            64.8587
+          ]
+        },
+        {
+          "id": "source/pri",
+          "title": "Puerto Rico",
+          "bbox": [
+            -70.6701,
+            15.1586,
+            -62.496,
+            21.2404
+          ]
+        },
+        {
+          "id": "source/prk",
+          "title": "Democratic People's Republic of Korea",
+          "bbox": [
+            117.7025,
+            31.1872,
+            137.161,
+            49.4978
+          ]
+        },
+        {
+          "id": "source/prt",
+          "title": "Portugal",
+          "bbox": [
+            -56.3482,
+            4.9501,
+            18.8901,
+            67.2338
+          ]
+        },
+        {
+          "id": "source/pry",
+          "title": "Paraguay",
+          "bbox": [
+            -71.0302,
+            -35.9775,
+            -45.8733,
+            -10.902
+          ]
+        },
+        {
+          "id": "source/pse",
+          "title": "State of Palestine",
+          "bbox": [
+            32.8644,
+            29.8656,
+            36.9276,
+            33.9067
+          ]
+        },
+        {
+          "id": "source/qat",
+          "title": "Qatar",
+          "bbox": [
+            49.0212,
+            22.7582,
+            53.3744,
+            27.8949
+          ]
+        },
+        {
+          "id": "source/reu",
+          "title": "R\u00e9union",
+          "bbox": [
+            54.5964,
+            -22.0099,
+            56.4567,
+            -20.2516
+          ]
+        },
+        {
+          "id": "source/rou",
+          "title": "Rom\u00e2nia",
+          "bbox": [
+            10.8087,
+            34.1657,
+            39.1686,
+            57.7187
+          ]
+        },
+        {
+          "id": "source/rus",
+          "title": "Russian Federation",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/rwa",
+          "title": "Rwanda",
+          "bbox": [
+            26.8237,
+            -4.8782,
+            32.9378,
+            0.9908
+          ]
+        },
+        {
+          "id": "source/sau",
+          "title": "Saudi Arabia",
+          "bbox": [
+            13.3222,
+            -5.0778,
+            76.8386,
+            53.4428
+          ]
+        },
+        {
+          "id": "source/sdn",
+          "title": "Sudan",
+          "bbox": [
+            5.045,
+            -8.1273,
+            55.351,
+            39.9115
+          ]
+        },
+        {
+          "id": "source/sen",
+          "title": "S\u00e9n\u00e9gal",
+          "bbox": [
+            -23.717,
+            6.1222,
+            -5.1593,
+            22.8787
+          ]
+        },
+        {
+          "id": "source/sgp",
+          "title": "Singapore",
+          "bbox": [
+            103.1229,
+            0.6759,
+            104.5713,
+            1.9536
+          ]
+        },
+        {
+          "id": "source/sjm",
+          "title": "Svalbard and Jan Mayen",
+          "bbox": [
+            -54.0582,
+            26.2526,
+            79.0625,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/slb",
+          "title": "Solomon Islands",
+          "bbox": [
+            141.172,
+            -26.6482,
+            180.0,
+            9.2482
+          ]
+        },
+        {
+          "id": "source/sle",
+          "title": "Sierra Leone",
+          "bbox": [
+            -16.3799,
+            3.8454,
+            -7.1966,
+            13.0773
+          ]
+        },
+        {
+          "id": "source/slv",
+          "title": "El Salvador",
+          "bbox": [
+            -92.566,
+            10.7115,
+            -85.2426,
+            16.8917
+          ]
+        },
+        {
+          "id": "source/smr",
+          "title": "San Marino",
+          "bbox": [
+            12.2906,
+            43.781,
+            12.6288,
+            44.1048
+          ]
+        },
+        {
+          "id": "source/som",
+          "title": "Somalia",
+          "bbox": [
+            27.3449,
+            -15.3148,
+            65.063,
+            25.6352
+          ]
+        },
+        {
+          "id": "source/spm",
+          "title": "Saint Pierre and Miquelon",
+          "bbox": [
+            -56.912,
+            46.3572,
+            -55.7321,
+            47.5378
+          ]
+        },
+        {
+          "id": "source/srb",
+          "title": "Serbia",
+          "bbox": [
+            15.1988,
+            38.3287,
+            26.9102,
+            49.0007
+          ]
+        },
+        {
+          "id": "source/ssd",
+          "title": "South Sudan",
+          "bbox": [
+            12.3496,
+            -8.3133,
+            47.7531,
+            24.0375
+          ]
+        },
+        {
+          "id": "source/stp",
+          "title": "S\u00e3o Tom\u00e9 e Pr\u00edncipe",
+          "bbox": [
+            4.7443,
+            -1.7296,
+            9.1782,
+            3.4171
+          ]
+        },
+        {
+          "id": "source/sur",
+          "title": "Suriname",
+          "bbox": [
+            -62.2706,
+            -2.3528,
+            -49.7935,
+            10.1991
+          ]
+        },
+        {
+          "id": "source/svk",
+          "title": "Slovakia",
+          "bbox": [
+            11.0996,
+            41.9976,
+            28.3004,
+            55.3473
+          ]
+        },
+        {
+          "id": "source/svn",
+          "title": "Slovenia",
+          "bbox": [
+            10.1542,
+            42.2005,
+            19.8181,
+            50.098
+          ]
+        },
+        {
+          "id": "source/swe",
+          "title": "Sweden",
+          "bbox": [
+            -3.3296,
+            41.2142,
+            38.1005,
+            82.9828
+          ]
+        },
+        {
+          "id": "source/swz",
+          "title": "Eswatini",
+          "bbox": [
+            29.1915,
+            -28.9168,
+            33.7335,
+            -24.1186
+          ]
+        },
+        {
+          "id": "source/sxm",
+          "title": "Sint Maarten (Dutch part)",
+          "bbox": [
+            -63.2652,
+            17.8787,
+            -62.886,
+            18.1904
+          ]
+        },
+        {
+          "id": "source/syc",
+          "title": "Seychelles",
+          "bbox": [
+            36.1128,
+            -20.297,
+            66.3851,
+            6.3765
+          ]
+        },
+        {
+          "id": "source/syr",
+          "title": "Syrian Arab Republic",
+          "bbox": [
+            28.8429,
+            25.5455,
+            49.1561,
+            44.0902
+          ]
+        },
+        {
+          "id": "source/tca",
+          "title": "Turks and Caicos Islands",
+          "bbox": [
+            -73.8843,
+            19.776,
+            -69.681,
+            23.3637
+          ]
+        },
+        {
+          "id": "source/tcd",
+          "title": "Tchad",
+          "bbox": [
+            -2.5408,
+            -8.5632,
+            40.0198,
+            39.4694
+          ]
+        },
+        {
+          "id": "source/tgo",
+          "title": "Togo",
+          "bbox": [
+            -5.1712,
+            1.0806,
+            6.8362,
+            16.1668
+          ]
+        },
+        {
+          "id": "source/tha",
+          "title": "Thailand",
+          "bbox": [
+            82.4913,
+            -9.239,
+            120.489,
+            35.3171
+          ]
+        },
+        {
+          "id": "source/tjk",
+          "title": "Tajikistan",
+          "bbox": [
+            59.5078,
+            28.848,
+            82.977,
+            48.8682
+          ]
+        },
+        {
+          "id": "source/tkm",
+          "title": "Turkmenistan",
+          "bbox": [
+            38.2259,
+            20.9396,
+            80.8675,
+            57.0075
+          ]
+        },
+        {
+          "id": "source/tls",
+          "title": "Timor-Leste",
+          "bbox": [
+            120.7472,
+            -12.8021,
+            130.6396,
+            -4.8294
+          ]
+        },
+        {
+          "id": "source/ton",
+          "title": "Kingdom of Tonga",
+          "bbox": [
+            -180.0,
+            -27.3464,
+            -167.848,
+            -9.6796
+          ]
+        },
+        {
+          "id": "source/tto",
+          "title": "TTO",
+          "bbox": [
+            -63.3682,
+            8.6049,
+            -59.054,
+            12.7976
+          ]
+        },
+        {
+          "id": "source/tun",
+          "title": "Tunisie",
+          "bbox": [
+            0.2044,
+            22.9235,
+            18.9263,
+            44.878
+          ]
+        },
+        {
+          "id": "source/tur",
+          "title": "T\u00fcrkiye",
+          "bbox": [
+            6.5191,
+            16.659,
+            63.9673,
+            61.2542
+          ]
+        },
+        {
+          "id": "source/tuv",
+          "title": "Tuvalu",
+          "bbox": [
+            172.3881,
+            -13.1014,
+            180.0,
+            -1.9364
+          ]
+        },
+        {
+          "id": "source/twn",
+          "title": "Republic Of China",
+          "bbox": [
+            111.0242,
+            15.0105,
+            127.6931,
+            32.0707
+          ]
+        },
+        {
+          "id": "source/tza",
+          "title": "United Republic of Tanzania",
+          "bbox": [
+            18.7343,
+            -22.6176,
+            51.2999,
+            9.8721
+          ]
+        },
+        {
+          "id": "source/uga",
+          "title": "Uganda",
+          "bbox": [
+            23.8593,
+            -7.1943,
+            40.7139,
+            9.9442
+          ]
+        },
+        {
+          "id": "source/ukr",
+          "title": "Ukraine",
+          "bbox": [
+            4.046,
+            26.2955,
+            58.3188,
+            70.4702
+          ]
+        },
+        {
+          "id": "source/ury",
+          "title": "Uraguay",
+          "bbox": [
+            -63.7912,
+            -40.3225,
+            -47.7458,
+            -24.7312
+          ]
+        },
+        {
+          "id": "source/usa",
+          "title": "United States",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "source/uzb",
+          "title": "Uzbekistan",
+          "bbox": [
+            38.861,
+            20.0487,
+            90.2679,
+            62.7408
+          ]
+        },
+        {
+          "id": "source/vct",
+          "title": "Saint Vincent and the Grenadines",
+          "bbox": [
+            -62.2657,
+            11.774,
+            -60.3093,
+            14.1882
+          ]
+        },
+        {
+          "id": "source/ven",
+          "title": "Venezuela (Rep\u00fablica Bolivariana de)",
+          "bbox": [
+            -86.9971,
+            -12.9934,
+            -46.1131,
+            26.1269
+          ]
+        },
+        {
+          "id": "source/vgb",
+          "title": "British Virgin Islands",
+          "bbox": [
+            -65.4299,
+            17.7263,
+            -63.6907,
+            19.3293
+          ]
+        },
+        {
+          "id": "source/vir",
+          "title": "United States Virgin Islands",
+          "bbox": [
+            -65.8428,
+            16.9325,
+            -63.8237,
+            19.1568
+          ]
+        },
+        {
+          "id": "source/vnm",
+          "title": "Viet Nam",
+          "bbox": [
+            85.6823,
+            -9.5305,
+            133.8548,
+            39.8542
+          ]
+        },
+        {
+          "id": "source/vut",
+          "title": "Vanuatu",
+          "bbox": [
+            159.3588,
+            -27.4372,
+            177.421,
+            -5.889
+          ]
+        },
+        {
+          "id": "source/wsm",
+          "title": "Samoa",
+          "bbox": [
+            -174.1822,
+            -15.428,
+            -170.0449,
+            -12.06
+          ]
+        },
+        {
+          "id": "source/xjk",
+          "title": "Jammu and Kashmir",
+          "bbox": [
+            68.0123,
+            26.7194,
+            84.8616,
+            41.5919
+          ]
+        },
+        {
+          "id": "source/yem",
+          "title": "Yemen",
+          "bbox": [
+            29.0914,
+            -0.6167,
+            67.2615,
+            31.7234
+          ]
+        },
+        {
+          "id": "source/zaf",
+          "title": "South Africa",
+          "bbox": [
+            -0.0412,
+            -51.3272,
+            49.4381,
+            -5.632
+          ]
+        },
+        {
+          "id": "source/zmb",
+          "title": "Zambia",
+          "bbox": [
+            10.2827,
+            -29.7908,
+            45.4231,
+            3.4415
+          ]
+        },
+        {
+          "id": "source/zwe",
+          "title": "Zimbabwe",
+          "bbox": [
+            17.408,
+            -30.2506,
+            40.8968,
+            -7.7776
+          ]
+        },
+        {
+          "id": "iso3/abw",
+          "title": "Aruba (ABW) edge-matched layers",
+          "bbox": [
+            -70.073,
+            12.3894,
+            -69.8445,
+            12.6234
+          ]
+        },
+        {
+          "id": "iso3/afg",
+          "title": "Afghanistan (AFG) edge-matched layers",
+          "bbox": [
+            60.5176,
+            29.3772,
+            74.8899,
+            38.4907
+          ]
+        },
+        {
+          "id": "iso3/ago",
+          "title": "Angola (AGO) edge-matched layers",
+          "bbox": [
+            11.6601,
+            -18.0391,
+            24.0879,
+            -4.3881
+          ]
+        },
+        {
+          "id": "iso3/aia",
+          "title": "Anguilla (AIA) edge-matched layers",
+          "bbox": [
+            -63.4293,
+            18.1327,
+            -62.9227,
+            18.5952
+          ]
+        },
+        {
+          "id": "iso3/ala",
+          "title": "\u00c5land Islands (ALA) edge-matched layers",
+          "bbox": [
+            19.131,
+            59.5039,
+            21.3267,
+            60.6656
+          ]
+        },
+        {
+          "id": "iso3/alb",
+          "title": "Albania (ALB) edge-matched layers",
+          "bbox": [
+            19.2569,
+            39.6135,
+            21.102,
+            42.6611
+          ]
+        },
+        {
+          "id": "iso3/and",
+          "title": "Andorra (AND) edge-matched layers",
+          "bbox": [
+            1.3924,
+            42.3729,
+            1.7867,
+            42.6559
+          ]
+        },
+        {
+          "id": "iso3/are",
+          "title": "United Arab Emirates (ARE) edge-matched layers",
+          "bbox": [
+            51.5194,
+            22.6315,
+            56.4488,
+            26.0694
+          ]
+        },
+        {
+          "id": "iso3/arg",
+          "title": "Argentina (ARG) edge-matched layers",
+          "bbox": [
+            -73.5604,
+            -55.0624,
+            -53.6374,
+            -21.781
+          ]
+        },
+        {
+          "id": "iso3/arm",
+          "title": "Armenia (ARM) edge-matched layers",
+          "bbox": [
+            43.4474,
+            38.8064,
+            46.6343,
+            41.3224
+          ]
+        },
+        {
+          "id": "iso3/asm",
+          "title": "American Samoa (ASM) edge-matched layers",
+          "bbox": [
+            -171.0899,
+            -14.5487,
+            -168.1433,
+            -11.0448
+          ]
+        },
+        {
+          "id": "iso3/ata",
+          "title": "Antarctica (ATA) edge-matched layers",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            -60.3551
+          ]
+        },
+        {
+          "id": "iso3/atf",
+          "title": "French Southern Territories (ATF) edge-matched layers",
+          "bbox": [
+            39.6399,
+            -50.0206,
+            77.6005,
+            -11.5137
+          ]
+        },
+        {
+          "id": "iso3/atg",
+          "title": "Antigua and Barbuda (ATG) edge-matched layers",
+          "bbox": [
+            -62.3482,
+            16.9323,
+            -61.6571,
+            17.7291
+          ]
+        },
+        {
+          "id": "iso3/aus",
+          "title": "Australia (AUS) edge-matched layers",
+          "bbox": [
+            112.921,
+            -55.1235,
+            159.2815,
+            -9.1391
+          ]
+        },
+        {
+          "id": "iso3/aut",
+          "title": "Austria (AUT) edge-matched layers",
+          "bbox": [
+            9.5307,
+            46.3699,
+            17.1608,
+            49.0705
+          ]
+        },
+        {
+          "id": "iso3/aze",
+          "title": "Azerbaijan (AZE) edge-matched layers",
+          "bbox": [
+            44.7633,
+            38.3547,
+            50.8441,
+            41.9123
+          ]
+        },
+        {
+          "id": "iso3/bdi",
+          "title": "Burundi (BDI) edge-matched layers",
+          "bbox": [
+            28.9695,
+            -4.5832,
+            30.8815,
+            -2.2643
+          ]
+        },
+        {
+          "id": "iso3/bel",
+          "title": "Belgium (BEL) edge-matched layers",
+          "bbox": [
+            2.492,
+            49.4834,
+            6.4896,
+            51.6253
+          ]
+        },
+        {
+          "id": "iso3/ben",
+          "title": "Benin (BEN) edge-matched layers",
+          "bbox": [
+            0.7281,
+            6.2352,
+            3.8431,
+            12.4086
+          ]
+        },
+        {
+          "id": "iso3/bes",
+          "title": "Bonaire, Sint Eustatius and Saba (BES) edge-matched layers",
+          "bbox": [
+            -68.4209,
+            12.0247,
+            -62.8884,
+            17.6534
+          ]
+        },
+        {
+          "id": "iso3/bfa",
+          "title": "Burkina Faso (BFA) edge-matched layers",
+          "bbox": [
+            -5.562,
+            9.4105,
+            2.4044,
+            15.1099
+          ]
+        },
+        {
+          "id": "iso3/bgd",
+          "title": "Bangladesh (BGD) edge-matched layers",
+          "bbox": [
+            87.9792,
+            20.5759,
+            92.7096,
+            26.6339
+          ]
+        },
+        {
+          "id": "iso3/bgr",
+          "title": "Bulgaria (BGR) edge-matched layers",
+          "bbox": [
+            22.3572,
+            41.2353,
+            28.6093,
+            44.2155
+          ]
+        },
+        {
+          "id": "iso3/bhr",
+          "title": "Bahrain (BHR) edge-matched layers",
+          "bbox": [
+            50.3102,
+            25.5693,
+            50.9065,
+            26.4874
+          ]
+        },
+        {
+          "id": "iso3/bhs",
+          "title": "Bahamas (BHS) edge-matched layers",
+          "bbox": [
+            -80.4762,
+            20.9129,
+            -72.7124,
+            27.2729
+          ]
+        },
+        {
+          "id": "iso3/bih",
+          "title": "Bosnia and Herzegovina (BIH) edge-matched layers",
+          "bbox": [
+            15.7287,
+            42.5555,
+            19.6237,
+            45.2765
+          ]
+        },
+        {
+          "id": "iso3/blm",
+          "title": "Saint Barth\u00e9lemy (BLM) edge-matched layers",
+          "bbox": [
+            -62.9512,
+            17.8708,
+            -62.789,
+            17.9741
+          ]
+        },
+        {
+          "id": "iso3/blr",
+          "title": "Belarus (BLR) edge-matched layers",
+          "bbox": [
+            23.1783,
+            51.2622,
+            32.7769,
+            56.1722
+          ]
+        },
+        {
+          "id": "iso3/blz",
+          "title": "Belize (BLZ) edge-matched layers",
+          "bbox": [
+            -89.2276,
+            15.8856,
+            -87.4855,
+            18.5979
+          ]
+        },
+        {
+          "id": "iso3/bmu",
+          "title": "Bermuda (BMU) edge-matched layers",
+          "bbox": [
+            -64.8875,
+            32.2433,
+            -64.6464,
+            32.3998
+          ]
+        },
+        {
+          "id": "iso3/bol",
+          "title": "Bolivia (Plurinational State of) (BOL) edge-matched layers",
+          "bbox": [
+            -69.6449,
+            -22.8981,
+            -57.4498,
+            -9.6687
+          ]
+        },
+        {
+          "id": "iso3/bra",
+          "title": "Brazil (BRA) edge-matched layers",
+          "bbox": [
+            -73.9832,
+            -33.7511,
+            -28.8476,
+            5.2718
+          ]
+        },
+        {
+          "id": "iso3/brb",
+          "title": "Barbados (BRB) edge-matched layers",
+          "bbox": [
+            -59.7062,
+            13.0294,
+            -59.4201,
+            13.3927
+          ]
+        },
+        {
+          "id": "iso3/brn",
+          "title": "Brunei Darussalam (BRN) edge-matched layers",
+          "bbox": [
+            114.0759,
+            4.0026,
+            115.3818,
+            5.1651
+          ]
+        },
+        {
+          "id": "iso3/btn",
+          "title": "Bhutan (BTN) edge-matched layers",
+          "bbox": [
+            88.7455,
+            26.6327,
+            92.1252,
+            28.247
+          ]
+        },
+        {
+          "id": "iso3/bvt",
+          "title": "Bouvet Island (BVT) edge-matched layers",
+          "bbox": [
+            3.2806,
+            -54.4652,
+            3.4334,
+            -54.3773
+          ]
+        },
+        {
+          "id": "iso3/bwa",
+          "title": "Botswana (BWA) edge-matched layers",
+          "bbox": [
+            19.9886,
+            -26.9371,
+            29.3753,
+            -17.7732
+          ]
+        },
+        {
+          "id": "iso3/caf",
+          "title": "Central African Republic (CAF) edge-matched layers",
+          "bbox": [
+            14.4151,
+            2.2231,
+            27.4583,
+            11.018
+          ]
+        },
+        {
+          "id": "iso3/can",
+          "title": "Canada (CAN) edge-matched layers",
+          "bbox": [
+            -141.0019,
+            41.6766,
+            -52.6194,
+            83.2753
+          ]
+        },
+        {
+          "id": "iso3/cck",
+          "title": "Cocos (Keeling) Islands (CCK) edge-matched layers",
+          "bbox": [
+            96.8127,
+            -12.2089,
+            96.9296,
+            -11.8217
+          ]
+        },
+        {
+          "id": "iso3/che",
+          "title": "Switzerland (CHE) edge-matched layers",
+          "bbox": [
+            5.803,
+            45.7553,
+            10.5384,
+            47.9234
+          ]
+        },
+        {
+          "id": "iso3/chl",
+          "title": "Chile (CHL) edge-matched layers",
+          "bbox": [
+            -109.4549,
+            -56.5387,
+            -66.416,
+            -17.4983
+          ]
+        },
+        {
+          "id": "iso3/chn",
+          "title": "China (CHN) edge-matched layers",
+          "bbox": [
+            73.4993,
+            18.1592,
+            134.7755,
+            53.561
+          ]
+        },
+        {
+          "id": "iso3/civ",
+          "title": "C\u00f4te d'Ivoire (CIV) edge-matched layers",
+          "bbox": [
+            -8.6023,
+            4.3299,
+            -2.4924,
+            10.7411
+          ]
+        },
+        {
+          "id": "iso3/cmr",
+          "title": "Cameroon (CMR) edge-matched layers",
+          "bbox": [
+            8.4908,
+            1.6559,
+            16.1944,
+            13.0833
+          ]
+        },
+        {
+          "id": "iso3/cod",
+          "title": "Democratic Republic of the Congo (COD) edge-matched layers",
+          "bbox": [
+            12.1953,
+            -13.459,
+            31.3773,
+            5.392
+          ]
+        },
+        {
+          "id": "iso3/cog",
+          "title": "Congo (COG) edge-matched layers",
+          "bbox": [
+            11.1532,
+            -5.0507,
+            18.6504,
+            3.7078
+          ]
+        },
+        {
+          "id": "iso3/cok",
+          "title": "Cook Islands (COK) edge-matched layers",
+          "bbox": [
+            -165.9249,
+            -21.9592,
+            -157.3196,
+            -8.914
+          ]
+        },
+        {
+          "id": "iso3/col",
+          "title": "Colombia (COL) edge-matched layers",
+          "bbox": [
+            -81.8418,
+            -4.2271,
+            -66.8463,
+            15.8865
+          ]
+        },
+        {
+          "id": "iso3/com",
+          "title": "Comoros (COM) edge-matched layers",
+          "bbox": [
+            43.126,
+            -12.5021,
+            44.6758,
+            -11.362
+          ]
+        },
+        {
+          "id": "iso3/cpt",
+          "title": "Clipperton Island (CPT) edge-matched layers",
+          "bbox": [
+            -109.2346,
+            10.2872,
+            -109.1998,
+            10.3196
+          ]
+        },
+        {
+          "id": "iso3/cpv",
+          "title": "Cabo Verde (CPV) edge-matched layers",
+          "bbox": [
+            -25.3632,
+            14.8032,
+            -22.6582,
+            17.3581
+          ]
+        },
+        {
+          "id": "iso3/cri",
+          "title": "Costa Rica (CRI) edge-matched layers",
+          "bbox": [
+            -87.102,
+            5.4992,
+            -82.4899,
+            11.2197
+          ]
+        },
+        {
+          "id": "iso3/cub",
+          "title": "Cuba (CUB) edge-matched layers",
+          "bbox": [
+            -84.9521,
+            19.7574,
+            -74.1317,
+            23.2768
+          ]
+        },
+        {
+          "id": "iso3/cuw",
+          "title": "Cura\u00e7ao (CUW) edge-matched layers",
+          "bbox": [
+            -69.1627,
+            11.9783,
+            -68.638,
+            12.3927
+          ]
+        },
+        {
+          "id": "iso3/cxr",
+          "title": "Christmas Island (CXR) edge-matched layers",
+          "bbox": [
+            105.5334,
+            -10.5701,
+            105.713,
+            -10.4123
+          ]
+        },
+        {
+          "id": "iso3/cym",
+          "title": "Cayman Islands (CYM) edge-matched layers",
+          "bbox": [
+            -81.4202,
+            19.2506,
+            -79.7229,
+            19.7569
+          ]
+        },
+        {
+          "id": "iso3/cyp",
+          "title": "Cyprus (CYP) edge-matched layers",
+          "bbox": [
+            32.2692,
+            34.6162,
+            34.6079,
+            35.7118
+          ]
+        },
+        {
+          "id": "iso3/cze",
+          "title": "Czechia (CZE) edge-matched layers",
+          "bbox": [
+            12.0906,
+            48.5243,
+            18.8593,
+            51.1162
+          ]
+        },
+        {
+          "id": "iso3/deu",
+          "title": "Germany (DEU) edge-matched layers",
+          "bbox": [
+            5.8392,
+            47.193,
+            15.0418,
+            55.0587
+          ]
+        },
+        {
+          "id": "iso3/dji",
+          "title": "Djibouti (DJI) edge-matched layers",
+          "bbox": [
+            41.7708,
+            10.913,
+            43.4574,
+            12.7136
+          ]
+        },
+        {
+          "id": "iso3/dma",
+          "title": "Dominica (DMA) edge-matched layers",
+          "bbox": [
+            -61.4896,
+            15.2032,
+            -61.2393,
+            15.6408
+          ]
+        },
+        {
+          "id": "iso3/dnk",
+          "title": "Denmark (DNK) edge-matched layers",
+          "bbox": [
+            8.0554,
+            54.5591,
+            15.1974,
+            57.7522
+          ]
+        },
+        {
+          "id": "iso3/dom",
+          "title": "Dominican Republic (DOM) edge-matched layers",
+          "bbox": [
+            -72.0075,
+            17.4701,
+            -68.3229,
+            20.0082
+          ]
+        },
+        {
+          "id": "iso3/dza",
+          "title": "Algeria (DZA) edge-matched layers",
+          "bbox": [
+            -8.6676,
+            18.9681,
+            11.9985,
+            37.1061
+          ]
+        },
+        {
+          "id": "iso3/ecu",
+          "title": "Ecuador (ECU) edge-matched layers",
+          "bbox": [
+            -92.0141,
+            -5.0272,
+            -75.1742,
+            1.6889
+          ]
+        },
+        {
+          "id": "iso3/egy",
+          "title": "Egypt (EGY) edge-matched layers",
+          "bbox": [
+            24.6968,
+            21.97,
+            36.2483,
+            31.6956
+          ]
+        },
+        {
+          "id": "iso3/eri",
+          "title": "Eritrea (ERI) edge-matched layers",
+          "bbox": [
+            36.4333,
+            12.3547,
+            43.1369,
+            18.0203
+          ]
+        },
+        {
+          "id": "iso3/esh",
+          "title": "Western Sahara (ESH) edge-matched layers",
+          "bbox": [
+            -17.1046,
+            20.7699,
+            -8.6675,
+            27.6673
+          ]
+        },
+        {
+          "id": "iso3/esp",
+          "title": "Spain (ESP) edge-matched layers",
+          "bbox": [
+            -18.1612,
+            27.6377,
+            4.3417,
+            43.814
+          ]
+        },
+        {
+          "id": "iso3/est",
+          "title": "Estonia (EST) edge-matched layers",
+          "bbox": [
+            21.7638,
+            57.5093,
+            28.21,
+            59.8399
+          ]
+        },
+        {
+          "id": "iso3/eth",
+          "title": "Ethiopia (ETH) edge-matched layers",
+          "bbox": [
+            32.9977,
+            3.4041,
+            48.0011,
+            14.8942
+          ]
+        },
+        {
+          "id": "iso3/fin",
+          "title": "Finland (FIN) edge-matched layers",
+          "bbox": [
+            20.5486,
+            59.6754,
+            31.5867,
+            70.0923
+          ]
+        },
+        {
+          "id": "iso3/fji",
+          "title": "Fiji (FJI) edge-matched layers",
+          "bbox": [
+            -180.0,
+            -21.7368,
+            180.0,
+            -12.4616
+          ]
+        },
+        {
+          "id": "iso3/flk",
+          "title": "Falkland Islands (Malvinas) (FLK) edge-matched layers",
+          "bbox": [
+            -61.4582,
+            -52.9191,
+            -57.6873,
+            -50.9966
+          ]
+        },
+        {
+          "id": "iso3/fra",
+          "title": "France (FRA) edge-matched layers",
+          "bbox": [
+            -5.151,
+            41.3332,
+            9.56,
+            51.1233
+          ]
+        },
+        {
+          "id": "iso3/fro",
+          "title": "Faroe Islands (FRO) edge-matched layers",
+          "bbox": [
+            -7.6919,
+            61.3374,
+            -6.2519,
+            62.4696
+          ]
+        },
+        {
+          "id": "iso3/fsm",
+          "title": "Micronesia (Federated States of) (FSM) edge-matched layers",
+          "bbox": [
+            137.4235,
+            1.0262,
+            163.0972,
+            10.0936
+          ]
+        },
+        {
+          "id": "iso3/gab",
+          "title": "Gabon (GAB) edge-matched layers",
+          "bbox": [
+            8.564,
+            -3.9601,
+            14.5269,
+            2.3181
+          ]
+        },
+        {
+          "id": "iso3/gbr",
+          "title": "United Kingdom of Great Britain and Northern Ireland (GBR) edge-matched layers",
+          "bbox": [
+            -13.6876,
+            49.8631,
+            1.8362,
+            60.9342
+          ]
+        },
+        {
+          "id": "iso3/geo",
+          "title": "Georgia (GEO) edge-matched layers",
+          "bbox": [
+            40.0066,
+            41.0552,
+            46.7368,
+            43.5866
+          ]
+        },
+        {
+          "id": "iso3/ggy",
+          "title": "Guernsey (GGY) edge-matched layers",
+          "bbox": [
+            -2.6763,
+            49.4001,
+            -2.1564,
+            49.7378
+          ]
+        },
+        {
+          "id": "iso3/gha",
+          "title": "Ghana (GHA) edge-matched layers",
+          "bbox": [
+            -3.2699,
+            4.7329,
+            1.2572,
+            11.175
+          ]
+        },
+        {
+          "id": "iso3/gib",
+          "title": "Gibraltar (GIB) edge-matched layers",
+          "bbox": [
+            -5.3674,
+            36.1089,
+            -5.3376,
+            36.155
+          ]
+        },
+        {
+          "id": "iso3/gin",
+          "title": "Guinea (GIN) edge-matched layers",
+          "bbox": [
+            -15.3667,
+            7.1906,
+            -7.6379,
+            12.7487
+          ]
+        },
+        {
+          "id": "iso3/glp",
+          "title": "Guadeloupe (GLP) edge-matched layers",
+          "bbox": [
+            -61.8555,
+            15.8105,
+            -61.0013,
+            16.5533
+          ]
+        },
+        {
+          "id": "iso3/gmb",
+          "title": "Gambia (GMB) edge-matched layers",
+          "bbox": [
+            -16.8298,
+            13.0622,
+            -13.7924,
+            13.8588
+          ]
+        },
+        {
+          "id": "iso3/gnb",
+          "title": "Guinea-Bissau (GNB) edge-matched layers",
+          "bbox": [
+            -16.7154,
+            10.8639,
+            -13.6265,
+            12.748
+          ]
+        },
+        {
+          "id": "iso3/gnq",
+          "title": "Equatorial Guinea (GNQ) edge-matched layers",
+          "bbox": [
+            5.6134,
+            -1.4887,
+            11.3622,
+            3.8506
+          ]
+        },
+        {
+          "id": "iso3/grc",
+          "title": "Greece (GRC) edge-matched layers",
+          "bbox": [
+            19.3539,
+            34.8009,
+            29.6476,
+            41.7668
+          ]
+        },
+        {
+          "id": "iso3/grd",
+          "title": "Grenada (GRD) edge-matched layers",
+          "bbox": [
+            -61.8025,
+            11.9849,
+            -61.3782,
+            12.5301
+          ]
+        },
+        {
+          "id": "iso3/grl",
+          "title": "Greenland (GRL) edge-matched layers",
+          "bbox": [
+            -73.2512,
+            59.6981,
+            -11.3511,
+            83.6725
+          ]
+        },
+        {
+          "id": "iso3/gtm",
+          "title": "Guatemala (GTM) edge-matched layers",
+          "bbox": [
+            -92.2321,
+            13.7347,
+            -88.2331,
+            17.8157
+          ]
+        },
+        {
+          "id": "iso3/guf",
+          "title": "French Guiana (GUF) edge-matched layers",
+          "bbox": [
+            -54.6032,
+            2.1111,
+            -51.6145,
+            5.7769
+          ]
+        },
+        {
+          "id": "iso3/gum",
+          "title": "Guam (GUM) edge-matched layers",
+          "bbox": [
+            144.6181,
+            13.2341,
+            144.957,
+            13.6544
+          ]
+        },
+        {
+          "id": "iso3/guy",
+          "title": "Guyana (GUY) edge-matched layers",
+          "bbox": [
+            -61.4108,
+            1.1693,
+            -56.4911,
+            8.5468
+          ]
+        },
+        {
+          "id": "iso3/hkg",
+          "title": "China, Hong Kong Special Administrative Region (HKG) edge-matched layers",
+          "bbox": [
+            113.8301,
+            22.1523,
+            114.4418,
+            22.6001
+          ]
+        },
+        {
+          "id": "iso3/hmd",
+          "title": "Heard Island and McDonald Islands (HMD) edge-matched layers",
+          "bbox": [
+            72.5781,
+            -53.2692,
+            73.8768,
+            -52.9027
+          ]
+        },
+        {
+          "id": "iso3/hnd",
+          "title": "Honduras (HND) edge-matched layers",
+          "bbox": [
+            -89.4017,
+            12.9808,
+            -82.4074,
+            17.4177
+          ]
+        },
+        {
+          "id": "iso3/hrv",
+          "title": "Croatia (HRV) edge-matched layers",
+          "bbox": [
+            13.4683,
+            42.3706,
+            19.4474,
+            46.5722
+          ]
+        },
+        {
+          "id": "iso3/hti",
+          "title": "Haiti (HTI) edge-matched layers",
+          "bbox": [
+            -74.5716,
+            17.997,
+            -71.5463,
+            20.1446
+          ]
+        },
+        {
+          "id": "iso3/hun",
+          "title": "Hungary (HUN) edge-matched layers",
+          "bbox": [
+            16.1139,
+            45.697,
+            22.8968,
+            48.6291
+          ]
+        },
+        {
+          "id": "iso3/idn",
+          "title": "Indonesia (IDN) edge-matched layers",
+          "bbox": [
+            94.9719,
+            -11.0077,
+            141.1481,
+            6.0767
+          ]
+        },
+        {
+          "id": "iso3/imn",
+          "title": "Isle of Man (IMN) edge-matched layers",
+          "bbox": [
+            -4.8381,
+            53.9805,
+            -4.3078,
+            54.418
+          ]
+        },
+        {
+          "id": "iso3/ind",
+          "title": "India (IND) edge-matched layers",
+          "bbox": [
+            68.4321,
+            6.7563,
+            97.1657,
+            33.2544
+          ]
+        },
+        {
+          "id": "iso3/irl",
+          "title": "Ireland (IRL) edge-matched layers",
+          "bbox": [
+            -10.6626,
+            51.3522,
+            -5.9799,
+            55.4511
+          ]
+        },
+        {
+          "id": "iso3/irn",
+          "title": "Iran (Islamic Republic of) (IRN) edge-matched layers",
+          "bbox": [
+            44.0326,
+            25.0592,
+            63.3333,
+            39.7822
+          ]
+        },
+        {
+          "id": "iso3/irq",
+          "title": "Iraq (IRQ) edge-matched layers",
+          "bbox": [
+            38.7937,
+            29.0612,
+            48.6187,
+            37.4114
+          ]
+        },
+        {
+          "id": "iso3/isl",
+          "title": "Iceland (ISL) edge-matched layers",
+          "bbox": [
+            -24.532,
+            63.2961,
+            -13.2734,
+            67.1505
+          ]
+        },
+        {
+          "id": "iso3/isr",
+          "title": "Israel (ISR) edge-matched layers",
+          "bbox": [
+            34.2673,
+            29.4906,
+            35.6846,
+            33.2908
+          ]
+        },
+        {
+          "id": "iso3/ita",
+          "title": "Italy (ITA) edge-matched layers",
+          "bbox": [
+            6.6268,
+            35.4694,
+            18.5205,
+            47.0921
+          ]
+        },
+        {
+          "id": "iso3/jam",
+          "title": "Jamaica (JAM) edge-matched layers",
+          "bbox": [
+            -78.3689,
+            16.9463,
+            -75.97,
+            18.6188
+          ]
+        },
+        {
+          "id": "iso3/jey",
+          "title": "Jersey (JEY) edge-matched layers",
+          "bbox": [
+            -2.2545,
+            48.9549,
+            -1.868,
+            49.3908
+          ]
+        },
+        {
+          "id": "iso3/jor",
+          "title": "Jordan (JOR) edge-matched layers",
+          "bbox": [
+            34.9602,
+            29.1842,
+            39.3012,
+            33.3747
+          ]
+        },
+        {
+          "id": "iso3/jpn",
+          "title": "Japan (JPN) edge-matched layers",
+          "bbox": [
+            122.9326,
+            20.4226,
+            154.0026,
+            45.5266
+          ]
+        },
+        {
+          "id": "iso3/kaz",
+          "title": "Kazakhstan (KAZ) edge-matched layers",
+          "bbox": [
+            46.4932,
+            40.5687,
+            87.3154,
+            55.4429
+          ]
+        },
+        {
+          "id": "iso3/ken",
+          "title": "Kenya (KEN) edge-matched layers",
+          "bbox": [
+            33.8207,
+            -4.744,
+            41.9069,
+            4.631
+          ]
+        },
+        {
+          "id": "iso3/kgz",
+          "title": "Kyrgyzstan (KGZ) edge-matched layers",
+          "bbox": [
+            69.2641,
+            39.181,
+            80.2282,
+            43.2662
+          ]
+        },
+        {
+          "id": "iso3/khm",
+          "title": "Cambodia (KHM) edge-matched layers",
+          "bbox": [
+            102.3337,
+            9.9115,
+            107.6345,
+            14.6907
+          ]
+        },
+        {
+          "id": "iso3/kir",
+          "title": "Kiribati (KIR) edge-matched layers",
+          "bbox": [
+            -174.5431,
+            -11.4465,
+            176.8476,
+            4.7717
+          ]
+        },
+        {
+          "id": "iso3/kna",
+          "title": "Saint Kitts and Nevis (KNA) edge-matched layers",
+          "bbox": [
+            -62.8642,
+            17.0023,
+            -62.3982,
+            17.4192
+          ]
+        },
+        {
+          "id": "iso3/kor",
+          "title": "Republic of Korea (KOR) edge-matched layers",
+          "bbox": [
+            124.6099,
+            33.1125,
+            130.9407,
+            38.6171
+          ]
+        },
+        {
+          "id": "iso3/kwt",
+          "title": "Kuwait (KWT) edge-matched layers",
+          "bbox": [
+            46.553,
+            28.4093,
+            48.7776,
+            30.1705
+          ]
+        },
+        {
+          "id": "iso3/lao",
+          "title": "Lao People's Democratic Republic (LAO) edge-matched layers",
+          "bbox": [
+            100.0839,
+            13.9097,
+            107.6351,
+            22.509
+          ]
+        },
+        {
+          "id": "iso3/lbn",
+          "title": "Lebanon (LBN) edge-matched layers",
+          "bbox": [
+            35.0982,
+            33.0366,
+            36.6941,
+            34.7243
+          ]
+        },
+        {
+          "id": "iso3/lbr",
+          "title": "Liberia (LBR) edge-matched layers",
+          "bbox": [
+            -11.4991,
+            4.3355,
+            -7.3693,
+            8.553
+          ]
+        },
+        {
+          "id": "iso3/lby",
+          "title": "Libya (LBY) edge-matched layers",
+          "bbox": [
+            9.3915,
+            19.5,
+            25.1496,
+            33.1664
+          ]
+        },
+        {
+          "id": "iso3/lca",
+          "title": "Saint Lucia (LCA) edge-matched layers",
+          "bbox": [
+            -61.1212,
+            13.7076,
+            -60.7697,
+            14.137
+          ]
+        },
+        {
+          "id": "iso3/lie",
+          "title": "Liechtenstein (LIE) edge-matched layers",
+          "bbox": [
+            9.4662,
+            46.9948,
+            9.642,
+            47.2896
+          ]
+        },
+        {
+          "id": "iso3/lka",
+          "title": "Sri Lanka (LKA) edge-matched layers",
+          "bbox": [
+            79.522,
+            5.8795,
+            81.9694,
+            9.8791
+          ]
+        },
+        {
+          "id": "iso3/lso",
+          "title": "Lesotho (LSO) edge-matched layers",
+          "bbox": [
+            26.9819,
+            -30.6777,
+            29.4562,
+            -28.5682
+          ]
+        },
+        {
+          "id": "iso3/ltu",
+          "title": "Lithuania (LTU) edge-matched layers",
+          "bbox": [
+            20.9538,
+            53.8258,
+            26.8355,
+            56.5047
+          ]
+        },
+        {
+          "id": "iso3/lux",
+          "title": "Luxembourg (LUX) edge-matched layers",
+          "bbox": [
+            5.7357,
+            49.3734,
+            6.5309,
+            50.1828
+          ]
+        },
+        {
+          "id": "iso3/lva",
+          "title": "Latvia (LVA) edge-matched layers",
+          "bbox": [
+            20.8961,
+            55.6747,
+            28.2778,
+            58.1194
+          ]
+        },
+        {
+          "id": "iso3/mac",
+          "title": "China, Macao Special Administrative Region (MAC) edge-matched layers",
+          "bbox": [
+            113.3894,
+            21.9658,
+            113.7675,
+            22.3244
+          ]
+        },
+        {
+          "id": "iso3/maf",
+          "title": "Saint Martin (French Part) (MAF) edge-matched layers",
+          "bbox": [
+            -63.1533,
+            18.0424,
+            -62.9703,
+            18.1252
+          ]
+        },
+        {
+          "id": "iso3/mar",
+          "title": "Morocco (MAR) edge-matched layers",
+          "bbox": [
+            -13.1721,
+            27.6673,
+            -0.9983,
+            35.9268
+          ]
+        },
+        {
+          "id": "iso3/mco",
+          "title": "Monaco (MCO) edge-matched layers",
+          "bbox": [
+            7.3951,
+            43.7062,
+            7.4399,
+            43.7519
+          ]
+        },
+        {
+          "id": "iso3/mda",
+          "title": "Republic of Moldova (MDA) edge-matched layers",
+          "bbox": [
+            26.6164,
+            45.4255,
+            30.1637,
+            48.5631
+          ]
+        },
+        {
+          "id": "iso3/mdg",
+          "title": "Madagascar (MDG) edge-matched layers",
+          "bbox": [
+            43.1813,
+            -25.6708,
+            50.5573,
+            -11.9498
+          ]
+        },
+        {
+          "id": "iso3/mdv",
+          "title": "Maldives (MDV) edge-matched layers",
+          "bbox": [
+            72.6384,
+            -0.7037,
+            73.7671,
+            7.1098
+          ]
+        },
+        {
+          "id": "iso3/mex",
+          "title": "Mexico (MEX) edge-matched layers",
+          "bbox": [
+            -118.3671,
+            14.4635,
+            -86.7107,
+            32.7187
+          ]
+        },
+        {
+          "id": "iso3/mhl",
+          "title": "Marshall Islands (MHL) edge-matched layers",
+          "bbox": [
+            160.7968,
+            4.5651,
+            172.1702,
+            14.6734
+          ]
+        },
+        {
+          "id": "iso3/mkd",
+          "title": "North Macedonia (MKD) edge-matched layers",
+          "bbox": [
+            20.4281,
+            40.7549,
+            23.0673,
+            42.3736
+          ]
+        },
+        {
+          "id": "iso3/mli",
+          "title": "Mali (MLI) edge-matched layers",
+          "bbox": [
+            -12.2403,
+            10.1436,
+            4.2667,
+            25.0011
+          ]
+        },
+        {
+          "id": "iso3/mlt",
+          "title": "Malta (MLT) edge-matched layers",
+          "bbox": [
+            14.1835,
+            35.7774,
+            14.5765,
+            36.0975
+          ]
+        },
+        {
+          "id": "iso3/mmr",
+          "title": "Myanmar (MMR) edge-matched layers",
+          "bbox": [
+            92.172,
+            9.598,
+            101.1703,
+            28.5478
+          ]
+        },
+        {
+          "id": "iso3/mne",
+          "title": "Montenegro (MNE) edge-matched layers",
+          "bbox": [
+            18.4335,
+            41.8469,
+            20.3529,
+            43.5582
+          ]
+        },
+        {
+          "id": "iso3/mng",
+          "title": "Mongolia (MNG) edge-matched layers",
+          "bbox": [
+            87.7345,
+            41.5818,
+            119.9315,
+            52.1484
+          ]
+        },
+        {
+          "id": "iso3/mnp",
+          "title": "Northern Mariana Islands (MNP) edge-matched layers",
+          "bbox": [
+            144.8862,
+            14.1104,
+            146.065,
+            20.5537
+          ]
+        },
+        {
+          "id": "iso3/moz",
+          "title": "Mozambique (MOZ) edge-matched layers",
+          "bbox": [
+            30.2156,
+            -26.9442,
+            40.9116,
+            -10.4707
+          ]
+        },
+        {
+          "id": "iso3/mrt",
+          "title": "Mauritania (MRT) edge-matched layers",
+          "bbox": [
+            -17.0826,
+            14.7183,
+            -4.8341,
+            27.3159
+          ]
+        },
+        {
+          "id": "iso3/msr",
+          "title": "Montserrat (MSR) edge-matched layers",
+          "bbox": [
+            -62.2419,
+            16.6744,
+            -62.1275,
+            16.8241
+          ]
+        },
+        {
+          "id": "iso3/mtq",
+          "title": "Martinique (MTQ) edge-matched layers",
+          "bbox": [
+            -61.3481,
+            14.3334,
+            -60.7219,
+            14.951
+          ]
+        },
+        {
+          "id": "iso3/mus",
+          "title": "Mauritius (MUS) edge-matched layers",
+          "bbox": [
+            56.5852,
+            -20.5532,
+            72.4947,
+            -5.2319
+          ]
+        },
+        {
+          "id": "iso3/mwi",
+          "title": "Malawi (MWI) edge-matched layers",
+          "bbox": [
+            32.6725,
+            -17.1693,
+            35.9475,
+            -9.3672
+          ]
+        },
+        {
+          "id": "iso3/mys",
+          "title": "Malaysia (MYS) edge-matched layers",
+          "bbox": [
+            98.936,
+            0.8539,
+            119.271,
+            7.3794
+          ]
+        },
+        {
+          "id": "iso3/myt",
+          "title": "Mayotte (MYT) edge-matched layers",
+          "bbox": [
+            44.9595,
+            -13.021,
+            45.3,
+            -12.6365
+          ]
+        },
+        {
+          "id": "iso3/nam",
+          "title": "Namibia (NAM) edge-matched layers",
+          "bbox": [
+            11.7367,
+            -28.9706,
+            25.2618,
+            -16.9635
+          ]
+        },
+        {
+          "id": "iso3/ncl",
+          "title": "New Caledonia (NCL) edge-matched layers",
+          "bbox": [
+            158.236,
+            -22.8817,
+            168.9587,
+            -18.025
+          ]
+        },
+        {
+          "id": "iso3/ner",
+          "title": "Niger (NER) edge-matched layers",
+          "bbox": [
+            0.1617,
+            11.6938,
+            16.0,
+            23.515
+          ]
+        },
+        {
+          "id": "iso3/nfk",
+          "title": "Norfolk Island (NFK) edge-matched layers",
+          "bbox": [
+            167.9084,
+            -29.1426,
+            167.9966,
+            -28.9886
+          ]
+        },
+        {
+          "id": "iso3/nga",
+          "title": "Nigeria (NGA) edge-matched layers",
+          "bbox": [
+            2.6716,
+            4.2078,
+            14.6881,
+            13.8856
+          ]
+        },
+        {
+          "id": "iso3/nic",
+          "title": "Nicaragua (NIC) edge-matched layers",
+          "bbox": [
+            -87.6919,
+            10.7081,
+            -82.747,
+            15.0297
+          ]
+        },
+        {
+          "id": "iso3/niu",
+          "title": "Niue (NIU) edge-matched layers",
+          "bbox": [
+            -169.9498,
+            -19.1554,
+            -169.7258,
+            -18.9226
+          ]
+        },
+        {
+          "id": "iso3/nld",
+          "title": "Netherlands (Kingdom of the) (NLD) edge-matched layers",
+          "bbox": [
+            3.3584,
+            50.7304,
+            7.2275,
+            53.626
+          ]
+        },
+        {
+          "id": "iso3/nor",
+          "title": "Norway (NOR) edge-matched layers",
+          "bbox": [
+            4.4993,
+            57.9315,
+            31.1684,
+            71.2242
+          ]
+        },
+        {
+          "id": "iso3/npl",
+          "title": "Nepal (NPL) edge-matched layers",
+          "bbox": [
+            80.0406,
+            26.3188,
+            88.2035,
+            30.4474
+          ]
+        },
+        {
+          "id": "iso3/nru",
+          "title": "Naoero (NRU) edge-matched layers",
+          "bbox": [
+            166.9081,
+            -0.5584,
+            166.959,
+            -0.4984
+          ]
+        },
+        {
+          "id": "iso3/nzl",
+          "title": "New Zealand (NZL) edge-matched layers",
+          "bbox": [
+            -178.8265,
+            -52.621,
+            179.0678,
+            -29.2223
+          ]
+        },
+        {
+          "id": "iso3/omn",
+          "title": "Oman (OMN) edge-matched layers",
+          "bbox": [
+            52.0,
+            16.6505,
+            59.8394,
+            26.5075
+          ]
+        },
+        {
+          "id": "iso3/pak",
+          "title": "Pakistan (PAK) edge-matched layers",
+          "bbox": [
+            60.873,
+            23.9171,
+            75.3815,
+            36.9088
+          ]
+        },
+        {
+          "id": "iso3/pan",
+          "title": "Panama (PAN) edge-matched layers",
+          "bbox": [
+            -83.0526,
+            7.2036,
+            -77.1586,
+            9.6697
+          ]
+        },
+        {
+          "id": "iso3/pcn",
+          "title": "Pitcairn (PCN) edge-matched layers",
+          "bbox": [
+            -130.7505,
+            -25.0805,
+            -124.7724,
+            -23.9171
+          ]
+        },
+        {
+          "id": "iso3/per",
+          "title": "Peru (PER) edge-matched layers",
+          "bbox": [
+            -81.3284,
+            -18.3511,
+            -68.6523,
+            -0.0388
+          ]
+        },
+        {
+          "id": "iso3/phl",
+          "title": "Philippines (PHL) edge-matched layers",
+          "bbox": [
+            116.9292,
+            4.5872,
+            126.6102,
+            21.1219
+          ]
+        },
+        {
+          "id": "iso3/plw",
+          "title": "Palau (PLW) edge-matched layers",
+          "bbox": [
+            131.113,
+            2.9698,
+            134.7233,
+            8.1723
+          ]
+        },
+        {
+          "id": "iso3/png",
+          "title": "Papua New Guinea (PNG) edge-matched layers",
+          "bbox": [
+            140.842,
+            -11.6817,
+            159.4924,
+            -0.7551
+          ]
+        },
+        {
+          "id": "iso3/pol",
+          "title": "Poland (POL) edge-matched layers",
+          "bbox": [
+            14.1229,
+            48.976,
+            24.1737,
+            54.9277
+          ]
+        },
+        {
+          "id": "iso3/pri",
+          "title": "Puerto Rico (PRI) edge-matched layers",
+          "bbox": [
+            -67.9804,
+            17.8813,
+            -65.1133,
+            18.5163
+          ]
+        },
+        {
+          "id": "iso3/prk",
+          "title": "Democratic People's Republic of Korea (PRK) edge-matched layers",
+          "bbox": [
+            124.0628,
+            37.6254,
+            130.6978,
+            43.0092
+          ]
+        },
+        {
+          "id": "iso3/prt",
+          "title": "Portugal (PRT) edge-matched layers",
+          "bbox": [
+            -31.2817,
+            30.0288,
+            -6.1827,
+            42.23
+          ]
+        },
+        {
+          "id": "iso3/pry",
+          "title": "Paraguay (PRY) edge-matched layers",
+          "bbox": [
+            -62.64,
+            -27.6069,
+            -54.2471,
+            -19.2877
+          ]
+        },
+        {
+          "id": "iso3/pse",
+          "title": "State of Palestine (PSE) edge-matched layers",
+          "bbox": [
+            34.1942,
+            31.2201,
+            35.6497,
+            32.5986
+          ]
+        },
+        {
+          "id": "iso3/pyf",
+          "title": "French Polynesia (PYF) edge-matched layers",
+          "bbox": [
+            -154.8972,
+            -27.9002,
+            -134.4433,
+            -7.8213
+          ]
+        },
+        {
+          "id": "iso3/qat",
+          "title": "Qatar (QAT) edge-matched layers",
+          "bbox": [
+            50.7195,
+            24.3325,
+            52.4171,
+            26.183
+          ]
+        },
+        {
+          "id": "iso3/reu",
+          "title": "R\u00e9union (REU) edge-matched layers",
+          "bbox": [
+            55.1657,
+            -21.4349,
+            55.8367,
+            -20.764
+          ]
+        },
+        {
+          "id": "iso3/rou",
+          "title": "Romania (ROU) edge-matched layers",
+          "bbox": [
+            20.2618,
+            43.6194,
+            29.7681,
+            48.2656
+          ]
+        },
+        {
+          "id": "iso3/rus",
+          "title": "Russian Federation (RUS) edge-matched layers",
+          "bbox": [
+            -180.0,
+            41.1858,
+            180.0,
+            81.9573
+          ]
+        },
+        {
+          "id": "iso3/rwa",
+          "title": "Rwanda (RWA) edge-matched layers",
+          "bbox": [
+            28.8572,
+            -2.8703,
+            30.9199,
+            -1.0474
+          ]
+        },
+        {
+          "id": "iso3/sau",
+          "title": "Saudi Arabia (SAU) edge-matched layers",
+          "bbox": [
+            34.4944,
+            16.3795,
+            55.6667,
+            32.1543
+          ]
+        },
+        {
+          "id": "iso3/sdn",
+          "title": "Sudan (SDN) edge-matched layers",
+          "bbox": [
+            21.8146,
+            8.6825,
+            38.8468,
+            22.2249
+          ]
+        },
+        {
+          "id": "iso3/sen",
+          "title": "Senegal (SEN) edge-matched layers",
+          "bbox": [
+            -17.5734,
+            12.3073,
+            -11.3458,
+            16.693
+          ]
+        },
+        {
+          "id": "iso3/sgp",
+          "title": "Singapore (SGP) edge-matched layers",
+          "bbox": [
+            103.5887,
+            1.1333,
+            104.4102,
+            1.5183
+          ]
+        },
+        {
+          "id": "iso3/sgs",
+          "title": "South Georgia and the South Sandwich Islands (SGS) edge-matched layers",
+          "bbox": [
+            -42.0219,
+            -59.529,
+            -26.2674,
+            -53.5464
+          ]
+        },
+        {
+          "id": "iso3/shn",
+          "title": "Saint Helena (SHN) edge-matched layers",
+          "bbox": [
+            -14.455,
+            -40.3716,
+            -5.5738,
+            -7.8557
+          ]
+        },
+        {
+          "id": "iso3/sjm",
+          "title": "Svalbard and Jan Mayen Islands (SJM) edge-matched layers",
+          "bbox": [
+            -9.0772,
+            70.8253,
+            33.5143,
+            80.8305
+          ]
+        },
+        {
+          "id": "iso3/slb",
+          "title": "Solomon Islands (SLB) edge-matched layers",
+          "bbox": [
+            155.5123,
+            -12.3077,
+            170.1921,
+            -5.0261
+          ]
+        },
+        {
+          "id": "iso3/sle",
+          "title": "Sierra Leone (SLE) edge-matched layers",
+          "bbox": [
+            -13.3148,
+            6.9158,
+            -10.2698,
+            10.0772
+          ]
+        },
+        {
+          "id": "iso3/slv",
+          "title": "El Salvador (SLV) edge-matched layers",
+          "bbox": [
+            -90.1372,
+            13.1037,
+            -87.6307,
+            14.5093
+          ]
+        },
+        {
+          "id": "iso3/smr",
+          "title": "San Marino (SMR) edge-matched layers",
+          "bbox": [
+            12.3989,
+            43.886,
+            12.5162,
+            43.9921
+          ]
+        },
+        {
+          "id": "iso3/som",
+          "title": "Somalia (SOM) edge-matched layers",
+          "bbox": [
+            40.9912,
+            -1.6621,
+            51.4151,
+            11.9883
+          ]
+        },
+        {
+          "id": "iso3/spm",
+          "title": "Saint Pierre and Miquelon (SPM) edge-matched layers",
+          "bbox": [
+            -56.4983,
+            46.7388,
+            -56.0991,
+            47.1443
+          ]
+        },
+        {
+          "id": "iso3/srb",
+          "title": "Serbia (SRB) edge-matched layers",
+          "bbox": [
+            18.839,
+            41.8576,
+            23.0064,
+            46.1997
+          ]
+        },
+        {
+          "id": "iso3/ssd",
+          "title": "South Sudan (SSD) edge-matched layers",
+          "bbox": [
+            24.1533,
+            3.4668,
+            35.949,
+            12.2364
+          ]
+        },
+        {
+          "id": "iso3/stp",
+          "title": "Sao Tome and Principe (STP) edge-matched layers",
+          "bbox": [
+            6.4353,
+            -0.0139,
+            7.4848,
+            1.7259
+          ]
+        },
+        {
+          "id": "iso3/sur",
+          "title": "Suriname (SUR) edge-matched layers",
+          "bbox": [
+            -58.0715,
+            1.8385,
+            -53.97,
+            6.0996
+          ]
+        },
+        {
+          "id": "iso3/svk",
+          "title": "Slovakia (SVK) edge-matched layers",
+          "bbox": [
+            16.8272,
+            47.6641,
+            22.5657,
+            49.6429
+          ]
+        },
+        {
+          "id": "iso3/svn",
+          "title": "Slovenia (SVN) edge-matched layers",
+          "bbox": [
+            13.3702,
+            45.3339,
+            16.5974,
+            47.0091
+          ]
+        },
+        {
+          "id": "iso3/swe",
+          "title": "Sweden (SWE) edge-matched layers",
+          "bbox": [
+            10.9576,
+            55.2386,
+            24.1666,
+            69.06
+          ]
+        },
+        {
+          "id": "iso3/swz",
+          "title": "Eswatini (SWZ) edge-matched layers",
+          "bbox": [
+            30.7906,
+            -27.362,
+            32.2335,
+            -25.6192
+          ]
+        },
+        {
+          "id": "iso3/sxm",
+          "title": "Sint Maarten (Dutch part) (SXM) edge-matched layers",
+          "bbox": [
+            -63.139,
+            18.0052,
+            -62.9983,
+            18.0641
+          ]
+        },
+        {
+          "id": "iso3/syc",
+          "title": "Seychelles (SYC) edge-matched layers",
+          "bbox": [
+            46.2033,
+            -10.2276,
+            56.2944,
+            -3.7103
+          ]
+        },
+        {
+          "id": "iso3/syr",
+          "title": "Syrian Arab Republic (SYR) edge-matched layers",
+          "bbox": [
+            35.5928,
+            32.2384,
+            42.3763,
+            37.3206
+          ]
+        },
+        {
+          "id": "iso3/tca",
+          "title": "Turks and Caicos Islands (TCA) edge-matched layers",
+          "bbox": [
+            -72.4828,
+            21.1707,
+            -71.0828,
+            21.9698
+          ]
+        },
+        {
+          "id": "iso3/tcd",
+          "title": "Chad (TCD) edge-matched layers",
+          "bbox": [
+            13.4706,
+            7.443,
+            24.0,
+            23.4524
+          ]
+        },
+        {
+          "id": "iso3/tgo",
+          "title": "Togo (TGO) edge-matched layers",
+          "bbox": [
+            -0.1669,
+            6.045,
+            1.874,
+            11.1729
+          ]
+        },
+        {
+          "id": "iso3/tha",
+          "title": "Thailand (THA) edge-matched layers",
+          "bbox": [
+            97.3434,
+            5.5772,
+            105.6754,
+            20.5397
+          ]
+        },
+        {
+          "id": "iso3/tjk",
+          "title": "Tajikistan (TJK) edge-matched layers",
+          "bbox": [
+            67.3372,
+            36.672,
+            75.154,
+            41.0449
+          ]
+        },
+        {
+          "id": "iso3/tkl",
+          "title": "Tokelau (TKL) edge-matched layers",
+          "bbox": [
+            -172.5207,
+            -9.4455,
+            -171.1818,
+            -8.5307
+          ]
+        },
+        {
+          "id": "iso3/tkm",
+          "title": "Turkmenistan (TKM) edge-matched layers",
+          "bbox": [
+            52.4471,
+            35.1291,
+            66.7074,
+            42.7983
+          ]
+        },
+        {
+          "id": "iso3/tls",
+          "title": "Timor-Leste (TLS) edge-matched layers",
+          "bbox": [
+            123.9458,
+            -9.5471,
+            127.3685,
+            -8.1269
+          ]
+        },
+        {
+          "id": "iso3/ton",
+          "title": "Tonga (TON) edge-matched layers",
+          "bbox": [
+            -176.2183,
+            -22.3511,
+            -173.688,
+            -15.5588
+          ]
+        },
+        {
+          "id": "iso3/tto",
+          "title": "Trinidad and Tobago (TTO) edge-matched layers",
+          "bbox": [
+            -62.0157,
+            9.9606,
+            -60.4796,
+            11.3625
+          ]
+        },
+        {
+          "id": "iso3/tun",
+          "title": "Tunisia (TUN) edge-matched layers",
+          "bbox": [
+            7.5103,
+            30.228,
+            11.5992,
+            37.561
+          ]
+        },
+        {
+          "id": "iso3/tur",
+          "title": "T\u00fcrkiye (TUR) edge-matched layers",
+          "bbox": [
+            25.6639,
+            35.8122,
+            44.8178,
+            42.1233
+          ]
+        },
+        {
+          "id": "iso3/tuv",
+          "title": "Tuvalu (TUV) edge-matched layers",
+          "bbox": [
+            176.0591,
+            -10.7944,
+            179.8711,
+            -5.6421
+          ]
+        },
+        {
+          "id": "iso3/twn",
+          "title": "Taiwan, Province of China (TWN) edge-matched layers",
+          "bbox": [
+            116.7102,
+            20.6971,
+            122.1092,
+            26.386
+          ]
+        },
+        {
+          "id": "iso3/tza",
+          "title": "United Republic of Tanzania (TZA) edge-matched layers",
+          "bbox": [
+            29.3154,
+            -11.7613,
+            40.4849,
+            -0.9064
+          ]
+        },
+        {
+          "id": "iso3/uga",
+          "title": "Uganda (UGA) edge-matched layers",
+          "bbox": [
+            29.5211,
+            -1.5195,
+            35.0556,
+            4.2244
+          ]
+        },
+        {
+          "id": "iso3/ukr",
+          "title": "Ukraine (UKR) edge-matched layers",
+          "bbox": [
+            22.1371,
+            44.3846,
+            40.2278,
+            52.3797
+          ]
+        },
+        {
+          "id": "iso3/umi",
+          "title": "United States Minor Outlying Islands (UMI) edge-matched layers",
+          "bbox": [
+            -177.3976,
+            -0.384,
+            166.6574,
+            28.2208
+          ]
+        },
+        {
+          "id": "iso3/ury",
+          "title": "Uruguay (URY) edge-matched layers",
+          "bbox": [
+            -58.4914,
+            -35.0381,
+            -53.0756,
+            -30.0569
+          ]
+        },
+        {
+          "id": "iso3/usa",
+          "title": "United States of America (USA) edge-matched layers",
+          "bbox": [
+            -179.1526,
+            18.9107,
+            179.7752,
+            71.4071
+          ]
+        },
+        {
+          "id": "iso3/uzb",
+          "title": "Uzbekistan (UZB) edge-matched layers",
+          "bbox": [
+            55.9982,
+            37.1145,
+            73.2189,
+            45.5901
+          ]
+        },
+        {
+          "id": "iso3/vat",
+          "title": "Holy See (VAT) edge-matched layers",
+          "bbox": [
+            12.4457,
+            41.9002,
+            12.4584,
+            41.9074
+          ]
+        },
+        {
+          "id": "iso3/vct",
+          "title": "Saint Vincent and the Grenadines (VCT) edge-matched layers",
+          "bbox": [
+            -61.4609,
+            12.5304,
+            -61.0277,
+            13.4834
+          ]
+        },
+        {
+          "id": "iso3/ven",
+          "title": "Venezuela (Bolivarian Republic of) (VEN) edge-matched layers",
+          "bbox": [
+            -73.367,
+            0.6475,
+            -59.8055,
+            15.6723
+          ]
+        },
+        {
+          "id": "iso3/vgb",
+          "title": "British Virgin Islands (VGB) edge-matched layers",
+          "bbox": [
+            -64.8502,
+            18.2478,
+            -64.2704,
+            18.7496
+          ]
+        },
+        {
+          "id": "iso3/vir",
+          "title": "United States Virgin Islands (VIR) edge-matched layers",
+          "bbox": [
+            -65.1128,
+            17.6451,
+            -64.5648,
+            18.5318
+          ]
+        },
+        {
+          "id": "iso3/vnm",
+          "title": "Viet Nam (VNM) edge-matched layers",
+          "bbox": [
+            102.1174,
+            8.3809,
+            109.5627,
+            23.4119
+          ]
+        },
+        {
+          "id": "iso3/vut",
+          "title": "Vanuatu (VUT) edge-matched layers",
+          "bbox": [
+            166.449,
+            -20.2525,
+            170.2383,
+            -13.0469
+          ]
+        },
+        {
+          "id": "iso3/wlf",
+          "title": "Wallis and Futuna Islands (WLF) edge-matched layers",
+          "bbox": [
+            -178.1818,
+            -14.3837,
+            -176.1248,
+            -13.1822
+          ]
+        },
+        {
+          "id": "iso3/wsm",
+          "title": "Samoa (WSM) edge-matched layers",
+          "bbox": [
+            -172.8041,
+            -14.0849,
+            -171.3984,
+            -13.3706
+          ]
+        },
+        {
+          "id": "iso3/xab",
+          "title": "Abyei (XAB) edge-matched layers",
+          "bbox": [
+            27.8333,
+            9.3472,
+            29.0,
+            10.1667
+          ]
+        },
+        {
+          "id": "iso3/xac",
+          "title": "Aksai Chin (XAC) edge-matched layers",
+          "bbox": [
+            77.9232,
+            33.3869,
+            80.3905,
+            35.9734
+          ]
+        },
+        {
+          "id": "iso3/xam",
+          "title": "Abu Musa and Tunb Islands (XAM) edge-matched layers",
+          "bbox": [
+            55.0036,
+            25.8217,
+            55.3502,
+            26.3076
+          ]
+        },
+        {
+          "id": "iso3/xap",
+          "title": "Arunachal Pradesh (XAP) edge-matched layers",
+          "bbox": [
+            91.5623,
+            26.8803,
+            97.3954,
+            29.3748
+          ]
+        },
+        {
+          "id": "iso3/xce",
+          "title": "Chumar East (XCE) edge-matched layers",
+          "bbox": [
+            78.6656,
+            32.6564,
+            78.746,
+            32.7097
+          ]
+        },
+        {
+          "id": "iso3/xch",
+          "title": "Chumar (XCH) edge-matched layers",
+          "bbox": [
+            78.5693,
+            32.5978,
+            78.6411,
+            32.6423
+          ]
+        },
+        {
+          "id": "iso3/xco",
+          "title": "Conejo Island (XCO) edge-matched layers",
+          "bbox": [
+            -87.744,
+            13.3469,
+            -87.7418,
+            13.3487
+          ]
+        },
+        {
+          "id": "iso3/xcr",
+          "title": "Congo River (XCR) edge-matched layers",
+          "bbox": [
+            14.8692,
+            -4.7517,
+            17.7237,
+            -0.5047
+          ]
+        },
+        {
+          "id": "iso3/xde",
+          "title": "Demchok (XDE) edge-matched layers",
+          "bbox": [
+            79.1427,
+            32.5191,
+            79.5613,
+            33.2379
+          ]
+        },
+        {
+          "id": "iso3/xdi",
+          "title": "Doumeira Islands (XDI) edge-matched layers",
+          "bbox": [
+            43.125,
+            12.6946,
+            43.1689,
+            12.7386
+          ]
+        },
+        {
+          "id": "iso3/xds",
+          "title": "Dramana-Shakatoe (XDS) edge-matched layers",
+          "bbox": [
+            89.0027,
+            27.5078,
+            89.1622,
+            27.6169
+          ]
+        },
+        {
+          "id": "iso3/xgr",
+          "title": "Geyser Reef (XGR) edge-matched layers",
+          "bbox": [
+            46.4274,
+            -12.367,
+            46.4965,
+            -12.2862
+          ]
+        },
+        {
+          "id": "iso3/xhi",
+          "title": "Hans Island (XHI) edge-matched layers",
+          "bbox": [
+            -66.492,
+            80.8155,
+            -66.4152,
+            80.8374
+          ]
+        },
+        {
+          "id": "iso3/xhm",
+          "title": "Hunter and Matthew Islands (XHM) edge-matched layers",
+          "bbox": [
+            171.3502,
+            -22.3998,
+            172.09,
+            -22.3396
+          ]
+        },
+        {
+          "id": "iso3/xht",
+          "title": "Hala'ib Triangle (XHT) edge-matched layers",
+          "bbox": [
+            34.0806,
+            22.0,
+            36.8945,
+            23.1773
+          ]
+        },
+        {
+          "id": "iso3/xib",
+          "title": "Brazilian Island (XIB) edge-matched layers",
+          "bbox": [
+            -57.6485,
+            -30.1938,
+            -57.6046,
+            -30.1717
+          ]
+        },
+        {
+          "id": "iso3/xik",
+          "title": "Imia/Kardak (XIK) edge-matched layers",
+          "bbox": [
+            27.1441,
+            37.0463,
+            27.1512,
+            37.0505
+          ]
+        },
+        {
+          "id": "iso3/xit",
+          "title": "Ilemi Triangle (XIT) edge-matched layers",
+          "bbox": [
+            34.377,
+            4.6171,
+            35.5988,
+            5.0334
+          ]
+        },
+        {
+          "id": "iso3/xjk",
+          "title": "Jammu and Kashmir (XJK) edge-matched layers",
+          "bbox": [
+            72.5128,
+            32.2751,
+            79.3059,
+            37.0841
+          ]
+        },
+        {
+          "id": "iso3/xjl",
+          "title": "Latrun No Man's Land (XJL) edge-matched layers",
+          "bbox": [
+            34.9557,
+            31.7444,
+            35.4958,
+            32.402
+          ]
+        },
+        {
+          "id": "iso3/xjn",
+          "title": "Jadh-Nelang (XJN) edge-matched layers",
+          "bbox": [
+            78.8826,
+            30.9493,
+            79.4173,
+            31.459
+          ]
+        },
+        {
+          "id": "iso3/xka",
+          "title": "Kalapani (XKA) edge-matched layers",
+          "bbox": [
+            80.9169,
+            30.177,
+            81.0452,
+            30.2467
+          ]
+        },
+        {
+          "id": "iso3/xki",
+          "title": "Kuril Islands (XKI) edge-matched layers",
+          "bbox": [
+            145.3987,
+            43.3391,
+            148.895,
+            45.5576
+          ]
+        },
+        {
+          "id": "iso3/xko",
+          "title": "Koalou (XKO) edge-matched layers",
+          "bbox": [
+            0.9167,
+            10.986,
+            0.9717,
+            11.03
+          ]
+        },
+        {
+          "id": "iso3/xkt",
+          "title": "Koktash-Khoji Alo (XKT) edge-matched layers",
+          "bbox": [
+            70.4861,
+            39.8976,
+            70.559,
+            39.9661
+          ]
+        },
+        {
+          "id": "iso3/xku",
+          "title": "Kaurik (XKU) edge-matched layers",
+          "bbox": [
+            78.4284,
+            31.9477,
+            78.7796,
+            32.2759
+          ]
+        },
+        {
+          "id": "iso3/xlb",
+          "title": "Lapthal-Barahoti (XLB) edge-matched layers",
+          "bbox": [
+            79.7006,
+            30.6394,
+            80.2493,
+            31.0058
+          ]
+        },
+        {
+          "id": "iso3/xle",
+          "title": "Leilek (XLE) edge-matched layers",
+          "bbox": [
+            69.5962,
+            40.0734,
+            70.0553,
+            40.2492
+          ]
+        },
+        {
+          "id": "iso3/xlr",
+          "title": "Liancourt Rocks (XLR) edge-matched layers",
+          "bbox": [
+            131.8613,
+            37.2379,
+            131.8728,
+            37.2478
+          ]
+        },
+        {
+          "id": "iso3/xma",
+          "title": "Machias Seal Island (XMA) edge-matched layers",
+          "bbox": [
+            -67.1034,
+            44.4997,
+            -67.0865,
+            44.5386
+          ]
+        },
+        {
+          "id": "iso3/xmb",
+          "title": "Mont Blanc (XMB) edge-matched layers",
+          "bbox": [
+            6.8585,
+            45.8241,
+            6.8726,
+            45.8395
+          ]
+        },
+        {
+          "id": "iso3/xmo",
+          "title": "Moselle River (XMO) edge-matched layers",
+          "bbox": [
+            6.1123,
+            49.4692,
+            6.5312,
+            50.1299
+          ]
+        },
+        {
+          "id": "iso3/xmr",
+          "title": "Minerva Reefs (XMR) edge-matched layers",
+          "bbox": [
+            -179.1768,
+            -23.9629,
+            -178.883,
+            -23.6092
+          ]
+        },
+        {
+          "id": "iso3/xms",
+          "title": "Bir Tawil (XMS) edge-matched layers",
+          "bbox": [
+            33.1724,
+            21.7249,
+            34.0806,
+            22.0
+          ]
+        },
+        {
+          "id": "iso3/xpa",
+          "title": "Parsley Island (XPA) edge-matched layers",
+          "bbox": [
+            -5.4219,
+            35.9122,
+            -5.416,
+            35.9166
+          ]
+        },
+        {
+          "id": "iso3/xpi",
+          "title": "Paracel Islands (XPI) edge-matched layers",
+          "bbox": [
+            111.1929,
+            15.774,
+            112.7739,
+            17.0662
+          ]
+        },
+        {
+          "id": "iso3/xsa",
+          "title": "Sapodilla Cayes (XSA) edge-matched layers",
+          "bbox": [
+            -88.3364,
+            16.0847,
+            -88.2087,
+            16.2197
+          ]
+        },
+        {
+          "id": "iso3/xsi",
+          "title": "Spratly Islands (XSI) edge-matched layers",
+          "bbox": [
+            111.6641,
+            7.3683,
+            116.4926,
+            11.4553
+          ]
+        },
+        {
+          "id": "iso3/xsk",
+          "title": "Senkaku Islands (XSK) edge-matched layers",
+          "bbox": [
+            123.4578,
+            25.7203,
+            124.5615,
+            25.9291
+          ]
+        },
+        {
+          "id": "iso3/xsp",
+          "title": "Shipki Pass (XSP) edge-matched layers",
+          "bbox": [
+            78.6496,
+            31.7806,
+            78.7494,
+            31.8854
+          ]
+        },
+        {
+          "id": "iso3/xsr",
+          "title": "Scarborough Reef (XSR) edge-matched layers",
+          "bbox": [
+            117.7103,
+            15.1014,
+            117.849,
+            15.2259
+          ]
+        },
+        {
+          "id": "iso3/xuk",
+          "title": "Akrotiri and Dhekelia (XUK) edge-matched layers",
+          "bbox": [
+            32.7549,
+            34.5624,
+            33.9166,
+            35.1237
+          ]
+        },
+        {
+          "id": "iso3/xvo",
+          "title": "Vorukh NW-Ak Sai (XVO) edge-matched layers",
+          "bbox": [
+            70.4928,
+            39.8639,
+            70.5317,
+            39.8967
+          ]
+        },
+        {
+          "id": "iso3/yem",
+          "title": "Yemen (YEM) edge-matched layers",
+          "bbox": [
+            41.815,
+            12.1079,
+            54.5361,
+            18.9996
+          ]
+        },
+        {
+          "id": "iso3/zaf",
+          "title": "South Africa (ZAF) edge-matched layers",
+          "bbox": [
+            16.454,
+            -46.9949,
+            38.0033,
+            -22.1254
+          ]
+        },
+        {
+          "id": "iso3/zmb",
+          "title": "Zambia (ZMB) edge-matched layers",
+          "bbox": [
+            21.9094,
+            -18.0775,
+            33.709,
+            -8.1652
+          ]
+        },
+        {
+          "id": "iso3/zwe",
+          "title": "Zimbabwe (ZWE) edge-matched layers",
+          "bbox": [
+            25.2374,
+            -22.422,
+            33.082,
+            -15.6096
           ]
         }
       ]
@@ -51977,7 +57409,7 @@
     },
     {
       "id": "global-data",
-      "collection_count": 289,
+      "collection_count": 434,
       "collections": [
         {
           "id": "confidence",
@@ -52275,8 +57707,8 @@
           "bbox": [
             -102.4039,
             -38.9261,
-            145.7658,
-            67.8946
+            154.0052,
+            70.0718
           ]
         },
         {
@@ -52367,6 +57799,1456 @@
             46.4014,
             17.1605,
             49.0179
+          ]
+        },
+        {
+          "id": "at_2018_background",
+          "title": "Austria \u2014 2018, background chips",
+          "bbox": [
+            9.7144,
+            46.4469,
+            16.7915,
+            48.6627
+          ]
+        },
+        {
+          "id": "at_2019_background",
+          "title": "Austria \u2014 2019, background chips",
+          "bbox": [
+            9.6586,
+            46.4486,
+            16.8194,
+            48.602
+          ]
+        },
+        {
+          "id": "at_2020_background",
+          "title": "Austria \u2014 2020, background chips",
+          "bbox": [
+            9.607,
+            46.4483,
+            16.7653,
+            48.807
+          ]
+        },
+        {
+          "id": "at_2021_background",
+          "title": "Austria \u2014 2021, background chips",
+          "bbox": [
+            9.6591,
+            46.4465,
+            16.8475,
+            48.8244
+          ]
+        },
+        {
+          "id": "at_2022_background",
+          "title": "Austria \u2014 2022, background chips",
+          "bbox": [
+            9.6068,
+            46.4474,
+            16.8207,
+            48.6627
+          ]
+        },
+        {
+          "id": "at_2023_background",
+          "title": "Austria \u2014 2023, background chips",
+          "bbox": [
+            9.6331,
+            46.5017,
+            16.8468,
+            48.6626
+          ]
+        },
+        {
+          "id": "at_2024_background",
+          "title": "Austria \u2014 2024, background chips",
+          "bbox": [
+            9.6329,
+            46.4821,
+            16.8201,
+            48.6628
+          ]
+        },
+        {
+          "id": "at_2025_background",
+          "title": "Austria \u2014 2025, background chips",
+          "bbox": [
+            9.6589,
+            46.4843,
+            16.8188,
+            48.6268
+          ]
+        },
+        {
+          "id": "be_vlg_2018_background",
+          "title": "Belgium, Flanders \u2014 2018, background chips",
+          "bbox": [
+            2.5999,
+            51.1088,
+            4.3765,
+            51.3788
+          ]
+        },
+        {
+          "id": "be_vlg_2019_background",
+          "title": "Belgium, Flanders \u2014 2019, background chips",
+          "bbox": [
+            2.5713,
+            50.9741,
+            5.5364,
+            51.3611
+          ]
+        },
+        {
+          "id": "be_vlg_2020_background",
+          "title": "Belgium, Flanders \u2014 2020, background chips",
+          "bbox": [
+            2.5997,
+            51.1268,
+            4.4613,
+            51.2713
+          ]
+        },
+        {
+          "id": "be_vlg_2021_background",
+          "title": "Belgium, Flanders \u2014 2021, background chips",
+          "bbox": [
+            2.6569,
+            51.0118,
+            5.4529,
+            51.3792
+          ]
+        },
+        {
+          "id": "be_vlg_2022_background",
+          "title": "Belgium, Flanders \u2014 2022, background chips",
+          "bbox": [
+            2.5143,
+            51.0675,
+            5.3702,
+            51.3791
+          ]
+        },
+        {
+          "id": "be_vlg_2023_background",
+          "title": "Belgium, Flanders \u2014 2023, background chips",
+          "bbox": [
+            2.5427,
+            51.1086,
+            5.2917,
+            51.3791
+          ]
+        },
+        {
+          "id": "be_vlg_2024_background",
+          "title": "Belgium, Flanders \u2014 2024, background chips",
+          "bbox": [
+            2.5429,
+            51.0352,
+            4.4333,
+            51.3789
+          ]
+        },
+        {
+          "id": "be_vlg_2025_background",
+          "title": "Belgium, Flanders \u2014 2025, background chips",
+          "bbox": [
+            2.771,
+            51.0532,
+            4.5759,
+            51.379
+          ]
+        },
+        {
+          "id": "be_wal_2022_background",
+          "title": "Belgium, Wallonia \u2014 2022, background chips",
+          "bbox": [
+            4.395,
+            49.6059,
+            6.2298,
+            50.65
+          ]
+        },
+        {
+          "id": "bg_2021_background",
+          "title": "Bulgaria \u2014 2021, background chips",
+          "bbox": [
+            22.4073,
+            41.269,
+            28.6338,
+            43.7036
+          ]
+        },
+        {
+          "id": "bg_2022_background",
+          "title": "Bulgaria \u2014 2022, background chips",
+          "bbox": [
+            22.4157,
+            41.2506,
+            28.6139,
+            43.8525
+          ]
+        },
+        {
+          "id": "bg_2023_background",
+          "title": "Bulgaria \u2014 2023, background chips",
+          "bbox": [
+            22.4153,
+            41.2502,
+            28.6124,
+            43.7403
+          ]
+        },
+        {
+          "id": "bg_2024_background",
+          "title": "Bulgaria \u2014 2024, background chips",
+          "bbox": [
+            22.4149,
+            41.2859,
+            28.4809,
+            43.7839
+          ]
+        },
+        {
+          "id": "bg_2025_background",
+          "title": "Bulgaria \u2014 2025, background chips",
+          "bbox": [
+            22.4397,
+            41.3307,
+            28.6348,
+            43.8708
+          ]
+        },
+        {
+          "id": "ch_ai_2025_background",
+          "title": "Switzerland, Appenzell Innerrhoden \u2014 2025, background chips",
+          "bbox": [
+            9.3173,
+            47.2407,
+            9.476,
+            47.295
+          ]
+        },
+        {
+          "id": "ch_ar_2025_background",
+          "title": "Switzerland, Appenzell Ausserrhoden \u2014 2025, background chips",
+          "bbox": [
+            9.2379,
+            47.241,
+            9.3438,
+            47.2772
+          ]
+        },
+        {
+          "id": "ch_be_2025_background",
+          "title": "Switzerland, Bern \u2014 2025, background chips",
+          "bbox": [
+            7.0477,
+            46.3279,
+            8.4508,
+            47.2661
+          ]
+        },
+        {
+          "id": "ch_fr_2025_background",
+          "title": "Switzerland, Fribourg \u2014 2025, background chips",
+          "bbox": [
+            6.7959,
+            46.5035,
+            7.3794,
+            46.9721
+          ]
+        },
+        {
+          "id": "ch_ge_2025_background",
+          "title": "Switzerland, Geneva \u2014 2025, background chips",
+          "bbox": [
+            6.0949,
+            46.1794,
+            6.1985,
+            46.2532
+          ]
+        },
+        {
+          "id": "ch_lu_2025_background",
+          "title": "Switzerland, Luzern \u2014 2025, background chips",
+          "bbox": [
+            7.9508,
+            46.769,
+            8.4212,
+            47.0241
+          ]
+        },
+        {
+          "id": "ch_sg_2025_background",
+          "title": "Switzerland, St. Gallen \u2014 2025, background chips",
+          "bbox": [
+            9.0792,
+            46.8989,
+            9.558,
+            47.5464
+          ]
+        },
+        {
+          "id": "ch_sz_2025_background",
+          "title": "Switzerland, Schwyz \u2014 2025, background chips",
+          "bbox": [
+            8.6847,
+            46.8814,
+            8.9474,
+            47.0795
+          ]
+        },
+        {
+          "id": "ch_tg_2025_background",
+          "title": "Switzerland, Thurgau \u2014 2025, background chips",
+          "bbox": [
+            9.2396,
+            47.5284,
+            9.4784,
+            47.6551
+          ]
+        },
+        {
+          "id": "ch_ur_2025_background",
+          "title": "Switzerland, Uri \u2014 2025, background chips",
+          "bbox": [
+            8.3985,
+            46.5381,
+            8.9213,
+            46.9354
+          ]
+        },
+        {
+          "id": "ch_vs_2025_background",
+          "title": "Switzerland, Valais \u2014 2025, background chips",
+          "bbox": [
+            6.7903,
+            45.8761,
+            8.4524,
+            46.6461
+          ]
+        },
+        {
+          "id": "ch_zg_2025_background",
+          "title": "Switzerland, Zug \u2014 2025, background chips",
+          "bbox": [
+            8.4722,
+            47.1503,
+            8.4988,
+            47.1684
+          ]
+        },
+        {
+          "id": "ch_zh_2025_background",
+          "title": "Switzerland, Z\u00fcrich \u2014 2025, background chips",
+          "bbox": [
+            8.523,
+            47.223,
+            8.7094,
+            47.3846
+          ]
+        },
+        {
+          "id": "de_nds_2025_background",
+          "title": "Germany, Lower Saxony/Bremen/Hamburg \u2014 2025, background chips",
+          "bbox": [
+            6.6413,
+            51.3231,
+            11.4146,
+            53.914
+          ]
+        },
+        {
+          "id": "de_sh_2023_background",
+          "title": "Germany, Schleswig-Holstein \u2014 2023, background chips",
+          "bbox": [
+            7.8351,
+            53.6615,
+            11.3105,
+            55.0814
+          ]
+        },
+        {
+          "id": "de_sh_2024_background",
+          "title": "Germany, Schleswig-Holstein \u2014 2024, background chips",
+          "bbox": [
+            7.8662,
+            53.4886,
+            11.2559,
+            55.0636
+          ]
+        },
+        {
+          "id": "de_sh_2025_background",
+          "title": "Germany, Schleswig-Holstein \u2014 2025, background chips",
+          "bbox": [
+            8.2518,
+            53.5289,
+            11.3444,
+            55.0277
+          ]
+        },
+        {
+          "id": "dk_2017_background",
+          "title": "Denmark \u2014 2017, background chips",
+          "bbox": [
+            8.0693,
+            54.5633,
+            15.2207,
+            57.6115
+          ]
+        },
+        {
+          "id": "dk_2018_background",
+          "title": "Denmark \u2014 2018, background chips",
+          "bbox": [
+            8.0486,
+            54.5625,
+            15.0938,
+            57.7511
+          ]
+        },
+        {
+          "id": "dk_2019_background",
+          "title": "Denmark \u2014 2019, background chips",
+          "bbox": [
+            8.0667,
+            54.6074,
+            15.1881,
+            57.698
+          ]
+        },
+        {
+          "id": "dk_2020_background",
+          "title": "Denmark \u2014 2020, background chips",
+          "bbox": [
+            8.0482,
+            54.7787,
+            15.2206,
+            57.7686
+          ]
+        },
+        {
+          "id": "dk_2021_background",
+          "title": "Denmark \u2014 2021, background chips",
+          "bbox": [
+            8.0675,
+            54.5647,
+            15.1892,
+            57.7319
+          ]
+        },
+        {
+          "id": "dk_2022_background",
+          "title": "Denmark \u2014 2022, background chips",
+          "bbox": [
+            8.0791,
+            54.5453,
+            14.7179,
+            57.7327
+          ]
+        },
+        {
+          "id": "dk_2023_background",
+          "title": "Denmark \u2014 2023, background chips",
+          "bbox": [
+            8.0697,
+            54.5438,
+            15.125,
+            57.6972
+          ]
+        },
+        {
+          "id": "dk_2024_background",
+          "title": "Denmark \u2014 2024, background chips",
+          "bbox": [
+            8.068,
+            54.546,
+            12.8423,
+            57.7494
+          ]
+        },
+        {
+          "id": "dk_2025_background",
+          "title": "Denmark \u2014 2025, background chips",
+          "bbox": [
+            8.0684,
+            54.5446,
+            15.188,
+            57.7682
+          ]
+        },
+        {
+          "id": "ec_lt_2021_background",
+          "title": "Lithuania (EuroCrops) \u2014 2021, background chips",
+          "bbox": [
+            20.9685,
+            53.9032,
+            26.717,
+            56.3588
+          ]
+        },
+        {
+          "id": "ee_2017_background",
+          "title": "Estonia \u2014 2017, background chips",
+          "bbox": [
+            21.7871,
+            57.6327,
+            28.0206,
+            59.7034
+          ]
+        },
+        {
+          "id": "ee_2018_background",
+          "title": "Estonia \u2014 2018, background chips",
+          "bbox": [
+            21.7891,
+            57.579,
+            28.125,
+            59.6934
+          ]
+        },
+        {
+          "id": "ee_2019_background",
+          "title": "Estonia \u2014 2019, background chips",
+          "bbox": [
+            21.7169,
+            57.6332,
+            28.1256,
+            59.8423
+          ]
+        },
+        {
+          "id": "ee_2020_background",
+          "title": "Estonia \u2014 2020, background chips",
+          "bbox": [
+            21.7847,
+            57.6505,
+            28.1607,
+            59.8421
+          ]
+        },
+        {
+          "id": "ee_2021_background",
+          "title": "Estonia \u2014 2021, background chips",
+          "bbox": [
+            21.8209,
+            57.5439,
+            28.0904,
+            59.8241
+          ]
+        },
+        {
+          "id": "ee_2022_background",
+          "title": "Estonia \u2014 2022, background chips",
+          "bbox": [
+            21.8556,
+            57.8304,
+            28.0586,
+            59.7208
+          ]
+        },
+        {
+          "id": "ee_2023_background",
+          "title": "Estonia \u2014 2023, background chips",
+          "bbox": [
+            21.7506,
+            57.6152,
+            28.1972,
+            59.699
+          ]
+        },
+        {
+          "id": "ee_2024_background",
+          "title": "Estonia \u2014 2024, background chips",
+          "bbox": [
+            21.7843,
+            57.6142,
+            27.9165,
+            59.6736
+          ]
+        },
+        {
+          "id": "es_cat_2024_background",
+          "title": "Spain, Catalonia \u2014 2024, background chips",
+          "bbox": [
+            0.2278,
+            40.5162,
+            3.3641,
+            42.8444
+          ]
+        },
+        {
+          "id": "es_cm_2024_background",
+          "title": "Spain, Castilla-La Mancha \u2014 2024, background chips",
+          "bbox": [
+            -5.323,
+            38.054,
+            -1.1728,
+            41.2632
+          ]
+        },
+        {
+          "id": "es_ib_2024_background",
+          "title": "Spain, Balearic Islands \u2014 2024, background chips",
+          "bbox": [
+            1.1557,
+            38.6212,
+            4.3567,
+            40.1055
+          ]
+        },
+        {
+          "id": "es_vc_2024_background",
+          "title": "Spain, Valencian Community \u2014 2024, background chips",
+          "bbox": [
+            -1.4883,
+            37.8535,
+            0.7082,
+            40.7414
+          ]
+        },
+        {
+          "id": "fi_2020_background",
+          "title": "Finland \u2014 2020, background chips",
+          "bbox": [
+            20.6415,
+            59.7752,
+            31.5445,
+            70.0532
+          ]
+        },
+        {
+          "id": "fi_2021_background",
+          "title": "Finland \u2014 2021, background chips",
+          "bbox": [
+            20.6017,
+            59.8007,
+            31.5436,
+            70.0718
+          ]
+        },
+        {
+          "id": "fi_2022_background",
+          "title": "Finland \u2014 2022, background chips",
+          "bbox": [
+            20.749,
+            59.7821,
+            31.5052,
+            70.054
+          ]
+        },
+        {
+          "id": "fi_2023_background",
+          "title": "Finland \u2014 2023, background chips",
+          "bbox": [
+            20.6413,
+            59.7832,
+            31.4696,
+            70.0183
+          ]
+        },
+        {
+          "id": "fi_2024_background",
+          "title": "Finland \u2014 2024, background chips",
+          "bbox": [
+            20.6417,
+            59.7567,
+            31.5061,
+            70.0711
+          ]
+        },
+        {
+          "id": "fi_2025_background",
+          "title": "Finland \u2014 2025, background chips",
+          "bbox": [
+            20.6811,
+            59.7572,
+            31.507,
+            70.0538
+          ]
+        },
+        {
+          "id": "fr_2017_background",
+          "title": "France \u2014 2017, background chips",
+          "bbox": [
+            -5.1636,
+            41.3531,
+            9.514,
+            50.7412
+          ]
+        },
+        {
+          "id": "fr_2018_background",
+          "title": "France \u2014 2018, background chips",
+          "bbox": [
+            -5.0008,
+            41.3172,
+            9.5819,
+            51.0721
+          ]
+        },
+        {
+          "id": "fr_2019_background",
+          "title": "France \u2014 2019, background chips",
+          "bbox": [
+            -5.1644,
+            41.3352,
+            9.5814,
+            51.0723
+          ]
+        },
+        {
+          "id": "fr_2020_background",
+          "title": "France \u2014 2020, background chips",
+          "bbox": [
+            -5.0015,
+            41.3892,
+            9.5586,
+            51.072
+          ]
+        },
+        {
+          "id": "fr_2021_background",
+          "title": "France \u2014 2021, background chips",
+          "bbox": [
+            -5.1381,
+            41.3171,
+            9.5816,
+            51.0904
+          ]
+        },
+        {
+          "id": "fr_2022_background",
+          "title": "France \u2014 2022, background chips",
+          "bbox": [
+            -5.1118,
+            41.3352,
+            9.5812,
+            51.0905
+          ]
+        },
+        {
+          "id": "fr_2023_background",
+          "title": "France \u2014 2023, background chips",
+          "bbox": [
+            -5.1652,
+            41.3351,
+            9.5826,
+            51.0538
+          ]
+        },
+        {
+          "id": "fr_2024_background",
+          "title": "France \u2014 2024, background chips",
+          "bbox": [
+            -5.1389,
+            41.3533,
+            9.5806,
+            51.0718
+          ]
+        },
+        {
+          "id": "hr_2017_background",
+          "title": "Croatia \u2014 2017, background chips",
+          "bbox": [
+            13.4891,
+            42.3731,
+            18.9931,
+            46.1668
+          ]
+        },
+        {
+          "id": "hr_2018_background",
+          "title": "Croatia \u2014 2018, background chips",
+          "bbox": [
+            13.732,
+            42.3725,
+            19.0463,
+            46.2833
+          ]
+        },
+        {
+          "id": "hr_2019_background",
+          "title": "Croatia \u2014 2019, background chips",
+          "bbox": [
+            13.4644,
+            42.3545,
+            18.9943,
+            46.1916
+          ]
+        },
+        {
+          "id": "hr_2020_background",
+          "title": "Croatia \u2014 2020, background chips",
+          "bbox": [
+            13.5476,
+            42.3542,
+            19.0469,
+            46.2487
+          ]
+        },
+        {
+          "id": "hr_2021_background",
+          "title": "Croatia \u2014 2021, background chips",
+          "bbox": [
+            13.6034,
+            42.371,
+            19.0717,
+            46.2307
+          ]
+        },
+        {
+          "id": "hr_2022_background",
+          "title": "Croatia \u2014 2022, background chips",
+          "bbox": [
+            13.5481,
+            42.3715,
+            18.8977,
+            46.1108
+          ]
+        },
+        {
+          "id": "hr_2023_background",
+          "title": "Croatia \u2014 2023, background chips",
+          "bbox": [
+            13.4639,
+            42.3722,
+            19.0185,
+            46.223
+          ]
+        },
+        {
+          "id": "hr_2024_background",
+          "title": "Croatia \u2014 2024, background chips",
+          "bbox": [
+            13.4905,
+            42.389,
+            19.0735,
+            46.1741
+          ]
+        },
+        {
+          "id": "ie_2022_background",
+          "title": "Ireland \u2014 2022, background chips",
+          "bbox": [
+            -10.6049,
+            51.4324,
+            -6.0185,
+            55.2818
+          ]
+        },
+        {
+          "id": "ie_2023_background",
+          "title": "Ireland \u2014 2023, background chips",
+          "bbox": [
+            -10.6639,
+            51.449,
+            -6.0197,
+            55.4478
+          ]
+        },
+        {
+          "id": "ie_2024_background",
+          "title": "Ireland \u2014 2024, background chips",
+          "bbox": [
+            -10.634,
+            51.4323,
+            -5.954,
+            55.4298
+          ]
+        },
+        {
+          "id": "it_1_2018_background",
+          "title": "Italy, Tuscany \u2014 2018, background chips",
+          "bbox": [
+            9.7785,
+            42.2168,
+            11.8096,
+            44.4663
+          ]
+        },
+        {
+          "id": "it_1_2019_background",
+          "title": "Italy, Tuscany \u2014 2019, background chips",
+          "bbox": [
+            9.8024,
+            42.2918,
+            11.9393,
+            44.4481
+          ]
+        },
+        {
+          "id": "it_1_2020_background",
+          "title": "Italy, Tuscany \u2014 2020, background chips",
+          "bbox": [
+            9.7855,
+            42.2164,
+            11.8832,
+            44.4479
+          ]
+        },
+        {
+          "id": "it_1_2022_background",
+          "title": "Italy, Tuscany \u2014 2022, background chips",
+          "bbox": [
+            9.7608,
+            42.2524,
+            11.9267,
+            44.3223
+          ]
+        },
+        {
+          "id": "jp_2021_background",
+          "title": "Japan \u2014 2021, background chips",
+          "bbox": [
+            122.9408,
+            24.068,
+            145.7651,
+            45.5104
+          ]
+        },
+        {
+          "id": "jp_2022_background",
+          "title": "Japan \u2014 2022, background chips",
+          "bbox": [
+            123.67,
+            24.1939,
+            145.8155,
+            45.4736
+          ]
+        },
+        {
+          "id": "jp_2023_background",
+          "title": "Japan \u2014 2023, background chips",
+          "bbox": [
+            122.9211,
+            24.0683,
+            154.0052,
+            45.4914
+          ]
+        },
+        {
+          "id": "jp_2024_background",
+          "title": "Japan \u2014 2024, background chips",
+          "bbox": [
+            122.9605,
+            24.0319,
+            145.8399,
+            45.5458
+          ]
+        },
+        {
+          "id": "lt_2024_background",
+          "title": "Lithuania \u2014 2024, background chips",
+          "bbox": [
+            21.0,
+            53.9045,
+            26.5871,
+            56.326
+          ]
+        },
+        {
+          "id": "lt_2025_background",
+          "title": "Lithuania \u2014 2025, background chips",
+          "bbox": [
+            20.937,
+            53.9038,
+            26.6191,
+            56.3773
+          ]
+        },
+        {
+          "id": "lv_2017_background",
+          "title": "Latvia \u2014 2017, background chips",
+          "bbox": [
+            20.9674,
+            55.8727,
+            27.9471,
+            57.953
+          ]
+        },
+        {
+          "id": "lv_2018_background",
+          "title": "Latvia \u2014 2018, background chips",
+          "bbox": [
+            20.9349,
+            55.6935,
+            27.8822,
+            57.9769
+          ]
+        },
+        {
+          "id": "lv_2019_background",
+          "title": "Latvia \u2014 2019, background chips",
+          "bbox": [
+            20.935,
+            55.8193,
+            27.8516,
+            57.9344
+          ]
+        },
+        {
+          "id": "lv_2020_background",
+          "title": "Latvia \u2014 2020, background chips",
+          "bbox": [
+            20.9349,
+            55.8913,
+            28.2275,
+            58.0334
+          ]
+        },
+        {
+          "id": "lv_2021_background",
+          "title": "Latvia \u2014 2021, background chips",
+          "bbox": [
+            20.9353,
+            55.7115,
+            27.664,
+            58.0513
+          ]
+        },
+        {
+          "id": "lv_2022_background",
+          "title": "Latvia \u2014 2022, background chips",
+          "bbox": [
+            20.9354,
+            55.7476,
+            28.0323,
+            57.9589
+          ]
+        },
+        {
+          "id": "lv_2023_background",
+          "title": "Latvia \u2014 2023, background chips",
+          "bbox": [
+            20.9675,
+            55.8545,
+            27.9171,
+            57.8434
+          ]
+        },
+        {
+          "id": "lv_2024_background",
+          "title": "Latvia \u2014 2024, background chips",
+          "bbox": [
+            20.935,
+            55.8013,
+            28.0665,
+            57.9573
+          ]
+        },
+        {
+          "id": "lv_2025_background",
+          "title": "Latvia \u2014 2025, background chips",
+          "bbox": [
+            20.9352,
+            55.8726,
+            27.6975,
+            57.9056
+          ]
+        },
+        {
+          "id": "nl_2017_background",
+          "title": "Netherlands (Crops) \u2014 2017, background chips",
+          "bbox": [
+            3.4025,
+            51.373,
+            6.9255,
+            53.5497
+          ]
+        },
+        {
+          "id": "nl_2018_background",
+          "title": "Netherlands (Crops) \u2014 2018, background chips",
+          "bbox": [
+            3.5179,
+            51.3589,
+            7.1713,
+            53.567
+          ]
+        },
+        {
+          "id": "nl_2019_background",
+          "title": "Netherlands (Crops) \u2014 2019, background chips",
+          "bbox": [
+            3.4037,
+            51.3579,
+            6.6453,
+            53.5676
+          ]
+        },
+        {
+          "id": "nl_2020_background",
+          "title": "Netherlands (Crops) \u2014 2020, background chips",
+          "bbox": [
+            3.5462,
+            51.3585,
+            7.1413,
+            53.5212
+          ]
+        },
+        {
+          "id": "nl_2021_background",
+          "title": "Netherlands (Crops) \u2014 2021, background chips",
+          "bbox": [
+            3.4034,
+            51.3934,
+            6.9882,
+            53.5466
+          ]
+        },
+        {
+          "id": "nl_2022_background",
+          "title": "Netherlands (Crops) \u2014 2022, background chips",
+          "bbox": [
+            3.4312,
+            51.3733,
+            6.8007,
+            53.5254
+          ]
+        },
+        {
+          "id": "nl_2023_background",
+          "title": "Netherlands (Crops) \u2014 2023, background chips",
+          "bbox": [
+            3.4906,
+            51.3727,
+            7.079,
+            53.5819
+          ]
+        },
+        {
+          "id": "nl_2024_background",
+          "title": "Netherlands (Crops) \u2014 2024, background chips",
+          "bbox": [
+            3.3448,
+            51.3401,
+            7.2013,
+            53.5311
+          ]
+        },
+        {
+          "id": "nl_2025_background",
+          "title": "Netherlands (Crops) \u2014 2025, background chips",
+          "bbox": [
+            3.4036,
+            51.4106,
+            6.9229,
+            53.5664
+          ]
+        },
+        {
+          "id": "pt_2017_background",
+          "title": "Portugal \u2014 2017, background chips",
+          "bbox": [
+            -9.5112,
+            36.951,
+            -6.7802,
+            42.0353
+          ]
+        },
+        {
+          "id": "pt_2018_background",
+          "title": "Portugal \u2014 2018, background chips",
+          "bbox": [
+            -9.5113,
+            36.9506,
+            -6.7796,
+            42.0012
+          ]
+        },
+        {
+          "id": "pt_2019_background",
+          "title": "Portugal \u2014 2019, background chips",
+          "bbox": [
+            -9.5069,
+            36.9741,
+            -7.0,
+            41.928
+          ]
+        },
+        {
+          "id": "pt_2020_background",
+          "title": "Portugal \u2014 2020, background chips",
+          "bbox": [
+            -9.5344,
+            36.9681,
+            -7.0501,
+            41.946
+          ]
+        },
+        {
+          "id": "pt_2021_background",
+          "title": "Portugal \u2014 2021, background chips",
+          "bbox": [
+            -9.5297,
+            36.9694,
+            -7.001,
+            41.964
+          ]
+        },
+        {
+          "id": "pt_2022_background",
+          "title": "Portugal \u2014 2022, background chips",
+          "bbox": [
+            -9.4841,
+            36.969,
+            -7.0715,
+            41.9992
+          ]
+        },
+        {
+          "id": "pt_2023_background",
+          "title": "Portugal \u2014 2023, background chips",
+          "bbox": [
+            -9.5067,
+            36.9862,
+            -7.0005,
+            41.8575
+          ]
+        },
+        {
+          "id": "pt_2025_background",
+          "title": "Portugal \u2014 2025, background chips",
+          "bbox": [
+            -9.5346,
+            36.9508,
+            -7.0235,
+            41.892
+          ]
+        },
+        {
+          "id": "se_2017_background",
+          "title": "Sweden \u2014 2017, background chips",
+          "bbox": [
+            11.0911,
+            55.3422,
+            24.1261,
+            69.0497
+          ]
+        },
+        {
+          "id": "se_2018_background",
+          "title": "Sweden \u2014 2018, background chips",
+          "bbox": [
+            10.9437,
+            55.3391,
+            24.0622,
+            69.05
+          ]
+        },
+        {
+          "id": "se_2019_background",
+          "title": "Sweden \u2014 2019, background chips",
+          "bbox": [
+            10.9427,
+            55.3238,
+            24.1241,
+            69.032
+          ]
+        },
+        {
+          "id": "se_2020_background",
+          "title": "Sweden \u2014 2020, background chips",
+          "bbox": [
+            11.0446,
+            55.3671,
+            24.213,
+            69.0489
+          ]
+        },
+        {
+          "id": "se_2021_background",
+          "title": "Sweden \u2014 2021, background chips",
+          "bbox": [
+            11.0141,
+            55.3705,
+            24.0514,
+            69.0491
+          ]
+        },
+        {
+          "id": "se_2022_background",
+          "title": "Sweden \u2014 2022, background chips",
+          "bbox": [
+            10.9794,
+            55.3234,
+            24.1735,
+            69.0487
+          ]
+        },
+        {
+          "id": "se_2023_background",
+          "title": "Sweden \u2014 2023, background chips",
+          "bbox": [
+            11.0814,
+            55.3221,
+            24.2111,
+            69.0495
+          ]
+        },
+        {
+          "id": "se_2024_background",
+          "title": "Sweden \u2014 2024, background chips",
+          "bbox": [
+            11.01,
+            55.3225,
+            24.1695,
+            69.0324
+          ]
+        },
+        {
+          "id": "se_2025_background",
+          "title": "Sweden \u2014 2025, background chips",
+          "bbox": [
+            11.0456,
+            55.3386,
+            24.1715,
+            69.0501
+          ]
+        },
+        {
+          "id": "si_2019_background",
+          "title": "Slovenia \u2014 2019, background chips",
+          "bbox": [
+            13.6666,
+            45.5133,
+            15.391,
+            46.503
+          ]
+        },
+        {
+          "id": "si_2020_background",
+          "title": "Slovenia \u2014 2020, background chips",
+          "bbox": [
+            13.5398,
+            45.5222,
+            15.3909,
+            46.485
+          ]
+        },
+        {
+          "id": "si_2021_background",
+          "title": "Slovenia \u2014 2021, background chips",
+          "bbox": [
+            13.7187,
+            45.4594,
+            15.3072,
+            46.4263
+          ]
+        },
+        {
+          "id": "si_2022_background",
+          "title": "Slovenia \u2014 2022, background chips",
+          "bbox": [
+            13.5713,
+            45.5415,
+            15.6523,
+            46.5559
+          ]
+        },
+        {
+          "id": "si_2023_background",
+          "title": "Slovenia \u2014 2023, background chips",
+          "bbox": [
+            13.4664,
+            45.5408,
+            15.0514,
+            46.4253
+          ]
+        },
+        {
+          "id": "si_2024_background",
+          "title": "Slovenia \u2014 2024, background chips",
+          "bbox": [
+            13.5193,
+            45.4774,
+            15.4168,
+            46.5031
+          ]
+        },
+        {
+          "id": "sk_2018_background",
+          "title": "Slovakia \u2014 2018, background chips",
+          "bbox": [
+            17.0454,
+            48.1945,
+            22.2269,
+            49.3832
+          ]
+        },
+        {
+          "id": "sk_2019_background",
+          "title": "Slovakia \u2014 2019, background chips",
+          "bbox": [
+            17.0447,
+            48.1766,
+            22.3403,
+            49.5323
+          ]
+        },
+        {
+          "id": "sk_2020_background",
+          "title": "Slovakia \u2014 2020, background chips",
+          "bbox": [
+            17.044,
+            48.1401,
+            22.3134,
+            49.3645
+          ]
+        },
+        {
+          "id": "sk_2021_background",
+          "title": "Slovakia \u2014 2021, background chips",
+          "bbox": [
+            17.0263,
+            48.2645,
+            22.3975,
+            49.5143
+          ]
+        },
+        {
+          "id": "sk_2022_background",
+          "title": "Slovakia \u2014 2022, background chips",
+          "bbox": [
+            17.1044,
+            47.8798,
+            22.4512,
+            49.4094
+          ]
+        },
+        {
+          "id": "sk_2023_background",
+          "title": "Slovakia \u2014 2023, background chips",
+          "bbox": [
+            17.0716,
+            48.1216,
+            22.4786,
+            49.3644
+          ]
+        },
+        {
+          "id": "sk_2024_background",
+          "title": "Slovakia \u2014 2024, background chips",
+          "bbox": [
+            16.9177,
+            47.8319,
+            22.5339,
+            49.5709
+          ]
+        },
+        {
+          "id": "sk_2025_background",
+          "title": "Slovakia \u2014 2025, background chips",
+          "bbox": [
+            17.0709,
+            48.0297,
+            22.2819,
+            49.496
           ]
         },
         {
@@ -80823,7 +87705,7 @@
     },
     {
       "id": "st-louis-open-data-mirror",
-      "collection_count": 67,
+      "collection_count": 70,
       "collections": [
         {
           "id": "urban-development-and-planning/parcels",
@@ -81046,6 +87928,16 @@
           ]
         },
         {
+          "id": "government/stlouis-gazetteer",
+          "title": "St. Louis Gazetteer & Address Index",
+          "bbox": [
+            -90.75,
+            38.35,
+            -89.95,
+            38.95
+          ]
+        },
+        {
           "id": "government/overture-divisions",
           "title": "Overture Divisions",
           "bbox": [
@@ -81253,6 +88145,26 @@
             38.5339,
             -90.1355,
             38.7707
+          ]
+        },
+        {
+          "id": "transportation-infrastructure-and-utilities/transit-stops",
+          "title": "Metro Transit Stops",
+          "bbox": [
+            -90.6621,
+            38.4697,
+            -89.8121,
+            38.8256
+          ]
+        },
+        {
+          "id": "transportation-infrastructure-and-utilities/transit-routes",
+          "title": "Metro Transit Routes",
+          "bbox": [
+            -90.6638,
+            38.4682,
+            -89.8138,
+            38.8258
           ]
         },
         {
@@ -92476,6 +99388,192 @@
       ]
     },
     {
+      "id": "us-federal-data",
+      "collection_count": 18,
+      "collections": [
+        {
+          "id": "defense/mirta_boundaries",
+          "title": "MIRTA site boundaries",
+          "bbox": [
+            -168.0131,
+            13.3091,
+            174.1565,
+            71.3443
+          ]
+        },
+        {
+          "id": "defense/mirta_installations",
+          "title": "MIRTA installations",
+          "bbox": [
+            -167.9879,
+            13.4287,
+            174.1071,
+            71.3262
+          ]
+        },
+        {
+          "id": "economy/bea_regional_accounts",
+          "title": "BEA regional economic accounts",
+          "bbox": [
+            -179.2311,
+            18.8655,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "economy/qcew_county",
+          "title": "QCEW county",
+          "bbox": [
+            -179.2311,
+            17.6235,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "education/ipeds_institutions",
+          "title": "IPEDS institutions",
+          "bbox": [
+            -170.7428,
+            -14.3226,
+            171.3781,
+            71.3247
+          ]
+        },
+        {
+          "id": "energy/eia860m_generators",
+          "title": "EIA-860M generators",
+          "bbox": [
+            -171.7124,
+            17.9471,
+            -65.2796,
+            71.292
+          ]
+        },
+        {
+          "id": "energy/msha_mines",
+          "title": "MSHA mines",
+          "bbox": [
+            -166.5614,
+            17.7147,
+            -64.7836,
+            71.2906
+          ]
+        },
+        {
+          "id": "hazards/fema_disaster_declarations",
+          "title": "FEMA disaster declarations",
+          "bbox": [
+            -179.2311,
+            -14.6018,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "health/places_county",
+          "title": "PLACES county",
+          "bbox": [
+            -179.2311,
+            18.8655,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "health/places_place",
+          "title": "PLACES place",
+          "bbox": [
+            -176.6967,
+            19.0185,
+            174.156,
+            71.3402
+          ]
+        },
+        {
+          "id": "health/places_tract",
+          "title": "PLACES census tract",
+          "bbox": [
+            -179.2311,
+            18.9055,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "health/places_zcta",
+          "title": "PLACES ZCTA",
+          "bbox": [
+            -176.6967,
+            18.9055,
+            -66.926,
+            71.3413
+          ]
+        },
+        {
+          "id": "public-lands/nps_parks",
+          "title": "NPS park units, boundaries and visits",
+          "bbox": [
+            -170.7276,
+            -14.2832,
+            145.7318,
+            68.6554
+          ]
+        },
+        {
+          "id": "transport/faa_airports",
+          "title": "FAA airports",
+          "bbox": [
+            -176.6425,
+            -14.3317,
+            166.6367,
+            71.2849
+          ]
+        },
+        {
+          "id": "transport/faf5_flows",
+          "title": "FAF5 flows",
+          "bbox": [
+            -158.202,
+            21.4614,
+            -70.2074,
+            55.4499
+          ]
+        },
+        {
+          "id": "transport/faf5_network",
+          "title": "FAF5 network",
+          "bbox": [
+            -167.0152,
+            18.9147,
+            -66.9801,
+            71.3198
+          ]
+        },
+        {
+          "id": "transport/faf5_zones",
+          "title": "FAF5 zones",
+          "bbox": [
+            -179.2311,
+            18.8655,
+            179.8597,
+            71.4398
+          ]
+        },
+        {
+          "id": "transport/usace_ports",
+          "title": "USACE Principal Ports",
+          "bbox": [
+            -166.5499,
+            17.7527,
+            -64.7324,
+            67.7268
+          ]
+        }
+      ]
+    },
+    {
       "id": "us-national-address-database",
       "collection_count": 2,
       "collections": [
@@ -92509,10 +99607,10 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -123.1585,
-            33.8765,
+            -122.0641,
+            29.6028,
             -71.0217,
-            48.6682
+            46.4535
           ]
         },
         {
