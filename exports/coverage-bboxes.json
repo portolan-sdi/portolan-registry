@@ -1,11 +1,11 @@
 {
-  "generated": "2026-12-13T09:34:10.142932+00:00",
+  "generated": "2026-12-14T09:57:39.807234+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-13T09:34:10.142932+00:00",
+  "registry_generated": "2026-12-14T09:57:39.807234+00:00",
   "catalogs": [
     {
       "id": "314maps",
-      "collection_count": 96,
+      "collection_count": 100,
       "collections": [
         {
           "id": "property-and-land/parcels",
@@ -228,6 +228,16 @@
           ]
         },
         {
+          "id": "housing-and-permits/mortgage-lending",
+          "title": "Mortgage Lending (HMDA LAR) \u2014 St. Louis City",
+          "bbox": [
+            -90.3205,
+            38.532,
+            -90.1667,
+            38.7743
+          ]
+        },
+        {
           "id": "housing-and-permits/building-inspections",
           "title": "Building Inspections - Existing Structures",
           "bbox": [
@@ -285,6 +295,16 @@
             38.6319,
             -89.9733,
             38.7971
+          ]
+        },
+        {
+          "id": "safety-and-emergency/tornado-assistance",
+          "title": "Tornado Assistance Registrations (FEMA DR-4877)",
+          "bbox": [
+            -90.3205,
+            38.532,
+            -90.1667,
+            38.7743
           ]
         },
         {
@@ -575,6 +595,16 @@
             38.5314,
             -90.1668,
             38.7741
+          ]
+        },
+        {
+          "id": "environment-and-risk/canopy-height-2020",
+          "title": "Tree Canopy Height 2020 (1 m)",
+          "bbox": [
+            -90.3516,
+            38.35,
+            -90.0,
+            38.8226
           ]
         },
         {
@@ -925,6 +955,16 @@
             38.5546,
             -90.1914,
             38.7213
+          ]
+        },
+        {
+          "id": "community-and-culture/area-schools",
+          "title": "Area Schools \u2014 Public and Private, with Grade Levels (NCES)",
+          "bbox": [
+            -90.701,
+            38.4198,
+            -90.1913,
+            38.8393
           ]
         },
         {
@@ -7484,7 +7524,7 @@
           "title": "Average Transit Speeds by Route",
           "bbox": [
             -124.2955,
-            32.6236,
+            32.4526,
             -113.9278,
             41.9539
           ]
@@ -7494,7 +7534,7 @@
           "title": "Average Transit Speeds by Stop",
           "bbox": [
             -124.3046,
-            32.6265,
+            32.4526,
             -113.9278,
             41.9535
           ]
@@ -7633,20 +7673,20 @@
           "id": "high_quality_transit_areas",
           "title": "High Quality Transit Areas",
           "bbox": [
-            -123.1224,
+            -124.0599,
             32.4509,
-            -114.1253,
-            41.2
+            -114.0947,
+            41.5455
           ]
         },
         {
           "id": "high_quality_transit_stops",
           "title": "High Quality Transit Stops",
           "bbox": [
-            -123.1125,
+            -124.0499,
             32.4593,
-            -114.1354,
-            41.193
+            -114.1049,
+            41.5385
           ]
         },
         {
@@ -7896,7 +7936,7 @@
             -124.4981,
             18.7812,
             -68.8107,
-            53.5888
+            53.5886
           ]
         },
         {
@@ -7905,7 +7945,7 @@
           "bbox": [
             -124.4976,
             18.89,
-            -68.7992,
+            -68.6678,
             54.774
           ]
         },
@@ -8754,8 +8794,8 @@
           "title": "Setting",
           "bbox": [
             -124.1987,
-            33.5805,
-            -117.3948,
+            33.5807,
+            -117.3947,
             40.6787
           ]
         },
@@ -9133,10 +9173,10 @@
           "id": "cwhr_species_ranges",
           "title": "Acorn Woodpecker Range - CWHR B296 [ds1543]",
           "bbox": [
-            -125.4444,
+            -125.651,
             32.3291,
-            -113.4535,
-            42.0138
+            -113.4216,
+            42.3508
           ]
         },
         {
@@ -88681,7 +88721,7 @@
     },
     {
       "id": "st-louis-open-data-mirror",
-      "collection_count": 75,
+      "collection_count": 77,
       "collections": [
         {
           "id": "urban-development-and-planning/parcels",
@@ -89281,6 +89321,26 @@
             38.6289,
             -90.264,
             38.6475
+          ]
+        },
+        {
+          "id": "environment/msd-cso-areas",
+          "title": "MSD Combined Sewer Overflow Areas",
+          "bbox": [
+            -90.3624,
+            38.5314,
+            -90.1668,
+            38.7741
+          ]
+        },
+        {
+          "id": "environment/canopy-height-2020",
+          "title": "Tree Canopy Height 2020 (1 m)",
+          "bbox": [
+            -90.3516,
+            38.35,
+            -90.0,
+            38.8226
           ]
         },
         {
@@ -100415,18 +100475,8 @@
     },
     {
       "id": "us-federal-data",
-      "collection_count": 18,
+      "collection_count": 21,
       "collections": [
-        {
-          "id": "defense/mirta_boundaries",
-          "title": "MIRTA site boundaries",
-          "bbox": [
-            -168.0131,
-            13.3091,
-            174.1565,
-            71.3443
-          ]
-        },
         {
           "id": "defense/mirta_installations",
           "title": "MIRTA installations",
@@ -100435,6 +100485,16 @@
             13.4287,
             174.1071,
             71.3262
+          ]
+        },
+        {
+          "id": "defense/mirta_ranges",
+          "title": "MIRTA site boundaries",
+          "bbox": [
+            -168.0131,
+            13.3091,
+            174.1565,
+            71.3443
           ]
         },
         {
@@ -100465,6 +100525,36 @@
             -14.3226,
             171.3781,
             71.3247
+          ]
+        },
+        {
+          "id": "education/private_schools",
+          "title": "Private schools",
+          "bbox": [
+            -159.713,
+            19.4908,
+            -67.3887,
+            64.8741
+          ]
+        },
+        {
+          "id": "education/public_schools",
+          "title": "Public schools",
+          "bbox": [
+            -174.1986,
+            -14.3489,
+            145.7844,
+            71.3003
+          ]
+        },
+        {
+          "id": "education/school_districts",
+          "title": "School districts",
+          "bbox": [
+            -179.1686,
+            -14.5487,
+            179.7487,
+            71.3896
           ]
         },
         {
@@ -100636,7 +100726,7 @@
             -122.0641,
             29.6028,
             -71.0217,
-            46.1723
+            46.0925
           ]
         },
         {
