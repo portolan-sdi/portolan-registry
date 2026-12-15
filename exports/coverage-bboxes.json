@@ -1,1024 +1,8 @@
 {
-  "generated": "2026-12-14T09:57:39.807234+00:00",
+  "generated": "2026-12-15T15:59:56.026437+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-14T09:57:39.807234+00:00",
+  "registry_generated": "2026-12-15T15:59:56.026437+00:00",
   "catalogs": [
-    {
-      "id": "314maps",
-      "collection_count": 100,
-      "collections": [
-        {
-          "id": "property-and-land/parcels",
-          "title": "Parcels",
-          "bbox": [
-            -90.3206,
-            38.5331,
-            -90.1754,
-            38.7744
-          ]
-        },
-        {
-          "id": "property-and-land/parcels-history",
-          "title": "Parcels (Historical, 1997-2020)",
-          "bbox": [
-            -90.3206,
-            38.5327,
-            -90.1751,
-            38.7744
-          ]
-        },
-        {
-          "id": "property-and-land/land-use",
-          "title": "Strategic Land Use Plan",
-          "bbox": [
-            -90.3206,
-            38.5333,
-            -90.1751,
-            38.7743
-          ]
-        },
-        {
-          "id": "property-and-land/zoning",
-          "title": "Zoning",
-          "bbox": [
-            -90.3206,
-            38.5331,
-            -90.1754,
-            38.7744
-          ]
-        },
-        {
-          "id": "property-and-land/city-blocks",
-          "title": "City Blocks",
-          "bbox": [
-            -90.3206,
-            38.5336,
-            -90.1754,
-            38.7744
-          ]
-        },
-        {
-          "id": "property-and-land/property-sales",
-          "title": "Property Sales",
-          "bbox": [
-            -90.3194,
-            38.5336,
-            -90.1791,
-            38.7731
-          ]
-        },
-        {
-          "id": "property-and-land/property-taxes",
-          "title": "Property Taxes",
-          "bbox": [
-            -90.3206,
-            38.5331,
-            -90.1754,
-            38.7744
-          ]
-        },
-        {
-          "id": "property-and-land/tax-abated-parcels",
-          "title": "Tax-abated Parcels",
-          "bbox": [
-            -90.3135,
-            38.535,
-            -90.1833,
-            38.7481
-          ]
-        },
-        {
-          "id": "property-and-land/overture-addresses",
-          "title": "Overture Addresses",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "property-and-land/overture-buildings",
-          "title": "Overture Buildings",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "property-and-land/stlouis-county-zoning",
-          "title": "Zoning in Unincorporated Areas",
-          "bbox": [
-            -90.7356,
-            38.3878,
-            -90.1177,
-            38.8918
-          ]
-        },
-        {
-          "id": "property-and-land/stlouis-gazetteer",
-          "title": "St. Louis Gazetteer & Address Index",
-          "bbox": [
-            -90.75,
-            38.35,
-            -89.95,
-            38.95
-          ]
-        },
-        {
-          "id": "vacancy-and-blight/lra-property",
-          "title": "LRA Property",
-          "bbox": [
-            -90.3141,
-            38.5397,
-            -90.1817,
-            38.7658
-          ]
-        },
-        {
-          "id": "vacancy-and-blight/vacancy-composite",
-          "title": "Parcel Vacancy Composite",
-          "bbox": [
-            -90.317,
-            38.5358,
-            -90.1791,
-            38.7728
-          ]
-        },
-        {
-          "id": "vacancy-and-blight/market-value-analysis",
-          "title": "2024 Market Value Analysis",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "vacancy-and-blight/demolition-permits",
-          "title": "Demolition Permits",
-          "bbox": [
-            -90.3014,
-            38.5697,
-            -90.1867,
-            38.7015
-          ]
-        },
-        {
-          "id": "vacancy-and-blight/vacant-buildings",
-          "title": "Vacant Buildings",
-          "bbox": [
-            -90.318,
-            38.5396,
-            -90.1811,
-            38.7291
-          ]
-        },
-        {
-          "id": "housing-and-permits/occupancy-permits",
-          "title": "Occupancy Permits",
-          "bbox": [
-            -90.3198,
-            38.535,
-            -90.1784,
-            38.77
-          ]
-        },
-        {
-          "id": "housing-and-permits/electrical-permits",
-          "title": "Electrical Permits",
-          "bbox": [
-            -90.3203,
-            38.5341,
-            -90.1804,
-            38.774
-          ]
-        },
-        {
-          "id": "housing-and-permits/mechanical-permits",
-          "title": "Mechanical Permits",
-          "bbox": [
-            -90.3188,
-            38.535,
-            -90.1804,
-            38.7731
-          ]
-        },
-        {
-          "id": "housing-and-permits/plumbing-permits",
-          "title": "Plumbing Permits",
-          "bbox": [
-            -90.3198,
-            38.5341,
-            -90.1791,
-            38.774
-          ]
-        },
-        {
-          "id": "housing-and-permits/building-permits",
-          "title": "Building Permits",
-          "bbox": [
-            -90.3205,
-            38.533,
-            -90.1751,
-            38.7743
-          ]
-        },
-        {
-          "id": "housing-and-permits/mortgage-lending",
-          "title": "Mortgage Lending (HMDA LAR) \u2014 St. Louis City",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "housing-and-permits/building-inspections",
-          "title": "Building Inspections - Existing Structures",
-          "bbox": [
-            -90.3166,
-            38.54,
-            -90.1824,
-            38.725
-          ]
-        },
-        {
-          "id": "housing-and-permits/housing-conservation-inspections",
-          "title": "Housing Conservation Inspections",
-          "bbox": [
-            -90.3173,
-            38.54,
-            -90.1863,
-            38.7291
-          ]
-        },
-        {
-          "id": "safety-and-emergency/crime",
-          "title": "Crime (NIBRS)",
-          "bbox": [
-            -90.3253,
-            38.5302,
-            -90.1784,
-            38.7776
-          ]
-        },
-        {
-          "id": "safety-and-emergency/police-districts",
-          "title": "Police District Boundaries",
-          "bbox": [
-            -90.3202,
-            38.5326,
-            -90.1763,
-            38.7742
-          ]
-        },
-        {
-          "id": "safety-and-emergency/siren-locations",
-          "title": "Siren Locations",
-          "bbox": [
-            -90.3154,
-            38.5427,
-            -90.1831,
-            38.7649
-          ]
-        },
-        {
-          "id": "safety-and-emergency/tornado-damage-2025",
-          "title": "May 2025 Tornado Damage",
-          "bbox": [
-            -90.3344,
-            38.6319,
-            -89.9733,
-            38.7971
-          ]
-        },
-        {
-          "id": "safety-and-emergency/tornado-assistance",
-          "title": "Tornado Assistance Registrations (FEMA DR-4877)",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "safety-and-emergency/esn-boundaries",
-          "title": "Emergency Service Number (ESN) Boundaries",
-          "bbox": [
-            -90.7356,
-            38.3878,
-            -90.1177,
-            38.8917
-          ]
-        },
-        {
-          "id": "safety-and-emergency/fire-districts",
-          "title": "Fire Districts",
-          "bbox": [
-            -90.7362,
-            38.3878,
-            -90.1177,
-            38.8917
-          ]
-        },
-        {
-          "id": "safety-and-emergency/patrol-areas",
-          "title": "County Police Patrol Areas",
-          "bbox": [
-            -90.7356,
-            38.3878,
-            -90.1177,
-            38.8917
-          ]
-        },
-        {
-          "id": "safety-and-emergency/police-departments",
-          "title": "Police Departments",
-          "bbox": [
-            -90.801,
-            38.3878,
-            -90.1177,
-            38.8917
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/csb-311-requests",
-          "title": "CSB Service Requests (311)",
-          "bbox": [
-            -90.3197,
-            38.5338,
-            -90.1808,
-            38.7741
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/transit-stops",
-          "title": "Metro Transit Stops",
-          "bbox": [
-            -90.6621,
-            38.4697,
-            -89.8121,
-            38.8256
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/transit-routes",
-          "title": "Metro Transit Routes",
-          "bbox": [
-            -90.6638,
-            38.4682,
-            -89.8138,
-            38.8258
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/streets",
-          "title": "City Streets",
-          "bbox": [
-            -90.3192,
-            38.5332,
-            -90.1679,
-            38.7747
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/street-permits",
-          "title": "Street Permits",
-          "bbox": [
-            -90.3205,
-            38.5448,
-            -90.1751,
-            38.7743
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/street-sweeping",
-          "title": "Street Sweeping Schedule",
-          "bbox": [
-            -90.3206,
-            38.5327,
-            -90.1751,
-            38.7743
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/parking-meters",
-          "title": "Parking Meters",
-          "bbox": [
-            -90.3009,
-            38.5893,
-            -90.1835,
-            38.662
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/bike-infrastructure",
-          "title": "Bike Infrastructure",
-          "bbox": [
-            -90.3257,
-            38.5339,
-            -90.1355,
-            38.7707
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/lead-service-lines",
-          "title": "Lead Service Line Inventory",
-          "bbox": [
-            -90.3197,
-            38.534,
-            -90.181,
-            38.7645
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/overture-infrastructure",
-          "title": "Overture Infrastructure",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/overture-transportation",
-          "title": "Overture Transportation",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "services-and-infrastructure/stlouis-county-streets",
-          "title": "Street Centerlines",
-          "bbox": [
-            -90.7492,
-            38.3937,
-            -90.1239,
-            38.8819
-          ]
-        },
-        {
-          "id": "people-and-equity/acs-block-groups",
-          "title": "ACS Demographics \u2014 Block Groups",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "people-and-equity/acs-tracts",
-          "title": "ACS Demographics \u2014 Tracts",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "people-and-equity/cdc-places",
-          "title": "CDC PLACES Health Measures",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "people-and-equity/holc-redlining",
-          "title": "HOLC Redlining Grades (1930s)",
-          "bbox": [
-            -90.3906,
-            38.5196,
-            -90.1796,
-            38.7572
-          ]
-        },
-        {
-          "id": "people-and-equity/lodes-commutes",
-          "title": "LODES Commute Flows",
-          "bbox": [
-            -90.3205,
-            38.5319,
-            -90.1664,
-            38.7744
-          ]
-        },
-        {
-          "id": "people-and-equity/lodes-jobs",
-          "title": "LODES Jobs",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1667,
-            38.7743
-          ]
-        },
-        {
-          "id": "people-and-equity/animal-bites",
-          "title": "Animal Bites",
-          "bbox": [
-            -90.3127,
-            38.547,
-            -90.1819,
-            38.7264
-          ]
-        },
-        {
-          "id": "people-and-equity/census-acs-national",
-          "title": "American Community Survey (National)",
-          "bbox": [
-            -179.1467,
-            17.8833,
-            -65.2211,
-            71.3878
-          ]
-        },
-        {
-          "id": "people-and-equity/cdc-places-national",
-          "title": "CDC PLACES (National)",
-          "bbox": [
-            -179.2311,
-            18.9055,
-            179.8597,
-            71.4398
-          ]
-        },
-        {
-          "id": "people-and-equity/census-tract-income",
-          "title": "Median Household Income \u2014 Census Tracts (National)",
-          "bbox": [
-            -179.1467,
-            17.8833,
-            -65.2211,
-            71.3878
-          ]
-        },
-        {
-          "id": "environment-and-risk/floodplain",
-          "title": "Floodplain",
-          "bbox": [
-            -90.3201,
-            38.5319,
-            -90.1664,
-            38.7744
-          ]
-        },
-        {
-          "id": "environment-and-risk/flood-controls",
-          "title": "Flood Controls",
-          "bbox": [
-            -90.2224,
-            38.5844,
-            -90.1806,
-            38.7301
-          ]
-        },
-        {
-          "id": "environment-and-risk/msd-cso-areas",
-          "title": "MSD Combined Sewer Overflow Areas",
-          "bbox": [
-            -90.3624,
-            38.5314,
-            -90.1668,
-            38.7741
-          ]
-        },
-        {
-          "id": "environment-and-risk/canopy-height-2020",
-          "title": "Tree Canopy Height 2020 (1 m)",
-          "bbox": [
-            -90.3516,
-            38.35,
-            -90.0,
-            38.8226
-          ]
-        },
-        {
-          "id": "environment-and-risk/city-trees",
-          "title": "City Trees (Planting Sites)",
-          "bbox": [
-            -90.319,
-            38.538,
-            -90.1817,
-            38.7723
-          ]
-        },
-        {
-          "id": "environment-and-risk/forest-park-trees",
-          "title": "Forest Park Trees",
-          "bbox": [
-            -90.3042,
-            38.6289,
-            -90.264,
-            38.6475
-          ]
-        },
-        {
-          "id": "environment-and-risk/overture-land",
-          "title": "Overture Land",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "environment-and-risk/overture-land-cover",
-          "title": "Overture Land Cover",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "environment-and-risk/overture-land-use",
-          "title": "Overture Land Use",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "environment-and-risk/overture-water",
-          "title": "Overture Water",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "environment-and-risk/stlouis-county-flood-hazard",
-          "title": "FEMA Flood Hazard Areas",
-          "bbox": [
-            -90.7362,
-            38.3867,
-            -90.1177,
-            38.8912
-          ]
-        },
-        {
-          "id": "environment-and-risk/fema-nfhl-mo",
-          "title": "FEMA National Flood Hazard Layer (Missouri)",
-          "bbox": [
-            -95.2024,
-            36.4971,
-            -89.3125,
-            40.6136
-          ]
-        },
-        {
-          "id": "environment-and-risk/fema-nri",
-          "title": "FEMA National Risk Index (Counties)",
-          "bbox": [
-            144.6179,
-            -14.3738,
-            180.0,
-            71.3614
-          ]
-        },
-        {
-          "id": "environment-and-risk/fema-nri",
-          "title": "FEMA National Risk Index (Counties)",
-          "bbox": [
-            -180.0,
-            -14.3738,
-            -64.5651,
-            71.3614
-          ]
-        },
-        {
-          "id": "environment-and-risk/usa-structures-mo",
-          "title": "USA Structures (Missouri)",
-          "bbox": [
-            -95.7573,
-            35.9959,
-            -89.1121,
-            40.6131
-          ]
-        },
-        {
-          "id": "environment-and-risk/fema-disaster-declarations",
-          "title": "FEMA Disaster Declarations",
-          "bbox": [
-            -179.2311,
-            -14.6018,
-            179.8597,
-            71.4398
-          ]
-        },
-        {
-          "id": "economy-and-business/business-licenses",
-          "title": "Business Licenses",
-          "bbox": [
-            -90.318,
-            38.5377,
-            -90.181,
-            38.7687
-          ]
-        },
-        {
-          "id": "economy-and-business/community-improvement-districts",
-          "title": "Community Improvement Districts (CIDs)",
-          "bbox": [
-            -90.3071,
-            38.5336,
-            -90.1754,
-            38.774
-          ]
-        },
-        {
-          "id": "economy-and-business/special-business-districts",
-          "title": "Special Business Districts (SBDs)",
-          "bbox": [
-            -90.314,
-            38.5624,
-            -90.1809,
-            38.7162
-          ]
-        },
-        {
-          "id": "economy-and-business/tif-districts",
-          "title": "Tax Increment Financing (TIF) Districts",
-          "bbox": [
-            -90.3111,
-            38.5336,
-            -90.1784,
-            38.7
-          ]
-        },
-        {
-          "id": "economy-and-business/opportunity-zones",
-          "title": "Qualified Opportunity Zones",
-          "bbox": [
-            -90.2899,
-            38.5319,
-            -90.1664,
-            38.7744
-          ]
-        },
-        {
-          "id": "economy-and-business/tax-sales",
-          "title": "Tax Sales",
-          "bbox": [
-            -90.3148,
-            38.5393,
-            -90.1839,
-            38.7412
-          ]
-        },
-        {
-          "id": "economy-and-business/port-authority-district",
-          "title": "Port Authority District",
-          "bbox": [
-            -90.2724,
-            38.5319,
-            -90.1664,
-            38.7741
-          ]
-        },
-        {
-          "id": "economy-and-business/overture-places",
-          "title": "Overture Places",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/city-boundary",
-          "title": "City Boundary",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/neighborhoods",
-          "title": "Neighborhood Boundaries",
-          "bbox": [
-            -90.3205,
-            38.533,
-            -90.1751,
-            38.7743
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/wards",
-          "title": "Ward Boundaries (2020)",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7744
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/wards-2010",
-          "title": "Ward Boundaries (2010)",
-          "bbox": [
-            -90.3205,
-            38.5314,
-            -90.1666,
-            38.7744
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/zip-codes",
-          "title": "ZIP Codes",
-          "bbox": [
-            -90.3804,
-            38.4878,
-            -90.1235,
-            38.8412
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/election-precincts",
-          "title": "Election Wards & Precincts",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1664,
-            38.7744
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/election-results-nov-2024",
-          "title": "November 2024 Election Results by Precinct",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1664,
-            38.7744
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/polling-places",
-          "title": "Polling Centers",
-          "bbox": [
-            -90.305,
-            38.5548,
-            -90.1891,
-            38.7213
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/overture-divisions",
-          "title": "Overture Divisions",
-          "bbox": [
-            -90.3205,
-            38.532,
-            -90.1663,
-            38.7743
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/county-boundary",
-          "title": "County Boundary",
-          "bbox": [
-            -90.7362,
-            38.3878,
-            -90.1177,
-            38.8918
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/municipal-boundaries",
-          "title": "Municipal Boundaries",
-          "bbox": [
-            -90.7362,
-            38.3878,
-            -90.1177,
-            38.8918
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/council-districts",
-          "title": "County Council Districts (2022 Plan)",
-          "bbox": [
-            -90.7365,
-            38.3883,
-            -90.1177,
-            38.8912
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/tax-code-boundaries",
-          "title": "Tax Code Boundaries",
-          "bbox": [
-            -90.7362,
-            38.3878,
-            -90.1177,
-            38.8918
-          ]
-        },
-        {
-          "id": "civic-and-boundaries/stlouis-county-zip-codes",
-          "title": "ZIP Codes",
-          "bbox": [
-            -90.7362,
-            38.3878,
-            -90.1177,
-            38.8917
-          ]
-        },
-        {
-          "id": "community-and-culture/schools",
-          "title": "City Public Schools",
-          "bbox": [
-            -90.305,
-            38.5546,
-            -90.1914,
-            38.7213
-          ]
-        },
-        {
-          "id": "community-and-culture/area-schools",
-          "title": "Area Schools \u2014 Public and Private, with Grade Levels (NCES)",
-          "bbox": [
-            -90.701,
-            38.4198,
-            -90.1913,
-            38.8393
-          ]
-        },
-        {
-          "id": "community-and-culture/parks",
-          "title": "City Parks",
-          "bbox": [
-            -90.3169,
-            38.5445,
-            -90.1824,
-            38.7534
-          ]
-        },
-        {
-          "id": "community-and-culture/historic-districts",
-          "title": "Historic Districts",
-          "bbox": [
-            -90.3173,
-            38.5443,
-            -90.1806,
-            38.711
-          ]
-        },
-        {
-          "id": "community-and-culture/historic-landmarks",
-          "title": "Historic Landmarks",
-          "bbox": [
-            -90.313,
-            38.5403,
-            -90.1758,
-            38.7626
-          ]
-        },
-        {
-          "id": "community-and-culture/neighborhood-organizations",
-          "title": "Neighborhood Organizations",
-          "bbox": [
-            -90.3205,
-            38.533,
-            -90.175,
-            38.7743
-          ]
-        },
-        {
-          "id": "community-and-culture/county-parks",
-          "title": "County Park Boundaries",
-          "bbox": [
-            -90.6944,
-            38.4028,
-            -90.1777,
-            38.8635
-          ]
-        }
-      ]
-    },
     {
       "id": "agea-it-aerial-ortho",
       "collection_count": 1,
@@ -77685,7 +76669,7 @@
     },
     {
       "id": "moldova-geodata",
-      "collection_count": 75,
+      "collection_count": 67,
       "collections": [
         {
           "id": "maps/airport_line",
@@ -78055,86 +77039,6 @@
             46.8478,
             29.1298,
             47.168
-          ]
-        },
-        {
-          "id": "wms/atlase",
-          "title": "Thematic atlases",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/dtm",
-          "title": "Digital terrain model and hillshades",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/maps",
-          "title": "Topographic maps and raster layers",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/midr",
-          "title": "Water supply and sanitation planning (MIDR)",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/orthophoto",
-          "title": "National orthophotos",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/rdgeografic",
-          "title": "Geographic names",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/risk",
-          "title": "Risk layers available over WMS only",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
-          ]
-        },
-        {
-          "id": "wms/utilities",
-          "title": "Utility layers available over WMS only",
-          "bbox": [
-            26.6,
-            45.4,
-            30.2,
-            48.5
           ]
         },
         {
@@ -86301,8 +85205,188 @@
     },
     {
       "id": "planet-disasterdata",
-      "collection_count": 64,
+      "collection_count": 82,
       "collections": [
+        {
+          "id": "post-event-pelican-2026-12-13",
+          "title": "Eastern rim of Kolhumadulu (Thaa), 13 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            73.29,
+            2.2926,
+            73.4323,
+            2.4667
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-14",
+          "title": "Eastern rim of Hadhdhunmathi (Laamu) to Fonadhoo, 14 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            73.456,
+            1.7594,
+            73.6189,
+            2.1864
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-17",
+          "title": "Eastern Hadhdhunmathi (Laamu), 17 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.4487,
+            1.8689,
+            73.8099,
+            2.2596
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-19",
+          "title": "Northern Laamu and north-western Kolhumadulu, 19 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.8303,
+            2.015,
+            73.6411,
+            2.6537
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-21",
+          "title": "Eastern Kolhumadulu (Thaa), 21 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.2159,
+            2.2207,
+            73.5356,
+            2.4497
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-22",
+          "title": "South-western Hadhdhunmathi (Laamu), 22 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.9932,
+            1.6637,
+            73.3386,
+            1.9088
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-26",
+          "title": "Eastern Hadhdhunmathi (Laamu), 26 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.39,
+            1.8332,
+            73.6868,
+            2.0435
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-28",
+          "title": "Northern Kolhumadulu (Thaa), 28 Sep (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.6239,
+            2.3864,
+            73.5489,
+            2.6338
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-10-02",
+          "title": "Eastern Kolhumadulu (Thaa), 2 Oct (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.3104,
+            2.1073,
+            73.6825,
+            2.4994
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-10-06",
+          "title": "Northern and western Kolhumadulu (Thaa), 6 Oct (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.6443,
+            2.2284,
+            73.355,
+            2.731
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-10-26",
+          "title": "Western Laamu and western Kolhumadulu, 26 Oct (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.8492,
+            1.7617,
+            73.4807,
+            2.4563
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-17",
+          "title": "Eastern Kolhumadulu (Thaa), 17 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.2651,
+            2.3005,
+            73.6048,
+            2.5423
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-19",
+          "title": "Hadhdhunmathi (Laamu), 19 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.9866,
+            1.6495,
+            73.568,
+            2.0893
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-21",
+          "title": "Western Kolhumadulu (Thaa), 21 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            72.722,
+            2.0137,
+            73.0816,
+            2.2679
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-28",
+          "title": "Northern Hadhdhunmathi (Laamu), 28 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.1184,
+            1.9265,
+            73.4704,
+            2.1768
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-12-08",
+          "title": "Thimarafushi and eastern Laamu, 8 Dec (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            73.014,
+            1.6817,
+            73.7595,
+            2.3439
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-08",
+          "title": "Tumbes, 8 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5115,
+            -3.6308,
+            -80.4009,
+            -3.523
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-06",
+          "title": "Tumbes, Zarumilla\u2013Huaquillas and Milagro, 6 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5307,
+            -3.6456,
+            -79.4805,
+            -2.0977
+          ]
+        },
         {
           "id": "post-event-pelican-2026-11-24",
           "title": "Machala, Huaquillas\u2013Aguas Verdes and the Guayas confluence, 24 Nov (Pelican) \u2014 Post-event Imagery",
@@ -100724,9 +99808,9 @@
           "title": "Active fire perimeters",
           "bbox": [
             -122.0641,
-            29.6028,
+            33.8765,
             -71.0217,
-            46.0925
+            46.9931
           ]
         },
         {
@@ -106476,7 +105560,7 @@
           "title": "WSDOT Stormwater Assets: lines",
           "bbox": [
             -124.4873,
-            45.5109,
+            45.5105,
             -116.8677,
             48.9736
           ]
@@ -106486,7 +105570,7 @@
           "title": "WSDOT Stormwater Assets: points",
           "bbox": [
             -124.2551,
-            45.5181,
+            45.5175,
             -116.8738,
             48.9677
           ]
@@ -106545,10 +105629,10 @@
           "id": "transit_routes",
           "title": "WSDOT - Transit Routes",
           "bbox": [
-            -124.7209,
-            45.2749,
-            -116.7834,
-            48.9627
+            -124.6727,
+            34.0544,
+            -87.6385,
+            49.2738
           ]
         },
         {
@@ -106556,9 +105640,9 @@
           "title": "WSDOT - Transit Stops",
           "bbox": [
             -124.7209,
-            45.2756,
-            -116.7836,
-            48.9626
+            45.5182,
+            -116.8621,
+            48.965
           ]
         },
         {
