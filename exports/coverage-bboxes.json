@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-15T15:59:56.026437+00:00",
+  "generated": "2026-12-16T09:46:24.822514+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-15T15:59:56.026437+00:00",
+  "registry_generated": "2026-12-16T09:46:24.822514+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -49915,7 +49915,7 @@
     },
     {
       "id": "fieldmaps-international",
-      "collection_count": 12,
+      "collection_count": 18,
       "collections": [
         {
           "id": "odbl/humanitarian/adm0-polygons",
@@ -50034,6 +50034,66 @@
             -179.0559,
             -78.0596,
             177.962,
+            80.8262
+          ]
+        },
+        {
+          "id": "ccby/humanitarian/adm0-polygons",
+          "title": "ADM0 polygons (humanitarian view, CC-BY)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6663
+          ]
+        },
+        {
+          "id": "ccby/humanitarian/adm0-lines",
+          "title": "ADM0 lines (humanitarian view, CC-BY)",
+          "bbox": [
+            -141.0019,
+            -55.1537,
+            141.0222,
+            70.0923
+          ]
+        },
+        {
+          "id": "ccby/humanitarian/adm0-points",
+          "title": "ADM0 points (humanitarian view, CC-BY)",
+          "bbox": [
+            -176.1971,
+            -78.0596,
+            177.973,
+            78.7033
+          ]
+        },
+        {
+          "id": "ccby/disaggregated/adm0-polygons",
+          "title": "ADM0 polygons (disaggregated view, CC-BY)",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            83.6663
+          ]
+        },
+        {
+          "id": "ccby/disaggregated/adm0-lines",
+          "title": "ADM0 lines (disaggregated view, CC-BY)",
+          "bbox": [
+            -141.0019,
+            -55.1537,
+            141.0222,
+            70.0923
+          ]
+        },
+        {
+          "id": "ccby/disaggregated/adm0-points",
+          "title": "ADM0 points (disaggregated view, CC-BY)",
+          "bbox": [
+            -179.0559,
+            -78.0596,
+            177.973,
             80.8262
           ]
         }
@@ -85205,7 +85265,7 @@
     },
     {
       "id": "planet-disasterdata",
-      "collection_count": 82,
+      "collection_count": 85,
       "collections": [
         {
           "id": "post-event-pelican-2026-12-13",
@@ -85368,23 +85428,33 @@
           ]
         },
         {
-          "id": "post-event-pelican-2026-12-08",
-          "title": "Tumbes, 8 Dec (Pelican) \u2014 Post-event Imagery",
+          "id": "post-event-pelican-2026-12-10",
+          "title": "Guayaquil and Zarumilla\u2013Huaquillas, 10 Dec (Pelican) \u2014 Post-event Imagery",
           "bbox": [
-            -80.5115,
-            -3.6308,
-            -80.4009,
-            -3.523
+            -80.2959,
+            -3.5799,
+            -79.8632,
+            -2.0516
           ]
         },
         {
-          "id": "post-event-skysat-2026-12-06",
-          "title": "Tumbes, Zarumilla\u2013Huaquillas and Milagro, 6 Dec (SkySat) \u2014 Post-event Imagery",
+          "id": "post-event-pelican-2026-12-11",
+          "title": "Tumbes and Zarumilla\u2013Huaquillas, 11 Dec (Pelican) \u2014 Post-event Imagery",
           "bbox": [
-            -80.5307,
-            -3.6456,
-            -79.4805,
-            -2.0977
+            -80.5278,
+            -3.6737,
+            -80.1592,
+            -3.4216
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-11",
+          "title": "Guayaquil and Santa Rosa\u2013Arenillas, 11 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.1116,
+            -3.5236,
+            -79.7647,
+            -2.0437
           ]
         },
         {
@@ -85445,6 +85515,26 @@
             -3.7856,
             -79.9647,
             -3.407
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-06",
+          "title": "Tumbes, Zarumilla\u2013Huaquillas and Milagro, 6 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5307,
+            -3.6456,
+            -79.4805,
+            -2.0977
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-08",
+          "title": "Tumbes, 8 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5115,
+            -3.6308,
+            -80.4009,
+            -3.523
           ]
         },
         {
@@ -99807,7 +99897,7 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -122.0641,
+            -121.7326,
             33.8765,
             -71.0217,
             46.9931
