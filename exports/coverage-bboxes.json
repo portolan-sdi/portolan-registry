@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-16T09:46:24.822514+00:00",
+  "generated": "2026-12-17T02:13:20.783685+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-16T09:46:24.822514+00:00",
+  "registry_generated": "2026-12-17T02:13:20.783685+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -87895,7 +87895,7 @@
     },
     {
       "id": "st-louis-open-data-mirror",
-      "collection_count": 77,
+      "collection_count": 80,
       "collections": [
         {
           "id": "urban-development-and-planning/parcels",
@@ -87995,6 +87995,16 @@
             38.5358,
             -90.1791,
             38.7728
+          ]
+        },
+        {
+          "id": "urban-development-and-planning/vacant-buildings",
+          "title": "Vacant Buildings",
+          "bbox": [
+            -90.318,
+            38.5396,
+            -90.1811,
+            38.7291
           ]
         },
         {
@@ -88248,6 +88258,16 @@
           ]
         },
         {
+          "id": "housing/mortgage-lending",
+          "title": "Mortgage Lending (HMDA LAR) \u2014 St. Louis City",
+          "bbox": [
+            -90.3205,
+            38.532,
+            -90.1667,
+            38.7743
+          ]
+        },
+        {
           "id": "business-and-industry/tif-districts",
           "title": "Tax Increment Financing (TIF) Districts",
           "bbox": [
@@ -88455,6 +88475,16 @@
             38.6319,
             -89.9733,
             38.7971
+          ]
+        },
+        {
+          "id": "law-safety-and-justice/tornado-assistance",
+          "title": "Tornado Assistance Registrations (FEMA DR-4877)",
+          "bbox": [
+            -90.3205,
+            38.532,
+            -90.1667,
+            38.7743
           ]
         },
         {
