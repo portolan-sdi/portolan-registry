@@ -2,7 +2,14 @@
 
 A catalog index has one row for each catalog and each collection of a catalog
 tree. portolan-spec defines the layout in specs/incubating/stac-geoparquet.md.
-The layout is experimental and follows radiantearth/stac-geoparquet-spec#17.
+It follows the Catalog and Collection layout of stac-geoparquet
+(radiantearth/stac-geoparquet-spec#52), and adds the `href` and `parents`
+columns.
+
+Some fields of a document have their own column. The `content` column holds
+the other fields as JSON. A field leaves `content` only when its column holds
+it unchanged. So a link with a field outside the Link struct keeps the whole
+`links` list in `content` too, and the file loses no field.
 
 The registry file is a federated index. It holds the tree of each registered
 catalog. The row of a registered catalog has an empty `parents` list. Each
@@ -64,9 +71,9 @@ CONTAINER_TYPES = ("Catalog", "Collection")
 # otherwise give a walk with no end.
 MAX_DOCUMENTS = 50_000
 
-# The most text one walk keeps, as the sum of the lengths of `original`.
-# ftw-global-data-2e, the largest registered tree by this measure, had 15
-# million characters in November 2026. One document can have 32 MB
+# The most text one walk keeps, as the sum of the lengths of its documents as
+# JSON text. ftw-global-data-2e, the largest registered tree by this measure,
+# had 15 million characters in November 2026. One document can have 32 MB
 # (registry.fetch), so the document limit alone does not bound the memory.
 # The walk can pass this limit by one batch of WALK_BATCH documents.
 MAX_WALK_CHARS = 128 * 1024 * 1024
@@ -87,24 +94,29 @@ _BBOX = pa.struct(
     [("xmin", pa.float64()), ("ymin", pa.float64()), ("xmax", pa.float64()), ("ymax", pa.float64())]
 )
 
-# The columns in the order of the specification table, then the registry column.
+# The upstream columns in the order of the upstream table, then the Portolan
+# columns, then the registry column. The file leaves out the optional upstream
+# columns `providers`, `summaries`, `assets`, and `item_assets`. Their types
+# are still under discussion upstream, so `content` holds them.
 SCHEMA = pa.schema(
     [
         ("type", pa.string()),
+        ("stac_version", pa.string()),
+        ("stac_extensions", pa.list_(pa.string())),
         ("id", pa.string()),
-        ("href", pa.string()),
+        ("title", pa.string()),
+        ("description", pa.string()),
         ("links", pa.list_(_LINK)),
-        ("parents", pa.list_(_PARENT)),
+        ("keywords", pa.list_(pa.string())),
+        ("license", pa.string()),
         (GEOMETRY, pa.binary()),
         ("bbox", _BBOX),
         ("start_datetime", pa.timestamp("us", tz="UTC")),
         ("end_datetime", pa.timestamp("us", tz="UTC")),
-        ("description", pa.string()),
-        ("license", pa.string()),
-        # The Parquet JSON type. The indexes that catalogs publish use it too.
-        ("original", pa.json_(pa.string())),
-        ("title", pa.string()),
-        ("keywords", pa.list_(pa.string())),
+        # The Parquet JSON type, as the upstream layout asks.
+        ("content", pa.json_(pa.string())),
+        ("href", pa.string()),
+        ("parents", pa.list_(_PARENT)),
         (REGISTRY_ID, pa.string()),
     ]
 )
@@ -215,45 +227,74 @@ def _finite(value: Any) -> Any:
     return value
 
 
-def _original(doc: Mapping[str, Any]) -> str:
-    """The document as JSON text.
+def _json_text(value: Any) -> str:
+    """`value` as JSON text.
 
     Python reads `NaN` and `Infinity` from a document, and JSON has neither.
     A client that parses the column would fail on such a row, so each one
     becomes null.
     """
     try:
-        return json.dumps(doc, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        return json.dumps(value, ensure_ascii=False, separators=(",", ":"), allow_nan=False)
     except ValueError:
-        return json.dumps(_finite(doc), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
+        return json.dumps(
+            _finite(value), ensure_ascii=False, separators=(",", ":"), allow_nan=False
+        )
+
+
+def _strings(value: Any) -> list[str] | None:
+    """The strings of a list, or None when `value` is not a list."""
+    return [item for item in value if isinstance(item, str)] if isinstance(value, list) else None
+
+
+def _link_unchanged(link: Any, struct: Mapping[str, str | None]) -> bool:
+    """True when the Link struct holds every field of `link`."""
+    return bool(link == {name: value for name, value in struct.items() if value is not None})
+
+
+def _unchanged(name: str, value: Any, column: Any) -> bool:
+    """True when the column of the field `name` holds `value` unchanged."""
+    if name == "links":
+        return (
+            isinstance(value, list)
+            and len(value) == len(column)
+            and all(map(_link_unchanged, value, column))
+        )
+    return bool(value == column)
 
 
 def build_row(catalog_id: str, url: str, doc: Mapping[str, Any], parents: Sequence[Row]) -> Row:
     """The row of one catalog or collection document."""
-    is_collection = doc["type"] == "Collection"
-    keywords = doc.get("keywords")
-    row: Row = {
+    columns: Row = {
         "type": doc["type"],
+        "stac_version": _text(doc.get("stac_version")),
+        "stac_extensions": _strings(doc.get("stac_extensions")),
         "id": doc["id"],
-        "href": url,
+        "title": _text(doc.get("title")),
+        "description": _text(doc.get("description")),
         "links": _links(doc),
-        "parents": [dict(parent) for parent in parents],
+        "keywords": _strings(doc.get("keywords")),
+        "license": _text(doc.get("license")),
+    }
+    # A field stays in `content` when its column does not hold it unchanged.
+    content = {
+        name: value
+        for name, value in doc.items()
+        if name not in columns or not _unchanged(name, value, columns[name])
+    }
+    row: Row = {
+        **columns,
         GEOMETRY: None,
         "bbox": None,
         "start_datetime": None,
         "end_datetime": None,
-        "description": _text(doc.get("description")),
-        "license": None,
-        "original": _original(doc),
-        "title": _text(doc.get("title")),
-        "keywords": None,
+        "content": _json_text(content),
+        "href": url,
+        "parents": [dict(parent) for parent in parents],
         REGISTRY_ID: catalog_id,
     }
-    if is_collection:
+    if doc["type"] == "Collection":
         row.update(_extent_columns(doc))
-        row["license"] = _text(doc.get("license"))
-        if isinstance(keywords, list):
-            row["keywords"] = [word for word in keywords if isinstance(word, str)]
     return row
 
 
@@ -354,7 +395,7 @@ def walk_catalog(
         while True:
             for doc_url, doc, parents in found:
                 row = build_row(catalog_id, doc_url, doc, parents)
-                chars += len(row["original"])
+                chars += len(_json_text(doc))
                 if chars > max_chars:
                     limit = f"has more than {max_chars} characters of documents"
                     walk.holes.append(doc_url)
@@ -479,8 +520,8 @@ def build_table(rows: Sequence[Row], *, generated: datetime) -> pa.Table:
 def read_index(path: Path) -> pa.Table | None:
     """The index at `path`. None when it is missing, unreadable, or in another layout.
 
-    The layout is experimental. A file that an older build wrote can have
-    other columns, and no code here can carry rows out of it.
+    A file that an older build wrote can have other columns, and no code here
+    can carry rows out of it.
     """
     if not path.is_file():
         return None
