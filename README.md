@@ -82,7 +82,7 @@ Each release line directory, such as `v0.1/`, contains these files:
 
 Use `collections.parquet` to search the collections of all registered catalogs with one query. The file follows the catalog index layout in the [incubating Portolan specification](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/incubating/stac-geoparquet.md). That layout is the Catalog and Collection layout of [stac-geoparquet](https://github.com/radiantearth/stac-geoparquet-spec/pull/52), with two Portolan columns, `href` and `parents`. `catalogs.json` links to the file with `rel: "data"` and `type: "application/vnd.apache.parquet"`.
 
-Some fields of a document have their own column, such as `id`, `title`, `license`, and `links`. The `content` column holds the other fields as JSON. A field stays in `content` when its column can't hold it unchanged. For example, a link with a field outside `href`, `rel`, `type`, and `title` keeps the whole `links` list in `content`. The file doesn't have the optional `providers`, `summaries`, `assets`, and `item_assets` columns yet, so `content` holds those fields.
+The `content` column stores, as JSON, each field of a document that has no column of its own. A field also stays in `content` when its column can't store it unchanged. So the file loses no field of a document.
 
 The registry adds one column, `portolan_registry:id`. It holds the registry ID of the registered catalog that contains the row. To get the registry metadata of that catalog, join the row to `catalogs.parquet` on this column. The row of a registered catalog has an empty `parents` list.
 
