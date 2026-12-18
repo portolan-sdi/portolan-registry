@@ -197,7 +197,7 @@ class TestWalk:
         fetcher = FakeFetcher(docs={ROOT: catalog(*children), **docs})
         whole = walk(fetcher)
         assert whole.complete and len(whole.rows) == 6
-        root_chars = len(whole.rows[0]["original"])
+        root_chars = len(catalog_index._json_text(fetcher.docs[ROOT]))
         result = walk(fetcher, max_chars=root_chars + 150)
         assert not result.complete
         assert 1 < len(result.rows) < 6
@@ -223,18 +223,55 @@ class TestRow:
         assert row["start_datetime"] == datetime(2020, 1, 1, tzinfo=UTC)
         assert row["end_datetime"] == datetime(2023, 6, 30, tzinfo=UTC)
 
-    def test_a_catalog_row_has_no_extent_and_no_license(self, tree):
+    def test_a_catalog_row_has_no_extent(self, tree):
         row = by_id(walk(tree).rows)["example"]
         assert row["title"] == "Example Catalog"
+        assert row["stac_version"] == "1.1.0"
+        assert row["stac_extensions"] == [
+            "https://schemas.portolan-sdi.org/portolan/v0.1.0/schema.json"
+        ]
         for name in ("geometry", "bbox", "start_datetime", "end_datetime", "license", "keywords"):
             assert row[name] is None, name
 
-    def test_original_holds_the_full_document(self, tree):
-        row = by_id(walk(tree).rows)["coastal"]
-        assert json.loads(row["original"]) == tree.docs["https://ex.org/coastal/collection.json"]
+    def test_a_catalog_row_copies_its_license_and_keywords(self):
+        """Upstream makes both optional for a Catalog, and STAC 1.1 allows them."""
+        row = row_of(catalog() | {"license": "MIT", "keywords": ["k"]})
+        assert (row["license"], row["keywords"]) == ("MIT", ["k"])
+        assert row["start_datetime"] is None
 
-    def test_original_keeps_text_outside_ascii(self):
-        assert '"Ålesund"' in row_of(collection(title="Ålesund"))["original"]
+    def test_content_holds_the_fields_without_a_column(self, tree):
+        doc = tree.docs["https://ex.org/coastal/collection.json"]
+        content = json.loads(by_id(walk(tree).rows)["coastal"]["content"])
+        assert sorted(content) == ["assets", "extent", "providers", "table:row_count"]
+        assert content["extent"] == doc["extent"]
+
+    def test_content_and_the_columns_give_back_the_document(self, tree):
+        for url, doc in tree.docs.items():
+            if not isinstance(doc, dict) or doc.get("type") not in ("Catalog", "Collection"):
+                continue
+            row = build_row("example", url, doc, [])
+            content = json.loads(row["content"])
+            assert {**{k: doc[k] for k in doc if k not in content}, **content} == doc
+            assert set(doc) - set(content) <= set(SCHEMA.names)
+
+    def test_a_link_with_a_field_outside_the_struct_keeps_the_links_in_content(self):
+        links = [{"rel": "via", "href": "x"}, {"rel": "data", "href": "y", "method": "POST"}]
+        row = row_of(collection(links=links))
+        assert json.loads(row["content"])["links"] == links
+        assert [link["href"] for link in row["links"]] == ["x", "y"]
+
+    def test_links_that_the_struct_holds_leave_content(self):
+        row = row_of(collection(links=[{"rel": "via", "href": "x", "title": "t"}]))
+        assert "links" not in json.loads(row["content"])
+
+    def test_a_field_that_its_column_cannot_hold_stays_in_content(self):
+        row = row_of(collection(title=["t"], keywords=["a", 1]))
+        assert json.loads(row["content"])["title"] == ["t"]
+        assert json.loads(row["content"])["keywords"] == ["a", 1]
+        assert row["keywords"] == ["a"]
+
+    def test_content_keeps_text_outside_ascii(self):
+        assert '"Ålesund"' in row_of(collection(**{"x:place": "Ålesund"}))["content"]
 
     def test_links_are_copied_as_the_document_writes_them(self, tree):
         links = by_id(walk(tree).rows)["example"]["links"]
@@ -308,8 +345,8 @@ class TestTable:
     def test_has_the_columns_of_the_layout(self, tree):
         table = table_of(tree)
         assert table.schema.equals(SCHEMA, check_metadata=False)
-        assert table.column_names[:5] == ["type", "id", "href", "links", "parents"]
-        assert table.column_names[-1] == "portolan_registry:id"
+        assert table.column_names[:4] == ["type", "stac_version", "stac_extensions", "id"]
+        assert table.column_names[-3:] == ["href", "parents", "portolan_registry:id"]
 
     def test_writes_geoparquet_metadata_with_the_bbox_covering(self, tree):
         geo = json.loads(table_of(tree).schema.metadata[b"geo"])
@@ -369,11 +406,11 @@ class TestFile:
         assert same_rows(table, read)
         assert pq.ParquetFile(path).metadata.num_row_groups == 1
 
-    def test_writes_original_as_parquet_json(self, tree, tmp_path):
+    def test_writes_content_as_parquet_json(self, tree, tmp_path):
         path = tmp_path / INDEX_NAME
         write_index(table_of(tree), path)
         schema = pq.ParquetFile(path).schema
-        [column] = [c for c in map(schema.column, range(len(schema))) if c.path == "original"]
+        [column] = [c for c in map(schema.column, range(len(schema))) if c.path == "content"]
         assert str(column.logical_type) == "JSON"
 
     def test_a_missing_file_reads_as_none(self, tmp_path):
@@ -458,14 +495,14 @@ def _no_constant(name):
     raise ValueError(f"not JSON: {name}")
 
 
-def test_original_holds_no_nan_or_infinity():
+def test_content_holds_no_nan_or_infinity():
     """Python reads NaN from a document. A JSON parser in a client does not."""
     doc = collection(extent=extent([math.nan, 0, 1, 1], ["2020-01-01T00:00:00Z", None]))
     doc["x"] = {"y": [math.inf, -math.inf, 1.5]}
     row = row_of(doc)
-    original = json.loads(row["original"], parse_constant=_no_constant)
-    assert original["x"] == {"y": [None, None, 1.5]}
-    assert original["extent"]["spatial"]["bbox"] == [[None, 0, 1, 1]]
+    content = json.loads(row["content"], parse_constant=_no_constant)
+    assert content["x"] == {"y": [None, None, 1.5]}
+    assert content["extent"]["spatial"]["bbox"] == [[None, 0, 1, 1]]
     assert row["geometry"] is None
 
 
