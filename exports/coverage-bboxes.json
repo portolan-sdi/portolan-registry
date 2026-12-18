@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-17T02:13:20.783685+00:00",
+  "generated": "2026-12-18T01:23:20.127958+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-17T02:13:20.783685+00:00",
+  "registry_generated": "2026-12-18T01:23:20.127958+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -99927,10 +99927,10 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -121.7326,
-            33.8765,
+            -121.7323,
+            29.9616,
             -71.0217,
-            46.9931
+            46.9776
           ]
         },
         {
