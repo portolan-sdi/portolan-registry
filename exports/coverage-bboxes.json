@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-18T01:23:20.127958+00:00",
+  "generated": "2026-12-19T01:10:02.808167+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-18T01:23:20.127958+00:00",
+  "registry_generated": "2026-12-19T01:10:02.808167+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -47915,6 +47915,22 @@
             54.5598,
             15.1867,
             57.7505
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dre-atlas",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "dre-atlas-1_0",
+          "title": "Distributed Renewable Energy (DRE) Atlas 1.0: Settlements",
+          "bbox": [
+            -89.3162,
+            -34.8297,
+            170.2331,
+            36.8649
           ]
         }
       ]
@@ -99927,7 +99943,7 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -121.7323,
+            -123.0383,
             29.9616,
             -71.0217,
             46.9776
