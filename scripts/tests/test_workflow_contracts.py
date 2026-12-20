@@ -109,7 +109,7 @@ def test_auto_merge_leaves_dependency_updates_alone():
     path = Path(".github/workflows/auto-merge.yml")
     steps = yaml.safe_load(path.read_text())["jobs"]["auto-merge"]["steps"]
     script = next(step for step in steps if step.get("id") == "pr")["with"]["script"]
-    for bot in ("portolan-renovate[bot]", "dependabot[bot]"):
+    for bot in ("portolan-renovate[bot]", "portolan-ops-sync[bot]"):
         assert f"'{bot}'" in script, bot
     # The bot check must come before the first hold, or a hold fires first.
     assert script.index("dependencyBots.includes") < script.index("hold('")
