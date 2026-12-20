@@ -106,3 +106,7 @@ This repository also keeps the older [`exports/catalogs.json`](./exports/catalog
 ## License
 
 This repository uses the [Apache License 2.0](./LICENSE). Registered datasets keep their own licenses. Check the license of each catalog before you use it.
+
+<!-- ops-sync:begin — synced from portolan-sdi/portolan-ops. Edit there. -->
+[![CI by RunsOn](https://img.shields.io/badge/CI%20by-RunsOn-blue)](https://runs-on.com/)
+<!-- ops-sync:end -->
