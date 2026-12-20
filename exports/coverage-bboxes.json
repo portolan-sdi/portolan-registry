@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-18T01:23:20.127958+00:00",
+  "generated": "2026-12-20T00:44:03.846185+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-18T01:23:20.127958+00:00",
+  "registry_generated": "2026-12-20T00:44:03.846185+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -28030,16 +28030,6 @@
           ]
         },
         {
-          "id": "ciencia-tecnologia/t/tecnologias-de-la-informacion-y-la-comunicacion-en-las-empresas-con-menos-de-10-empleados",
-          "title": "Tecnolog\u00edas de la informaci\u00f3n y la comunicaci\u00f3n en las empresas con menos de 10 empleados",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
           "id": "ciencia-tecnologia/t/tic-en-los-hogares-equipamiento-de-productos-tic-en-las-viviendas-principales",
           "title": "TIC en los hogares. Equipamiento de productos TIC en las viviendas principales",
           "bbox": [
@@ -28132,6 +28122,16 @@
         {
           "id": "ciencia-tecnologia/t/tic-en-los-hogares-viviendas-principales-por-tamano-del-hogar-y-tipo-de-equipamiento",
           "title": "TIC en los hogares. Viviendas principales por tama\u00f1o del hogar y tipo de equipamiento",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "ciencia-tecnologia/t/tecnologias-de-la-informacion-y-la-comunicacion-en-las-empresas-con-menos-de-10-empleados",
+          "title": "Tecnolog\u00edas de la informaci\u00f3n y la comunicaci\u00f3n en las empresas con menos de 10 empleados",
           "bbox": [
             -180.0,
             -90.0,
@@ -37460,16 +37460,6 @@
           ]
         },
         {
-          "id": "energia/energia_electrica_facturada",
-          "title": "Energ\u00eda el\u00e9ctrica facturada. Municipios",
-          "bbox": [
-            -180.0,
-            -90.0,
-            180.0,
-            90.0
-          ]
-        },
-        {
           "id": "energia/registro_certificados_eficiencia_energetica",
           "title": "Registro de Certificados de Eficiencia Energ\u00e9tica de Edificios",
           "bbox": [
@@ -37492,6 +37482,16 @@
         {
           "id": "energia/consumo-de-energia-electrica-por-usos",
           "title": "Consumo de energ\u00eda el\u00e9ctrica por usos",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "energia/energia_electrica_facturada",
+          "title": "Energ\u00eda el\u00e9ctrica facturada. Municipios",
           "bbox": [
             -180.0,
             -90.0,
@@ -47920,6 +47920,22 @@
       ]
     },
     {
+      "id": "dre-atlas",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "dre-atlas-1_0",
+          "title": "Distributed Renewable Energy (DRE) Atlas 1.0: Settlements",
+          "bbox": [
+            -89.3162,
+            -34.8297,
+            170.2331,
+            36.8649
+          ]
+        }
+      ]
+    },
+    {
       "id": "dynamical-org",
       "collection_count": 55,
       "collections": [
@@ -49941,10 +49957,10 @@
           "id": "odbl/humanitarian/adm0-points",
           "title": "ADM0 points (humanitarian view, ODbL)",
           "bbox": [
-            -176.1971,
+            -179.091,
             -77.9022,
             177.995,
-            78.7075
+            80.8268
           ]
         },
         {
@@ -50001,10 +50017,10 @@
           "id": "cc0/humanitarian/adm0-points",
           "title": "ADM0 points (humanitarian view, CC0)",
           "bbox": [
-            -176.1967,
+            -179.0559,
             -78.0596,
             177.962,
-            78.7033
+            80.8262
           ]
         },
         {
@@ -50061,10 +50077,10 @@
           "id": "ccby/humanitarian/adm0-points",
           "title": "ADM0 points (humanitarian view, CC-BY)",
           "bbox": [
-            -176.1971,
+            -179.0559,
             -78.0596,
             177.973,
-            78.7033
+            80.8262
           ]
         },
         {
@@ -80642,7 +80658,7 @@
           "title": "NYS Address Points",
           "bbox": [
             -79.9952,
-            40.4974,
+            40.4075,
             -71.6515,
             44.9724
           ]
@@ -99927,7 +99943,7 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -121.7323,
+            -123.0383,
             29.9616,
             -71.0217,
             46.9776
