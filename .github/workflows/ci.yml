@@ -34,10 +34,10 @@ jobs:
   ci:
     # Forks lack the upstream credentials used by scheduled workflows.
     if: github.repository == 'portolan-sdi/portolan-registry'
-    # v1 is a moving major tag. Compatible changes reach this repo when
-    # ops moves the tag; a breaking change ships as v2 and arrives as a
-    # Dependabot PR here (norms/ci.md, "Changing and releasing CI").
-    uses: portolan-sdi/portolan-ops/.github/workflows/reusable-python-ci.yml@v1
+    # A copy that ops sync keeps current. An ops change arrives as a sync
+    # PR, which runs this repo's CI before it merges.
+    # actionlint v1.7.12 rejects the $/ form that zizmor suggests.
+    uses: ./.github/workflows/reusable-python-ci.yml # zizmor: ignore[self-repository]
     permissions:
       contents: read
       # The reusable test job requests this for Codecov OIDC even when the
@@ -89,12 +89,12 @@ jobs:
           persist-credentials: false
 
       - name: Setup uv
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       # The validator tests run the pinned rashid and stac-node-validator,
       # and skip without them. Install both so CI exercises the real tools.
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
 
@@ -135,12 +135,12 @@ jobs:
       - name: Setup uv
         id: uv
         if: always() && steps.checkout.outcome == 'success'
-        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
       - name: Setup Node.js
         id: node
         if: always() && steps.checkout.outcome == 'success'
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version: '26'
 

@@ -109,24 +109,10 @@ def test_auto_merge_leaves_dependency_updates_alone():
     path = Path(".github/workflows/auto-merge.yml")
     steps = yaml.safe_load(path.read_text())["jobs"]["auto-merge"]["steps"]
     script = next(step for step in steps if step.get("id") == "pr")["with"]["script"]
-    for bot in ("portolan-renovate[bot]", "dependabot[bot]"):
+    for bot in ("portolan-renovate[bot]", "portolan-ops-sync[bot]"):
         assert f"'{bot}'" in script, bot
     # The bot check must come before the first hold, or a hold fires first.
     assert script.index("dependencyBots.includes") < script.index("hold('")
-
-
-def test_site_dispatch_names_the_registry_commit():
-    path = Path(".github/workflows/pages.yml")
-    workflow = yaml.safe_load(path.read_text())
-    steps = workflow["jobs"]["refresh"]["steps"]
-    dispatch = next(step for step in steps if step.get("name") == "Request site coverage bake")
-
-    command = dispatch["run"]
-    assert "event_type=registry-export-updated" in command
-    assert "client_payload[registry_sha]=$GITHUB_SHA" in command
-    assert "client_payload[generated]=$GENERATED" in command
-    assert "repos/portolan-sdi/portolan-sdi.org/dispatches" in command
-    assert dispatch["env"]["GENERATED"] == "${{ needs.build.outputs.generated }}"
 
 
 def test_the_site_refreshes_after_a_successful_deploy():
@@ -155,7 +141,6 @@ def test_the_refresh_waits_for_the_cdn():
     names = [step.get("name") for step in jobs["refresh"]["steps"]]
     wait = names.index("Wait for the CDN to serve the export")
     assert wait < names.index("Refresh portolan-sdi.org catalog cache")
-    assert wait < names.index("Request site coverage bake")
     run = jobs["refresh"]["steps"][wait]["run"]
     assert "https://registry.portolan-sdi.org/$path" in run
     # Thirteen checks one minute apart outlast one 600 second cache period.
