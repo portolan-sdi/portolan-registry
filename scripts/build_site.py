@@ -515,7 +515,7 @@ def check_sizes(out: Path) -> None:
 def usable_index(root: Path) -> Path | None:
     """The catalog index to publish, or None when the site gets none.
 
-    The index layout is experimental. After a layout change, the published
+    The index layout follows upstream. After a layout change, the published
     file has the old columns until the next index build. A file that this
     build cannot read must not stop the deploy of the other files, so the
     site then has no index and no link to one. A client reads the catalog
