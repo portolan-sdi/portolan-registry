@@ -14,6 +14,9 @@ contract.
 Each tree also gets the catalog index, `collections.parquet`, when the file
 is at `exports/collections.parquet`. scripts/build_catalog_index.py writes
 that file, and the workflows fetch the published copy before the build.
+
+The landing page charts the registry's growth from the Git history, so the
+build needs a full clone. The charts and their CSV go under `growth/`.
 """
 
 from __future__ import annotations
@@ -21,16 +24,18 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 import pyarrow.parquet as pq
 from jsonschema import Draft7Validator
 
+from registry import charts, growth
 from registry.catalog_index import INDEX_NAME, INDEX_PATH, data_link, read_index
 from registry.contract import (
     COVERAGE,
@@ -87,6 +92,7 @@ INDEX_HTML = """<!doctype html>
 <link rel="stylesheet" href="{fonts_url}">
 <link rel="stylesheet" href="_brand-vars.css">
 <link rel="stylesheet" href="style.css">
+<script src="growth.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -103,7 +109,7 @@ To explore the registry, <a href="https://www.portolan-sdi.org/registry">browse 
 <div><dt>Catalogs</dt><dd>{count}</dd></div>
 <div><dt>Last updated</dt><dd><time datetime="{generated}">{updated}</time></dd></div>
 </dl>
-<h2>Registry data</h2>
+{growth}<h2>Registry data</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Path</th><th>Schema version</th><th>Files</th></tr></thead>
@@ -137,6 +143,22 @@ For release history, see the
 """
 
 TREE_FILES = ("catalogs.json", "catalogs.parquet", "coverage/index.json")
+
+GROWTH_DIR = "growth"
+
+# The brand variables that color the charts, from the synced _brand-vars.css.
+BRAND_VARS = {
+    "line": "--palette-primary",
+    "ink": "--palette-ink",
+    "surface": "--palette-surface",
+    "rule": "--palette-rule-soft",
+}
+
+DOWNLOAD_ICON = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 14 14" fill="none" '
+    'stroke="currentColor" stroke-width="1.5" stroke-linecap="square">'
+    '<path d="M7 1.5v7M3.75 5.5 7 8.75l3.25-3.25M2 12.25h10"/></svg>'
+)
 
 NO_RELEASE_NOTE = (
     '<p class="note">The registry has not published a release yet. '
@@ -299,15 +321,140 @@ def _file_list(base: str, names: Iterable[str]) -> str:
     return f"<ul>{items}</ul>"
 
 
+def brand_palette(root: Path) -> charts.Palette:
+    """The chart colors, read from the synced brand variables."""
+    path = root / ASSETS_DIR / "_brand-vars.css"
+    css = path.read_text()
+    colors = {}
+    for role, name in BRAND_VARS.items():
+        found = re.search(rf"{re.escape(name)}\s*:\s*(#[0-9a-fA-F]{{6}})\b", css)
+        if found is None:
+            raise BuildError(f"{path}: no {name} color for the growth charts")
+        colors[role] = found.group(1)
+    return charts.Palette(**colors)
+
+
+def growth_charts(days: list[growth.Day]) -> list[charts.Chart]:
+    """The charts to draw, without a chart that has no values yet."""
+
+    def series(field: str) -> list[tuple[date, float]]:
+        values = ((day.day, getattr(day, field)) for day in days)
+        return [(day, float(value)) for day, value in values if value is not None]
+
+    specs = [
+        charts.Chart(
+            "catalogs",
+            "Catalogs",
+            "Registered catalogs",
+            "Catalogs in the registry",
+            series("catalogs"),
+        ),
+        charts.Chart(
+            "submitters",
+            "Submitters",
+            "Submitters",
+            "People or teams who registered a catalog",
+            series("submitters"),
+        ),
+        charts.Chart(
+            "producers",
+            "Producers",
+            "Data producers",
+            "Distinct producer names across catalogs",
+            series("producers"),
+        ),
+        charts.Chart(
+            "size",
+            "Size",
+            "Total data size",
+            "Sum of asset file sizes",
+            series("total_size_bytes"),
+            bytes=True,
+        ),
+        charts.Chart(
+            "features",
+            "Features",
+            "Features",
+            "Vector features across catalogs",
+            series("feature_count"),
+        ),
+    ]
+    return [chart for chart in specs if chart.points]
+
+
+def _growth_panel(chart: charts.Chart, wide: str, narrow: str) -> str:
+    name = chart.name
+    return (
+        f'<figure class="growth-panel" id="panel-{name}" data-tab="tab-{name}">\n'
+        f'<details class="chart-download"><summary title="Download" '
+        f'aria-label="Download the {html.escape(chart.title)} chart">{DOWNLOAD_ICON}</summary>\n'
+        f'<ul><li><a href="{GROWTH_DIR}/{name}.svg" download="portolan-registry-{name}.svg">SVG</a></li>'
+        f'<li><a href="{GROWTH_DIR}/{name}.svg" download="portolan-registry-{name}.png" '
+        f"data-png hidden>PNG</a></li></ul></details>\n"
+        f'<div class="chart-wide">{wide}</div>\n<div class="chart-narrow">{narrow}</div>\n'
+        "</figure>\n"
+    )
+
+
+def write_growth(out: Path, *, root: Path) -> str:
+    """Write the growth charts and their CSV. Return the page section.
+
+    Return an empty section when `root` has no Git history.
+    """
+    try:
+        days = growth.history(root)
+    except growth.GrowthError as e:
+        raise BuildError(str(e)) from e
+    chart_list = growth_charts(days)
+    if not chart_list:
+        return ""
+    directory = out / GROWTH_DIR
+    directory.mkdir(parents=True)
+    (directory / "history.csv").write_text(growth.to_csv(days))
+    palette = brand_palette(root)
+    first, last = days[0].day, days[-1].day
+    tabs, panels = [], []
+    for chart in chart_list:
+        wide = charts.render(chart, charts.WIDE, palette, first=first, last=last)
+        narrow = charts.render(chart, charts.NARROW, palette, first=first, last=last)
+        (directory / f"{chart.name}.svg").write_text(wide)
+        tabs.append(
+            f'<button type="button" role="tab" id="tab-{chart.name}" '
+            f'aria-controls="panel-{chart.name}">{html.escape(chart.tab)}</button>'
+        )
+        panels.append(_growth_panel(chart, wide, narrow))
+    sized = next((day.day for day in days if day.total_size_bytes is not None), None)
+    late_start = (
+        f"Size and feature counts start on {sized}, the first export that recorded them.\n"
+        if sized is not None and sized > first
+        else ""
+    )
+    return (
+        '<h2 id="growth">Growth</h2>\n'
+        "<p>Daily totals from the registry's Git history.\n"
+        f"{late_start}"
+        f'<a href="{GROWTH_DIR}/history.csv" download="portolan-registry-growth.csv">'
+        "Download all values as CSV</a>.</p>\n"
+        '<div class="growth">\n'
+        '<div class="growth-tabs" role="tablist" aria-labelledby="growth" hidden>\n'
+        + "\n".join(tabs)
+        + "\n</div>\n"
+        + "".join(panels)
+        + "</div>\n"
+    )
+
+
 def render_index(
     trees: list[Tree],
     releases: list[Version],
     export: Mapping[str, Any],
     files: Iterable[str] = TREE_FILES,
+    growth_section: str = "",
 ) -> str:
     """Render the landing page with data downloads and schema links.
 
-    `files` names the files that each tree holds.
+    `files` names the files that each tree holds. `growth_section` is the
+    HTML of the growth charts, or empty for a page without them.
     """
     files = tuple(files)
     rows = []
@@ -333,6 +480,7 @@ def render_index(
         count=int(export["count"]),
         generated=html.escape(generated),
         updated=html.escape(generated[:10]),
+        growth=growth_section,
         trees="".join(rows),
         release_note="" if releases else NO_RELEASE_NOTE,
         schemas="".join(schemas),
@@ -441,7 +589,8 @@ def build_site(
     if failures:
         raise BuildError("\n".join(failures))
     files = TREE_FILES if catalog_index is None else (*TREE_FILES, INDEX_NAME)
-    (out / "index.html").write_text(render_index(trees, releases, export, files))
+    section = write_growth(out, root=root)
+    (out / "index.html").write_text(render_index(trees, releases, export, files, section))
 
     check_sizes(out)
     if stac_validator:

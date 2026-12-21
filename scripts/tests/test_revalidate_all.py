@@ -8,7 +8,9 @@ and email sender.
 
 from __future__ import annotations
 
-from datetime import UTC, datetime
+import os
+import subprocess
+from datetime import UTC, datetime, timedelta
 
 import pytest
 import revalidate_all
@@ -113,6 +115,63 @@ class TestDeprecatedCatalog:
         link = registry.link("old")
         assert link["portolan_registry:status"] == "removed"
         assert link["portolan_registry:deprecated"] is True
+
+
+def commit_entries(root, when):
+    """Commit the entry files in a new repository at `root`, dated `when`."""
+    date = when.isoformat()
+    env = {**os.environ, "GIT_AUTHOR_DATE": date, "GIT_COMMITTER_DATE": date}
+    for args in (
+        ("init", "-q"),
+        ("config", "user.email", "test@example.org"),
+        ("config", "user.name", "Test"),
+        ("config", "commit.gpgsign", "false"),
+        ("add", "catalogs"),
+        ("commit", "-q", "-m", "update entry"),
+    ):
+        subprocess.run(["git", *args], cwd=root, check=True, capture_output=True, env=env)
+
+
+class TestRemovedCatalog:
+    """The daily run restores a removed catalog after a pull request edits its
+    entry. Without an edit, the run skips it."""
+
+    def test_an_edited_entry_is_checked_again_and_restored(self, registry, mailed):
+        registry.entry("old")
+        registry.published("old", status="removed", stale_days=40)
+        commit_entries(registry.root, datetime.now(UTC) - timedelta(days=1))
+        run()
+        link = registry.link("old")
+        assert link["portolan_registry:status"] == "valid"
+        assert link["portolan_registry:stale_since"] is None
+        assert link["portolan_registry:failure_reason"] is None
+
+    def test_an_edited_entry_that_still_fails_stays_removed(self, registry, mailed):
+        registry.entry("old", "deprecated: true\n")
+        registry.published("old", status="removed", stale_days=40)
+        commit_entries(registry.root, datetime.now(UTC) - timedelta(days=1))
+        registry.fail_validation()
+        run()
+        link = registry.link("old")
+        assert link["portolan_registry:status"] == "removed"
+        # The check ran, so the next run skips the catalog again.
+        assert (
+            link["portolan_registry:last_validated"]
+            > registry.links[0]["portolan_registry:last_validated"]
+        )
+        assert mailed == []
+
+    def test_an_entry_unchanged_since_the_removal_is_skipped(self, registry, mailed):
+        registry.entry("old")
+        registry.published("old", status="removed", stale_days=40)
+        commit_entries(registry.root, datetime.now(UTC) - timedelta(days=60))
+        run()
+        link = registry.link("old")
+        assert link["portolan_registry:status"] == "removed"
+        assert (
+            link["portolan_registry:last_validated"]
+            == registry.links[0]["portolan_registry:last_validated"]
+        )
 
 
 class TestNoValidatorAnswer:
