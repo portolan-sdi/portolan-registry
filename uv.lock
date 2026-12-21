@@ -1913,7 +1913,7 @@ site = [
     { name = "pyarrow", specifier = ">=26" },
     { name = "shapely", specifier = ">=2.2" },
 ]
-validators = [{ name = "rashid", specifier = "==0.4.0" }]
+validators = [{ name = "rashid", specifier = "==0.5.2" }]
 
 [[package]]
 name = "py-serializable"
@@ -2433,7 +2433,19 @@ wheels = [
 
 [[package]]
 name = "rashid"
-version = "0.4.0"
+version = "0.5.2"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "rashid-core", extra = ["data"] },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/d3/46/1b50f2d0f8a931bce908ef1d1336ed66877f359eb3cab96f1cbd598576f6/rashid-0.5.2.tar.gz", hash = "sha256:d831683abd5110a0761e6d4f80ee2baf00157bf7f2e2d1849b6d0849f4dce3a8", size = 4930, upload-time = "2026-12-03T09:33:27.404Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/cb/11/259ce1c86d28def69d9aaff6610e983102408d90f00970542169756fb19d/rashid-0.5.2-py3-none-any.whl", hash = "sha256:1ea7dbd8da017f5a92786fdb3c32fc46e0e0c2d2829b900e06567f3c14c1c5df", size = 5454, upload-time = "2026-12-03T09:33:26.36Z" },
+]
+
+[[package]]
+name = "rashid-core"
+version = "0.5.2"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "click" },
@@ -2442,19 +2454,25 @@ dependencies = [
     { name = "jsonschema-specifications" },
     { name = "obstore" },
     { name = "orjson" },
+    { name = "referencing" },
+    { name = "tzdata", marker = "sys_platform == 'win32'" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/00/ad/4eeab95e7cfecde758a79758cbbaf4deba13e9b35aeb91ea8d615307d7e9/rashid_core-0.5.2.tar.gz", hash = "sha256:338e81a5adae2c3195d51ac680d57844f96afe92fba6549e80111b188ffdf516", size = 968186, upload-time = "2026-12-03T09:33:19.601Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/49/5b/c75fd79cdaf0931caf8c6117c4cf86e6a9daabc6bf8a96f3c10216d2c990/rashid_core-0.5.2-py3-none-any.whl", hash = "sha256:7b44ba3d151aaa1b93b86c6763763ba0f5b6bdc01ca0e1c183e024e3d0f8d708", size = 311180, upload-time = "2026-12-03T09:33:18.023Z" },
+]
+
+[package.optional-dependencies]
+data = [
+    { name = "numpy", version = "2.4.6", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
+    { name = "numpy", version = "2.5.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "pyarrow" },
     { name = "pyproj", version = "3.7.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "pyproj", version = "3.8.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
     { name = "rasterio", version = "1.4.4", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.12'" },
     { name = "rasterio", version = "1.5.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.12'" },
-    { name = "referencing" },
     { name = "rio-cogeo" },
     { name = "shapely" },
-    { name = "tzdata", marker = "sys_platform == 'win32'" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/29/17/c93d9f75cd1be13acff817a2839cf9157b5eed0e5adc76261d70ec99bde4/rashid-0.4.0.tar.gz", hash = "sha256:8e034631f8ea609be48cfc4ff205a982209d58b3b5e1fc91968840f8b61a71ca", size = 868876, upload-time = "2026-11-17T13:08:17.036Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/b5/5e/2fb419f4761b828c55ba804da196113ee93900756d203bd3f63836100ee1/rashid-0.4.0-py3-none-any.whl", hash = "sha256:f1c8400601ced4c31c3931273b8303215cd57c9ff726727e49e1cbaaa77c577d", size = 299821, upload-time = "2026-11-17T13:08:15.378Z" },
 ]
 
 [[package]]
