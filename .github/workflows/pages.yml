@@ -171,4 +171,3 @@ jobs:
             https://www.portolan-sdi.org/api/revalidate
         env:
           REVALIDATE_SECRET: ${{ secrets.REVALIDATE_SECRET }}
-
