@@ -22,15 +22,21 @@ def entry(url=URL, email="you@example.org"):
     return f"url: {url}\nsubmitter_email: {email}\n"
 
 
-def metadata(head, path):
-    return f"<!-- graded-head: {head}; entry: {path}; entry-fingerprint: {'0' * 64} -->"
+def metadata(head, path, letter):
+    return f"<!-- graded-head: {head}; entry: {path}; grade: {letter}; entry-fingerprint: {'0' * 64} -->"
 
 
-def grade(*graded, letter="B", user=GRADER_ID, marker="<!-- portolan-catalog-grader -->"):
+def grade(
+    *graded,
+    letter="B",
+    user=GRADER_ID,
+    marker="<!-- portolan-catalog-grader -->",
+    updated="2026-12-22T10:00:00Z",
+):
     """A comment in the form that the grader posts."""
     lines = [f"**Parcels — {letter}, with partial verification.**", "", marker]
-    lines += [metadata(head, path) for head, path in graded]
-    return {"user": {"id": user}, "body": "\n".join(lines) + "\n"}
+    lines += [metadata(head, path, letter) for head, path in graded]
+    return {"user": {"id": user}, "body": "\n".join(lines) + "\n", "updated_at": updated}
 
 
 def added(*paths):
@@ -87,6 +93,7 @@ def run(monkeypatch):
 
 
 SUCCESS = [(HEAD, "success", "https://example.org/run")]
+FAILURE = [(HEAD, "failure", "https://example.org/run")]
 PENDING = [(HEAD, "pending", "https://example.org/run")]
 
 
@@ -115,10 +122,79 @@ def test_an_entry_that_github_pairs_with_another_file_is_new(run, status):
     assert run(FakeGitHub(files, [grade((HEAD, PARCELS))])) == SUCCESS
 
 
-@pytest.mark.parametrize("letter", ["A+", "B", "D", "F"])
-def test_any_letter_clears_the_status(run, letter):
+@pytest.mark.parametrize("letter", ["A+", "A", "A-", "B+", "B"])
+def test_a_b_or_better_passes(run, letter):
     comment = grade((HEAD, PARCELS), letter=letter)
     assert run(FakeGitHub(added(PARCELS), [comment])) == SUCCESS
+
+
+@pytest.mark.parametrize("letter", ["B-", "C+", "C", "D", "F"])
+def test_a_grade_below_b_fails(run, letter):
+    comment = grade((HEAD, PARCELS), letter=letter)
+    assert run(FakeGitHub(added(PARCELS), [comment])) == FAILURE
+
+
+@pytest.mark.parametrize("letter", ["", "E", "b", "B?", "BB", "F+"])
+def test_an_unreadable_letter_is_not_a_grade(run, letter):
+    comment = grade((HEAD, PARCELS), letter=letter)
+    assert run(FakeGitHub(added(PARCELS), [comment])) == PENDING
+
+
+@pytest.mark.parametrize(("older", "newer", "expected"), [("D", "B", SUCCESS), ("A", "C", FAILURE)])
+@pytest.mark.parametrize("reverse", [False, True])
+def test_the_newest_grade_decides(run, older, newer, expected, reverse):
+    comments = [
+        grade((HEAD, PARCELS), letter=older, updated="2026-12-22T10:00:00Z"),
+        grade((HEAD, PARCELS), letter=newer, updated="2026-12-22T11:00:00Z"),
+    ]
+    if reverse:  # An edited comment keeps its early place in the list.
+        comments.reverse()
+    assert run(FakeGitHub(added(PARCELS), comments)) == expected
+
+
+@pytest.mark.parametrize(
+    "newer",
+    [
+        pytest.param(grade((HEAD, PARCELS), letter="D"), id="covers-some-entries"),
+        pytest.param(grade((HEAD, PARCELS), (HEAD, ROADS), letter="?"), id="unreadable"),
+    ],
+)
+def test_an_older_pass_does_not_stand_in_for_a_newer_comment(run, newer):
+    older = grade((HEAD, PARCELS), (HEAD, ROADS), letter="A", updated="2026-12-22T09:00:00Z")
+    assert run(FakeGitHub(added(PARCELS, ROADS), [older, newer])) == PENDING
+
+
+def test_a_waiting_status_says_what_is_missing():
+    def description(*comments):
+        github = FakeGitHub(added(PARCELS, ROADS), comments)
+        state, text = feedback.evaluate(github, github.pull(7), github.files(7))
+        assert state == "pending"
+        return text
+
+    assert "Waiting for a grade" in description()
+    assert "no readable grade" in description(grade((HEAD, PARCELS), letter="?"))
+    assert "does not cover" in description(grade((HEAD, PARCELS)))
+
+
+def test_a_later_comment_from_anyone_else_changes_nothing(run):
+    comments = [
+        grade((HEAD, PARCELS)),
+        grade((HEAD, PARCELS), letter="F", user=1, updated="2026-12-22T11:00:00Z"),
+        {"user": {"id": GRADER_ID}, "body": "Thanks!", "updated_at": "2026-12-22T12:00:00Z"},
+    ]
+    assert run(FakeGitHub(added(PARCELS), comments)) == SUCCESS
+
+
+def test_one_low_grade_fails_the_pull_request(run):
+    comment = grade((HEAD, PARCELS), letter="A")
+    comment["body"] += metadata(HEAD, ROADS, "C") + "\n"
+    assert run(FakeGitHub(added(PARCELS, ROADS), [comment])) == FAILURE
+
+
+def test_a_comment_that_contradicts_itself_fails(run):
+    comment = grade((HEAD, PARCELS), letter="A")
+    comment["body"] += metadata(HEAD, PARCELS, "D") + "\n"
+    assert run(FakeGitHub(added(PARCELS), [comment])) == FAILURE
 
 
 def test_a_matching_comment_from_another_author_does_not_count(run):
@@ -208,18 +284,20 @@ def test_a_file_list_that_catches_up_is_read_again(run):
     assert run(github) == PENDING
 
 
-def test_reads_the_metadata_of_a_real_comment():
+def test_reads_the_metadata_of_a_comment():
+    # The form of this comment, with the `grade` field added:
     # https://github.com/portolan-sdi/portolan-registry/pull/429#issuecomment-7854284026
     body = (
         "outside the verified results.\n\n<!-- portolan-catalog-grader -->\n"
         "<!-- graded-head: b5a83d3e7041f13c9e11738a30a631c085533d42; "
-        "entry: catalogs/mec-colombia-100k-2024.yaml; entry-fingerprint: "
+        "entry: catalogs/mec-colombia-100k-2024.yaml; grade: B; entry-fingerprint: "
         "d629ffbca0a0574f8b173bc7c1de9d1b1c6e26a09e95a60981334d0cfe2e428e -->\n"
     )
     expected = {
         Grade(
             "b5a83d3e7041f13c9e11738a30a631c085533d42",
             "catalogs/mec-colombia-100k-2024.yaml",
+            "B",
         )
     }
     assert parse_grades({"user": {"id": GRADER_ID}, "body": body}) == expected
@@ -284,12 +362,12 @@ def test_the_whole_run_sets_the_status_on_the_head(monkeypatch):
     pull = {"number": 7, "state": "open", "changed_files": 1, "head": {"sha": HEAD}}
     responses.get(f"{API}/pulls/7", json=pull)
     responses.get(f"{API}/pulls/7/files", json=added(PARCELS))
-    responses.get(f"{API}/issues/7/comments", json=[grade((HEAD, PARCELS), letter="D")])
+    responses.get(f"{API}/issues/7/comments", json=[grade((HEAD, PARCELS), letter="B")])
     sent = responses.post(f"{API}/statuses/{HEAD}", json={}, status=201)
     assert feedback.main([]) == 0
     assert json.loads(sent.calls[0].request.body) == {
         "context": "Catalog feedback posted",
         "state": "success",
-        "description": "The catalog grade is posted.",
+        "description": "Each new catalog has a B or better.",
         "target_url": "https://example.org/run",
     }

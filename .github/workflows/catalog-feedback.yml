@@ -1,9 +1,9 @@
 # Sets the `Catalog feedback posted` commit status on each pull request.
 #
 # The status passes when the pull request adds no catalog, or when the grader
-# has posted a grade that covers every catalog it adds. The letter does not
-# matter. Validation and grading finish in either order, so a push and a
-# grader comment both start the same evaluation.
+# has given every catalog it adds a B or better. Validation and grading finish
+# in either order, so a push and a grader comment both start the same
+# evaluation.
 #
 # The status carries the name, not the job. A job that ends well reports a
 # passing check run under its own name, whatever the status says. So the job

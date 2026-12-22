@@ -2,8 +2,9 @@
 """Set the `Catalog feedback posted` status on a pull request.
 
 The status is `success` when the pull request adds no catalog entry, or when
-one comment from the grader covers every entry it adds. Otherwise it is
-`pending`. The letter grade is advisory, so this script never reads it.
+the newest comment from the grader gives every entry it adds a B or better. It
+is `failure` when that comment gives an entry a lower grade, and `pending` when
+there is no such comment or it does not cover every entry.
 
 A grade counts for the commit it names. It also counts for a later commit
 when each entry it covers has the same path and the same catalog URL at both
@@ -47,11 +48,16 @@ ENTRY_RE = re.compile(r"catalogs/[^/]+\.yaml")
 # one and report a rename. Validate Catalogs reads that as a new entry too.
 NEW_STATUSES = ("added", "renamed", "copied")
 
+# B- is below a B.
+PASSING_LETTERS = frozenset({"A+", "A", "A-", "B+", "B"})
+
 # The grader ends its comment with the marker, then one metadata line for each
-# entry. Each must fill its line, so a quoted reply does not count.
+# entry. Each must fill its line, so a quoted reply does not count. A line
+# without a readable `grade` field records no grade.
 MARKER_RE = re.compile(r"^<!-- portolan-catalog-grader -->\s*$", re.MULTILINE)
 METADATA_RE = re.compile(
-    r"^<!-- graded-head: (?P<head>[0-9a-f]{40}); entry: (?P<entry>[^;\n]+?)(?:;[^\n]*)? -->\s*$",
+    r"^<!-- graded-head: (?P<head>[0-9a-f]{40}); entry: (?P<entry>[^;\n]+?); "
+    r"grade: (?P<letter>[A-D][+-]?|F)(?:;[^\n]*)? -->\s*$",
     re.MULTILINE,
 )
 
@@ -64,10 +70,11 @@ LIST_WAIT_SECONDS = 5
 
 @dataclass(frozen=True)
 class Grade:
-    """One metadata line: the grader read `entry` at commit `head`."""
+    """One metadata line: the grader gave `entry` a letter at commit `head`."""
 
     head: str
     entry: str
+    letter: str
 
 
 class GitHub:
@@ -138,15 +145,19 @@ class GitHub:
         response.raise_for_status()
 
 
-def parse_grades(comment: dict[str, Any]) -> set[Grade]:
-    """The grades a comment records. Empty unless the grader wrote it."""
+def grade_text(comment: dict[str, Any]) -> str | None:
+    """What follows the marker in a grader comment, or None for any other comment."""
     if (comment.get("user") or {}).get("id") != GRADER_ID:
-        return set()
+        return None
     body = comment.get("body") or ""
     marker = MARKER_RE.search(body)
-    if marker is None:
-        return set()
-    return {Grade(m["head"], m["entry"]) for m in METADATA_RE.finditer(body, marker.end())}
+    return None if marker is None else body[marker.end() :]
+
+
+def parse_grades(comment: dict[str, Any]) -> set[Grade]:
+    """The grades a comment records. Empty unless the grader wrote it."""
+    text = grade_text(comment) or ""
+    return {Grade(m["head"], m["entry"], m["letter"]) for m in METADATA_RE.finditer(text)}
 
 
 def catalog_url(text: str | None) -> str | None:
@@ -168,17 +179,25 @@ def same_url(github: GitHub, entry: str, graded: str, head: str) -> bool:
     return before is not None and before == catalog_url(github.file_at(entry, head))
 
 
-def covers(github: GitHub, grades: set[Grade], entries: list[str], head: str) -> bool:
-    """Whether one comment's grades cover every new entry."""
+def letters(
+    github: GitHub, grades: set[Grade], entries: list[str], head: str
+) -> dict[str, set[str]] | None:
+    """The letters that one comment gives each new entry, or None if it misses one.
+
+    An entry has more than one letter only when the comment contradicts itself.
+    """
     if not set(entries) <= {grade.entry for grade in grades}:
-        return False
-    return all(
-        Grade(head, entry) in grades
-        or any(
-            same_url(github, entry, grade.head, head) for grade in grades if grade.entry == entry
-        )
+        return None
+    found = {
+        entry: {
+            grade.letter
+            for grade in grades
+            if grade.entry == entry
+            and (grade.head == head or same_url(github, entry, grade.head, head))
+        }
         for entry in entries
-    )
+    }
+    return found if all(found.values()) else None
 
 
 def read_pull(github: GitHub, number: int) -> tuple[dict[str, Any], list[dict[str, Any]]]:
@@ -209,11 +228,24 @@ def evaluate(github: GitHub, pull: dict[str, Any], files: list[dict[str, Any]]) 
     if not entries:
         return "success", "This pull request adds no catalog."
     log(f"New entries: {', '.join(entries)}")
-    for comment in github.comments(pull["number"]):
-        if covers(github, parse_grades(comment), entries, head):
-            log(f"Covered by {comment.get('html_url')}")
-            return "success", "The catalog grade is posted."
-    return "pending", "Waiting for a grade that covers each new catalog."
+    # Only the newest grade comment counts. An older one must not pass a catalog
+    # when a newer grade is lower, partial, or unreadable. The grader can edit
+    # an old comment, so the last change sets the order.
+    graded = [c for c in github.comments(pull["number"]) if grade_text(c) is not None]
+    newest = max(graded, key=lambda c: c["updated_at"], default=None)
+    if newest is None:
+        return "pending", "Waiting for a grade that covers each new catalog."
+    grades = parse_grades(newest)
+    if not grades:
+        return "pending", "The newest grade comment has no readable grade field."
+    found = letters(github, grades, entries, head)
+    if found is None:
+        return "pending", "The newest grade comment does not cover each new catalog."
+    log(f"Graded by {newest.get('html_url')}: {found}")
+    low = [entry for entry in entries if not found[entry] <= PASSING_LETTERS]
+    if low:
+        return "failure", f"{len(low)} of {len(entries)} new catalogs graded below B."
+    return "success", "Each new catalog has a B or better."
 
 
 def main(argv: list[str] | None = None) -> int:
