@@ -42,6 +42,19 @@ In the [JSON registry](./exports/catalogs.json), `portolan_registry:stac_valid` 
 
 Your catalog's registry ID is its filename without `.yaml`, such as `city-of-example-parcels`. Use lowercase letters and digits, with single hyphens between groups. Once a maintainer merges your submission, you cannot change the ID or reuse it for another catalog. The registry reads the title from your catalog, so the ID does not need to match the title.
 
+### Link your repository and issue tracker
+
+If your catalog's source is in a public Git repository, add `vcs` and `issues` links to the root `catalog.json`. See [git-backed catalogs](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/best-practices/git-backed-catalogs.md) for an example. The registry publishes them as `portolan_registry:vcs` and `portolan_registry:issues`.
+
+At submission and each night, the registry checks that both links are public. It also checks that the repository contains a `catalog.json` with the same `id` as your published catalog. A problem, such as a private repository or an unedited template, appears as a warning and in the link's `status`. It doesn't fail your submission or change your catalog's status.
+
+If the source isn't on the default branch, or the repository holds several catalogs, add these optional fields to your entry file:
+
+```yaml
+vcs_ref: release
+vcs_path: catalogs/parcels
+```
+
 ## Remove or deprecate a catalog
 
 You can request removal or deprecation even if someone else registered the catalog.

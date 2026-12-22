@@ -79,7 +79,7 @@ class Finding:
 PLAIN_RULE_ID = re.compile(r"[A-Za-z0-9_.-]+")
 
 
-def _code(text: str) -> str:
+def code_span(text: str) -> str:
     """`text` as one Markdown code span on one line."""
     return "`" + " ".join(text.replace("`", "'").split()) + "`"
 
@@ -104,10 +104,10 @@ class RuleGroup:
         is a schema URL from the catalog, so it goes in a code span too.
         """
         noun = "finding" if self.count == 1 else "findings"
-        rule = self.rule_id if PLAIN_RULE_ID.fullmatch(self.rule_id) else _code(self.rule_id)
+        rule = self.rule_id if PLAIN_RULE_ID.fullmatch(self.rule_id) else code_span(self.rule_id)
         lines = [f"{self.tool} {rule} ({self.count} {noun}): {self.description}"]
         for example in self.examples:
-            lines.append(f"  - {_code(example)}")
+            lines.append(f"  - {code_span(example)}")
         if self.count > len(self.examples):
             lines.append(f"  - and {self.count - len(self.examples)} more")
         return "\n".join(lines)

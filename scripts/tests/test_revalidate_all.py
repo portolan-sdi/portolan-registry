@@ -14,8 +14,10 @@ from datetime import UTC, datetime, timedelta
 
 import pytest
 import revalidate_all
-from registry_run import Registry
+from registry_run import ROOT, Registry
 
+from registry import source
+from registry.source import Answer
 from registry.status import STALE_THRESHOLD_DAYS
 
 
@@ -350,3 +352,27 @@ class TestValidationFailureFlag:
         assert link["portolan_registry:status"] == "stale"
         assert link["portolan_registry:stac_invalid_since"] == since
         assert flagged == []
+
+
+def test_the_nightly_publishes_and_checks_the_repository_link(registry, monkeypatch, capsys):
+    """Issue #361. A problem with the repository leaves the status alone."""
+    href = "https://github.com/o/r"
+    fetcher = registry.fetcher
+
+    def with_links():
+        tree = fetcher()
+        tree.docs[ROOT]["links"].append({"rel": "vcs", "href": href})
+        return tree
+
+    monkeypatch.setattr(revalidate_all, "HttpFetcher", with_links)
+    monkeypatch.setattr(
+        source, "check_repository", lambda *a, **k: Answer("template", "is an unedited template")
+    )
+    registry.entry("cat")
+    registry.published("cat")
+    run()
+    link = registry.link("cat")
+    assert link["portolan_registry:vcs"] == {"href": href, "status": "template"}
+    assert link["portolan_registry:issues"] is None
+    assert link["portolan_registry:status"] == "valid"
+    assert "is an unedited template" in capsys.readouterr().err
