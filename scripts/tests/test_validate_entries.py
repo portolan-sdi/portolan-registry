@@ -428,7 +428,7 @@ class TestActor:
         assert [e.actor for e in errors] == [Actor.SUBMITTER]
 
     # GitHub raw and object stores do not label JSON as JSON.
-    @pytest.mark.parametrize("kind", ["application/json", "text/plain", "application/octet-stream"])
+    @pytest.mark.parametrize("kind", ["application/json", "text/plain", "no content type"])
     def test_invalid_hosted_json_is_for_the_publisher(self, tmp_path, kind):
         broken = NotJson(ROOT, kind, "Expecting value")
         path = entry_file(tmp_path, "cat.yaml", ENTRY)

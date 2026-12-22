@@ -86,7 +86,7 @@ class NotJson(ValueError):
     def __init__(self, url: str, content_type: str, reason: str) -> None:
         self.content_type = content_type
         if "html" not in content_type:
-            message = f"{url} returns {content_type} that does not parse as JSON: {reason}"
+            message = f"{url} does not parse as JSON ({content_type}): {reason}"
         else:
             message = f"{url} returns {content_type}, not JSON"
         super().__init__(message)
