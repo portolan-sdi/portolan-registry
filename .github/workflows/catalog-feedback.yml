@@ -1,0 +1,66 @@
+# Sets the `Catalog feedback posted` commit status on each pull request.
+#
+# The status passes when the pull request adds no catalog, or when the grader
+# has posted a grade that covers every catalog it adds. The letter does not
+# matter. Validation and grading finish in either order, so a push and a
+# grader comment both start the same evaluation.
+#
+# The status carries the name, not the job. A job that ends well reports a
+# passing check run under its own name, whatever the status says. So the job
+# must never be named `Catalog feedback posted`.
+name: Catalog Feedback
+
+# zizmor flags pull_request_target. This workflow checks out the default
+# branch only, and reads the pull request as data through the API.
+on: # zizmor: ignore[dangerous-triggers]
+  pull_request_target:
+    # `edited` covers a new base branch, which can change what the pull request
+    # adds. A title edit also starts a run, and that run changes nothing.
+    types: [opened, reopened, synchronize, edited]
+  issue_comment:
+    types: [created, edited]
+
+permissions:
+  contents: read
+
+# One evaluation at a time for each pull request. GitHub keeps one waiting
+# run and cancels the others. Each run reads the current state, so the last
+# one is enough. A comment from anyone else gets a group of its own. It would
+# otherwise cancel a waiting run and then skip its own job.
+concurrency:
+  group: >-
+    catalog-feedback-${{
+      github.event.pull_request.number
+      || (github.event.comment.user.id == 111617674 && github.event.issue.number)
+      || github.run_id
+    }}
+  cancel-in-progress: false
+
+jobs:
+  evaluate:
+    # 111617674 is nlebovits, the account that the grader posts from.
+    if: >-
+      github.event_name == 'pull_request_target' ||
+      (github.event.issue.pull_request && github.event.comment.user.id == 111617674)
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      pull-requests: read
+      statuses: write
+    steps:
+      - name: Checkout the default branch
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+
+      - name: Setup uv
+        uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
+
+      - name: Set the feedback status
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: uv run --frozen scripts/check_catalog_feedback.py
