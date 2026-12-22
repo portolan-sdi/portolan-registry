@@ -3,27 +3,46 @@
 portolan-spec core.md requires a README.md and an AGENTS.md in each catalog.
 The text is here and not in Markdown files, because a coding agent would read
 an AGENTS.md in this repository as instructions for its own work.
+
+The guides link to the schema for the meaning of each field and do not repeat
+it. `problems` finds a guide that no longer matches its tree, and the site
+build stops on one.
 """
 
 from __future__ import annotations
 
+import re
+from collections.abc import Collection, Mapping
+
+from registry.export import PREFIX
+
 README_NAME = "README.md"
 AGENTS_NAME = "AGENTS.md"
+
+# The files of each tree. The landing page and the README both list these.
+TREE_FILES = {
+    "catalog.json": "The entry point for STAC clients.",
+    "catalogs.json": "The same child links under the original filename, for tools that already read it.",
+    "catalogs.parquet": "The child links as GeoParquet, with one row for each catalog.",
+    "coverage/index.json": "An index of the files that list the bounding boxes of each catalog's collections.",
+    README_NAME: "This guide.",
+    AGENTS_NAME: "A guide for AI agents.",
+}
+
+_INDEX_DESCRIPTION = (
+    "An experimental GeoParquet index with one row for each catalog and collection."
+)
 
 _REPO_URL = "https://github.com/portolan-sdi/portolan-registry"
 
 _README = """# Portolan registry
 
-A STAC catalog of the catalogs in the Portolan registry. Each child link in [`catalog.json`]({base_url}catalog.json) points to a catalog that its publisher hosts. {stability}
+A STAC catalog of the catalogs in the Portolan registry. Each child link in [`catalog.json`]({base_url}catalog.json) points to a catalog that its publisher hosts.{unreleased}
 
 ## Files
 
-- [`catalog.json`]({base_url}catalog.json): The entry point for STAC clients.
-- [`catalogs.json`]({base_url}catalogs.json): The same child links under the original filename, for tools that already read it.
-- [`catalogs.parquet`]({base_url}catalogs.parquet): The child links as GeoParquet, with one row for each catalog.
-- [`coverage/index.json`]({base_url}coverage/index.json): An index of the files that list the bounding boxes of each catalog's collections.
-{index_file}
-For field definitions and compatibility rules, see the [registry documentation]({repo_url}#consuming-catalog-metadata).
+{files}
+The [schema]({schema_url}) defines the registry fields. For compatibility rules, see the [registry documentation]({repo_url}#consuming-catalog-metadata).
 
 ## Provenance
 
@@ -34,27 +53,13 @@ Publishers submit their catalogs to the [registry repository]({repo_url}). The r
 The registry uses the [Apache License 2.0]({repo_url}/blob/main/LICENSE). Registered datasets keep their own licenses. Check the license of each catalog before you use it.
 """
 
-_README_INDEX = (
-    "- [`{name}`]({base_url}{name}): An experimental GeoParquet index with one row "
-    "for each catalog and collection.\n"
-)
-
 _AGENTS = """# Use the Portolan registry
 
-`{base_url}catalog.json` is a STAC Catalog. Each `rel: "child"` link is one registered catalog on its publisher's own host. {stability}
+`{base_url}catalog.json` is a STAC Catalog. Each `rel: "child"` link is one registered catalog on its publisher's own host.{unreleased}
 
 ## Choose a catalog before you follow links
 
-The `portolan_registry:*` fields on each child link describe the catalog, so you can filter without a request to every host:
-
-- `portolan_registry:status`: Skip `removed` catalogs. A `stale` catalog failed its last check and can be offline.
-- `portolan_registry:deprecated`: When `true`, `portolan_registry:superseded_by` can give the replacement.
-- `portolan_registry:kind`: `official`, `mirror`, or null when the registry can't tell.
-- `portolan_registry:licenses`: The number of collections under each license.
-- `bbox`: The extent of the catalog. It's absent when the registry doesn't know the extent.
-- `portolan_registry:coverage`: The URL of the bounding boxes of the catalog's collections.
-
-A null count means that the registry didn't measure it. It doesn't mean zero.
+The `portolan_registry:*` fields on each child link describe the catalog, so you can filter without a request to every host. Examples are `portolan_registry:status`, `portolan_registry:kind`, `portolan_registry:licenses`, and `portolan_registry:coverage`. Read the [schema]({schema_url}) for the meaning of each field before you filter on it.
 
 ```python
 import pystac
@@ -80,11 +85,10 @@ Read the `AGENTS.md` that the catalog links to with `rel: "agents"`. Its publish
 """
 
 _AGENTS_INDEX = """
-To search collections across all catalogs, query `{base_url}{name}`. In `catalog.json`, find it by `rel: "data"` and `type: "application/vnd.apache.parquet"`. The layout is experimental. Join it to `catalogs.parquet` on `portolan_registry:id`.
+To search collections across all catalogs, query `{href}`. In `catalog.json`, find it by `rel: "{rel}"` and `type: "{type}"`. The layout is experimental. Join it to `catalogs.parquet` on `portolan_registry:id`.
 """
 
-_RELEASED = "Compatible releases only add fields to this directory."
-_UNRELEASED = "This directory holds unreleased changes, and its format can change without notice."
+_UNRELEASED = " This directory holds unreleased changes, and its format can change without notice."
 
 
 def guide_links(base_url: str) -> list[dict[str, str]]:
@@ -103,27 +107,50 @@ def guide_links(base_url: str) -> list[dict[str, str]]:
     ]
 
 
-def render_guides(base_url: str, *, released: bool, index_name: str | None) -> dict[str, str]:
+def render_guides(
+    base_url: str,
+    *,
+    schema_url: str,
+    released: bool,
+    index_link: Mapping[str, str] | None,
+) -> dict[str, str]:
     """The text of each guide by filename.
 
-    `index_name` is None for a tree without a catalog index, so that no guide
-    points to a missing file.
+    `index_link` is the link to the catalog index, or None for a tree without
+    one, so that no guide points to a missing file.
     """
-    stability = _RELEASED if released else _UNRELEASED
-
-    def index_text(template: str) -> str:
-        return template.format(base_url=base_url, name=index_name) if index_name else ""
-
-    return {
-        README_NAME: _README.format(
-            base_url=base_url,
-            repo_url=_REPO_URL,
-            stability=stability,
-            index_file=index_text(_README_INDEX),
+    files = dict(TREE_FILES)
+    if index_link is not None:
+        files[index_link["href"].removeprefix(base_url)] = _INDEX_DESCRIPTION
+    values = {
+        "base_url": base_url,
+        "schema_url": schema_url,
+        "repo_url": _REPO_URL,
+        "unreleased": "" if released else _UNRELEASED,
+        "files": "".join(
+            f"- [`{name}`]({base_url}{name}): {text}\n" for name, text in files.items()
         ),
-        AGENTS_NAME: _AGENTS.format(
-            base_url=base_url,
-            stability=stability,
-            index_section=index_text(_AGENTS_INDEX),
-        ),
+        "index_section": "" if index_link is None else _AGENTS_INDEX.format_map(index_link),
     }
+    return {
+        README_NAME: _README.format_map(values),
+        AGENTS_NAME: _AGENTS.format_map(values),
+    }
+
+
+_FIELD = re.compile(re.escape(PREFIX) + r"\w+")
+
+
+def problems(
+    text: str, *, base_url: str, fields: Collection[str], files: Collection[str]
+) -> list[str]:
+    """Each registry field and tree file that a guide mentions but its tree lacks.
+
+    `fields` are the fields that the schema of the tree declares. `files` are
+    paths relative to `base_url`.
+    """
+    names = set(_FIELD.findall(text))
+    paths = set(re.findall(re.escape(base_url) + r"([\w./-]+)", text))
+    return [f"no field {name} in the schema" for name in sorted(names - set(fields))] + [
+        f"no file {path} in the tree" for path in sorted(paths - set(files))
+    ]

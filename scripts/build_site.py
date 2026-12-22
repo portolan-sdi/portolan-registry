@@ -65,7 +65,7 @@ from registry.contract import (
 from registry.coverage import COVERAGE_PATH
 from registry.export import EXPORT_PATH
 from registry.geoparquet import FIELD_TYPES, build_table, write_table
-from registry.guides import AGENTS_NAME, README_NAME, render_guides
+from registry.guides import TREE_FILES, problems, render_guides
 from registry.report import log
 from registry.validators import ValidatorError, run_stac_node_validator
 
@@ -146,15 +146,6 @@ For release history, see the
 </body>
 </html>
 """
-
-TREE_FILES = (
-    "catalog.json",
-    "catalogs.json",
-    "catalogs.parquet",
-    "coverage/index.json",
-    README_NAME,
-    AGENTS_NAME,
-)
 
 GROWTH_DIR = "growth"
 
@@ -258,8 +249,9 @@ def build_tree(
     write_json(entry_path, entry)
     guides = render_guides(
         tree.base_url,
+        schema_url=schema_url(EXTENSION, tree.version),
         released=tree.version is not None,
-        index_name=None if catalog_index is None else INDEX_NAME,
+        index_link=None if catalog_index is None else data_link(tree.base_url),
     )
     for name, text in guides.items():
         (directory / name).write_text(text)
@@ -275,7 +267,7 @@ def build_tree(
     for catalog_id, record in files.items():
         write_json(directory / "coverage" / f"{catalog_id}.json", record)
 
-    _, link_fields = declared_fields(extension)
+    root_fields, link_fields = declared_fields(extension)
     untyped = link_fields - FIELD_TYPES.keys()
     if untyped:
         raise BuildError(
@@ -295,6 +287,14 @@ def build_tree(
     errors += _errors(coverage_validator, index, f"{tree.name}/coverage/index.json")
     for catalog_id, record in files.items():
         errors += _errors(coverage_validator, record, f"{tree.name}/coverage/{catalog_id}.json")
+
+    # copy_schemas has written the schemas of `next/` into the same directory.
+    present = {str(path.relative_to(directory)) for path in directory.rglob("*") if path.is_file()}
+    for name, text in guides.items():
+        found = problems(
+            text, base_url=tree.base_url, fields=root_fields | link_fields, files=present
+        )
+        errors += [f"{tree.name}/{name}: {problem}" for problem in found]
 
     children = list(child_links(doc))
     ids = {link["portolan_registry:id"] for link in children}
@@ -613,7 +613,7 @@ def build_site(
             failures.append(str(e))
     if failures:
         raise BuildError("\n".join(failures))
-    files = TREE_FILES if catalog_index is None else (*TREE_FILES, INDEX_NAME)
+    files = tuple(TREE_FILES) if catalog_index is None else (*TREE_FILES, INDEX_NAME)
     section = write_growth(out, root=root)
     (out / "index.html").write_text(render_index(trees, releases, export, files, section))
 

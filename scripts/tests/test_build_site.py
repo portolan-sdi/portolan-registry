@@ -21,7 +21,7 @@ import release_contract
 from build_site import BuildError, Tree
 from jsonschema import Draft7Validator
 
-from registry import catalog_index, geoparquet, validators
+from registry import catalog_index, geoparquet, guides, validators
 from registry.contract import SITE_URL
 from registry.export import PREFIX
 
@@ -467,6 +467,31 @@ class TestEntryPoint:
         exec(code, scope)
         assert isinstance(scope["catalog"], pystac.Catalog)
         assert scope["catalog"] is not scope["registry"]
+
+    def test_the_guides_list_every_file_of_the_tree(self, out, tree):
+        present = {
+            str(path.relative_to(out / tree))
+            for path in (out / tree).rglob("*")
+            if path.is_file() and path.parent.name != "schemas"
+        }
+        # The index stands for the coverage file of each catalog.
+        present = {p for p in present if not p.startswith("coverage/")} | {"coverage/index.json"}
+        listed = re.findall(r"^- \[`(.+?)`\]", (out / tree / "README.md").read_text(), re.M)
+        assert set(listed) == present
+        repo_readme = (REPO / "README.md").read_text()
+        assert [name for name in present if f"`{name}`" not in repo_readme] == []
+
+
+def test_the_build_refuses_a_guide_that_names_an_unknown_field(root, monkeypatch):
+    monkeypatch.setattr(guides, "_AGENTS", guides._AGENTS + "`portolan_registry:renamed`")
+    with pytest.raises(BuildError, match="next/AGENTS.md: no field portolan_registry:renamed"):
+        build(root)
+
+
+def test_the_build_refuses_a_guide_that_names_a_missing_file(root, monkeypatch):
+    monkeypatch.setitem(guides.TREE_FILES, "gone.json", "A file that the build does not write.")
+    with pytest.raises(BuildError, match="next/README.md: no file gone.json"):
+        build(root)
 
 
 def test_the_guides_leave_out_a_missing_index(root):
