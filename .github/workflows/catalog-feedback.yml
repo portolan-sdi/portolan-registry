@@ -1,49 +1,88 @@
 # Sets the `Catalog feedback posted` commit status on each pull request.
 #
 # The status passes when the pull request adds no catalog, or when the grader
-# has posted a grade that covers every catalog it adds. The letter does not
-# matter. Validation and grading finish in either order, so a push and a
-# grader comment both start the same evaluation.
+# has given every catalog it adds a B or better. Validation and grading finish
+# in either order, so a push and a grader comment both start the same
+# evaluation.
+#
+# Validate Catalogs runs on each push to a pull request, so its runs stand in
+# for the push. GitHub blocks `pull_request_target` on a public repository by
+# default, and `pull_request` gives a fork a token that cannot write a status.
 #
 # The status carries the name, not the job. A job that ends well reports a
-# passing check run under its own name, whatever the status says. So the job
-# must never be named `Catalog feedback posted`.
+# passing check run under its own name, whatever the status says. So no job
+# can ever be named `Catalog feedback posted`.
 name: Catalog Feedback
 
-# zizmor flags pull_request_target. This workflow checks out the default
-# branch only, and reads the pull request as data through the API.
+# zizmor flags workflow_run. This workflow checks out the default branch only,
+# and reads the pull request as data through the API.
 on: # zizmor: ignore[dangerous-triggers]
-  pull_request_target:
-    # `edited` covers a new base branch, which can change what the pull request
-    # adds. A title edit also starts a run, and that run changes nothing.
-    types: [opened, reopened, synchronize, edited]
+  workflow_run:
+    workflows: ["Validate Catalogs"]
+    # `requested` reports before a long validation ends. `completed` covers a
+    # fork whose run waited for an approval.
+    types: [requested, completed]
   issue_comment:
     types: [created, edited]
 
 permissions:
   contents: read
 
-# One evaluation at a time for each pull request. GitHub keeps one waiting
-# run and cancels the others. Each run reads the current state, so the last
-# one is enough. A comment from anyone else gets a group of its own. It would
-# otherwise cancel a waiting run and then skip its own job.
-concurrency:
-  group: >-
-    catalog-feedback-${{
-      github.event.pull_request.number
-      || (github.event.comment.user.id == 111617674 && github.event.issue.number)
-      || github.run_id
-    }}
-  cancel-in-progress: false
-
 jobs:
-  evaluate:
+  # A run that started on a fork names no pull request, so find it from the
+  # head repository, branch, and commit. GitHub sets these fields.
+  find:
     # 111617674 is nlebovits, the account that the grader posts from.
     if: >-
-      github.event_name == 'pull_request_target' ||
+      (github.event_name == 'workflow_run' &&
+        github.event.workflow_run.event != 'workflow_dispatch') ||
       (github.event.issue.pull_request && github.event.comment.user.id == 111617674)
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      pull-requests: read
+    outputs:
+      number: ${{ steps.pr.outputs.number }}
+    steps:
+      - name: Find the pull request
+        id: pr
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.repository.default_branch }}
+          COMMENTED: ${{ github.event.issue.number }}
+          HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          HEAD_OWNER: ${{ github.event.workflow_run.head_repository.owner.login }}
+          HEAD_BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          number="$COMMENTED"
+          if [ -z "$number" ]; then
+            # One branch has at most one open pull request into the default
+            # branch. An older commit matches none, and its newer run decides.
+            number="$(gh api --method GET "repos/$REPO/pulls" \
+              --raw-field state=open \
+              --raw-field base="$BASE" \
+              --raw-field head="$HEAD_OWNER:$HEAD_BRANCH" \
+              --jq '.[]
+                | select(.head.sha == env.HEAD_SHA)
+                | select(.head.repo.full_name == env.HEAD_REPO)
+                | .number')"
+          fi
+          echo "Pull request: ${number:-none}"
+          echo "number=$number" >> "$GITHUB_OUTPUT"
+
+  evaluate:
+    needs: find
+    if: needs.find.outputs.number != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    # One evaluation at a time for each pull request. GitHub keeps one waiting
+    # job and cancels the others. Each job reads the current state, so the
+    # last one is enough.
+    concurrency:
+      group: catalog-feedback-${{ needs.find.outputs.number }}
+      cancel-in-progress: false
     permissions:
       contents: read
       pull-requests: read
@@ -61,6 +100,6 @@ jobs:
       - name: Set the feedback status
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          PR_NUMBER: ${{ github.event.pull_request.number || github.event.issue.number }}
+          PR_NUMBER: ${{ needs.find.outputs.number }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: uv run --frozen scripts/check_catalog_feedback.py
