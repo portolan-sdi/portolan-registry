@@ -28,7 +28,7 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Protocol, TypeVar
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import requests
 
@@ -89,7 +89,7 @@ class Mirror:
     def __init__(self, root_url: str, dest: Path, *, max_documents: int = MAX_DOCUMENTS) -> None:
         parts = urlsplit(root_url)
         self._origin = (parts.scheme, parts.netloc)
-        self._base = posixpath.dirname(parts.path).rstrip("/") + "/"
+        self._base = posixpath.dirname(unquote(parts.path)).rstrip("/") + "/"
         self.dest = dest
         self.max_documents = max_documents
         # True when the mirror stopped at `max_documents`. The tree on disk
@@ -113,14 +113,20 @@ class Mirror:
         self.outside: list[str] = []
 
     def path_for(self, url: str) -> Path | None:
-        """Where `url` lives in the mirror, or None if outside the tree."""
+        """Where `url` lives in the mirror, or None if outside the tree.
+
+        The path is percent-decoded, because rashid decodes an href before it
+        looks for the file.
+        """
         parts = urlsplit(url)
         if (parts.scheme, parts.netloc) != self._origin:
             return None
         # normpath folds every "..", so a path that still starts with the
-        # base cannot climb out of `dest`.
-        path = posixpath.normpath(parts.path)
-        if not path.startswith(self._base):
+        # base cannot climb out of `dest`. The decode comes first, so that
+        # normpath also folds an encoded "..".
+        path = posixpath.normpath(unquote(parts.path))
+        # No file name can hold a NUL, and pathlib raises ValueError for one.
+        if not path.startswith(self._base) or "\x00" in path:
             return None
         rel = path[len(self._base) :]
         if not rel or rel.startswith("/"):
