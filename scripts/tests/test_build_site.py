@@ -15,6 +15,7 @@ from pathlib import Path
 import build_site
 import pyarrow as pa
 import pyarrow.parquet as pq
+import pystac
 import pytest
 import release_contract
 from build_site import BuildError, Tree
@@ -393,6 +394,85 @@ class TestCatalogIndex:
         monkeypatch.setattr(build_site, "MAX_FILE_BYTES", 10)
         assert build_site.usable_index(root) is None
         assert "the site has no catalog index" in capsys.readouterr().err
+
+
+class SiteIO(pystac.StacIO):
+    """Serve the built site from disk and a stub for each registered catalog."""
+
+    def __init__(self, out):
+        super().__init__()
+        self.out = out
+
+    def read_text(self, source, *_args, **_kwargs):
+        href = os.fspath(source)
+        if href.startswith(f"{SITE_URL}/"):
+            return (self.out / href.removeprefix(f"{SITE_URL}/")).read_text()
+        stub = pystac.Catalog(id=href, description="A registered catalog.")
+        return json.dumps(stub.to_dict(include_self_link=False))
+
+    def write_text(self, *_args, **_kwargs):
+        raise AssertionError("the test only reads")
+
+
+@pytest.mark.parametrize("tree", ["next", "v0.1"])
+class TestEntryPoint:
+    @pytest.fixture
+    def out(self, root):
+        release(root)
+        write_catalog_index(root)
+        return build(root)[0]
+
+    def test_pystac_reaches_every_registered_catalog(self, root, out, tree):
+        url = f"{SITE_URL}/{tree}/catalog.json"
+        registry = pystac.Catalog.from_file(url, stac_io=SiteIO(out))
+        assert registry.get_self_href() == url
+        assert registry.get_root() is registry
+        hrefs = {
+            link["href"]
+            for link in read(root / "exports" / "catalogs.json")["links"]
+            if link["rel"] == "child"
+        }
+        assert {child.get_self_href() for child in registry.get_children()} == hrefs
+
+    def test_pystac_finds_the_index_and_the_guides(self, out, tree):
+        registry = pystac.Catalog.from_file(f"{SITE_URL}/{tree}/catalog.json", stac_io=SiteIO(out))
+        for rel, media_type, name in (
+            ("data", "application/vnd.apache.parquet", "collections.parquet"),
+            ("describedby", "text/markdown", "README.md"),
+            ("agents", "text/markdown", "AGENTS.md"),
+        ):
+            (link,) = registry.get_links(rel, media_type)
+            assert link.get_absolute_href() == f"{SITE_URL}/{tree}/{name}"
+            assert (out / tree / name).is_file()
+
+    def test_catalogs_json_keeps_its_own_address(self, out, tree):
+        old = read(out / tree / "catalogs.json")
+        new = read(out / tree / "catalog.json")
+        assert {link["href"] for link in old["links"] if link["rel"] in ("root", "self")} == {
+            f"{SITE_URL}/{tree}/catalogs.json"
+        }
+        children = [[link for link in doc["links"] if link["rel"] == "child"] for doc in (old, new)]
+        assert children[0] == children[1]
+
+    def test_every_site_url_in_the_guides_resolves(self, out, tree):
+        for name in ("README.md", "AGENTS.md"):
+            urls = re.findall(rf"{re.escape(SITE_URL)}/[\w./-]+", (out / tree / name).read_text())
+            assert urls
+            assert [u for u in urls if not (out / u.removeprefix(f"{SITE_URL}/")).is_file()] == []
+
+    def test_the_example_in_the_agent_guide_runs(self, out, tree, monkeypatch):
+        monkeypatch.setattr(pystac.StacIO, "_default_io", lambda: SiteIO(out))
+        (code,) = re.findall(r"```python\n(.*?)```", (out / tree / "AGENTS.md").read_text(), re.S)
+        scope = {}
+        exec(code, scope)
+        assert isinstance(scope["catalog"], pystac.Catalog)
+        assert scope["catalog"] is not scope["registry"]
+
+
+def test_the_guides_leave_out_a_missing_index(root):
+    out, _ = build(root)
+    for name in ("README.md", "AGENTS.md"):
+        assert "collections.parquet" not in (out / "next" / name).read_text()
 
 
 class TestIndex:

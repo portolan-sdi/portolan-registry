@@ -66,21 +66,25 @@ For problems with a registered catalog's data or documentation, use [catalog fee
 Your tools can read registry metadata from [registry.portolan-sdi.org](https://registry.portolan-sdi.org/). Each release line has its own directory. For the 0.1 line, read this URL:
 
 ```text
-https://registry.portolan-sdi.org/v0.1/catalogs.json
+https://registry.portolan-sdi.org/v0.1/catalog.json
 ```
+
+STAC clients such as [PySTAC](https://pystac.readthedocs.io/) can open this URL and follow its links to the registered catalogs.
 
 ### Available files
 
 Each release line directory, such as `v0.1/`, contains these files:
 
-- **`catalogs.json`**: A STAC catalog with one child link for each registered catalog. The `portolan_registry:*` fields on each link contain the registry metadata.
+- **`catalog.json`**: A STAC catalog with one child link for each registered catalog. The `portolan_registry:*` fields on each link contain the registry metadata.
+- **`catalogs.json`**: The same child links under the original filename. Tools that already read this file can continue to use it.
+- **`README.md`** and **`AGENTS.md`**: Guides for people and AI agents. `catalog.json` links to both.
 - **`catalogs.parquet`**: The same child links as a GeoParquet 1.1 file, with one row for each catalog. The geometry column holds the bounding boxes of the catalog's collections.
 - **`coverage/index.json`**: An index of the geographic coverage files. Each coverage file lists the bounding boxes of one catalog's collections.
 - **`collections.parquet`**: An experimental catalog index as a GeoParquet 1.1 file. It has one row for each catalog and each collection in every registered catalog.
 
 #### Catalog index
 
-Use `collections.parquet` to search the collections of all registered catalogs with one query. The file follows the catalog index layout in the [incubating Portolan specification](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/incubating/stac-geoparquet.md). `catalogs.json` links to the file with `rel: "data"` and `type: "application/vnd.apache.parquet"`.
+Use `collections.parquet` to search the collections of all registered catalogs with one query. The file follows the catalog index layout in the [incubating Portolan specification](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/incubating/stac-geoparquet.md). `catalog.json` and `catalogs.json` link to the file with `rel: "data"` and `type: "application/vnd.apache.parquet"`.
 
 The registry adds one column, `portolan_registry:id`. It holds the registry ID of the registered catalog that contains the row. To get the registry metadata of that catalog, join the row to `catalogs.parquet` on this column. The row of a registered catalog has an empty `parents` list.
 

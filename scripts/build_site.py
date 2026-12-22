@@ -11,6 +11,9 @@ working schemas, and the tree of the newest release line, such as `v0.1/` or
 fails, so the Pages workflow never deploys a tree that breaks its own
 contract.
 
+Each tree holds the registry twice. `catalog.json` is the entry point for STAC
+clients, and `catalogs.json` stays for the tools that already read it.
+
 Each tree also gets the catalog index, `collections.parquet`, when the file
 is at `exports/collections.parquet`. scripts/build_catalog_index.py writes
 that file, and the workflows fetch the published copy before the build.
@@ -47,6 +50,7 @@ from registry.contract import (
     Version,
     child_links,
     declared_fields,
+    entry_point,
     format_version,
     line_name,
     line_of,
@@ -61,6 +65,7 @@ from registry.contract import (
 from registry.coverage import COVERAGE_PATH
 from registry.export import EXPORT_PATH
 from registry.geoparquet import FIELD_TYPES, build_table, write_table
+from registry.guides import render_guides
 from registry.report import log
 from registry.validators import ValidatorError, run_stac_node_validator
 
@@ -142,7 +147,7 @@ For release history, see the
 </html>
 """
 
-TREE_FILES = ("catalogs.json", "catalogs.parquet", "coverage/index.json")
+TREE_FILES = ("catalog.json", "catalogs.json", "catalogs.parquet", "coverage/index.json")
 
 GROWTH_DIR = "growth"
 
@@ -220,11 +225,11 @@ def build_tree(
     out: Path,
     root: Path,
     catalog_index: Path | None = None,
-) -> Path:
+) -> list[Path]:
     """Write one tree and check it against its own schemas.
 
     `catalog_index` is the file to publish in the tree, or None for a tree
-    without one. Returns the path of its catalogs.json.
+    without one. Returns the paths of its STAC catalogs.
     """
     extension = load_schema(EXTENSION, tree.version, root=root)
     coverage_schema = load_schema(COVERAGE, tree.version, root=root)
@@ -240,6 +245,17 @@ def build_tree(
         doc["links"].append(data_link(tree.base_url))
     catalogs_path = directory / "catalogs.json"
     write_json(catalogs_path, doc)
+    # The same catalog at the name that STAC clients expect.
+    entry = entry_point(doc, base_url=tree.base_url)
+    entry_path = directory / "catalog.json"
+    write_json(entry_path, entry)
+    guides = render_guides(
+        tree.base_url,
+        released=tree.version is not None,
+        index_name=None if catalog_index is None else INDEX_NAME,
+    )
+    for name, text in guides.items():
+        (directory / name).write_text(text)
     if catalog_index is not None:
         shutil.copyfile(catalog_index, directory / INDEX_NAME)
 
@@ -265,7 +281,9 @@ def build_tree(
     parquet_path = directory / "catalogs.parquet"
     write_table(table, parquet_path)
 
-    errors = _errors(_validator(extension), doc, f"{tree.name}/catalogs.json")
+    extension_validator = _validator(extension)
+    errors = _errors(extension_validator, doc, f"{tree.name}/catalogs.json")
+    errors += _errors(extension_validator, entry, f"{tree.name}/catalog.json")
     coverage_validator = _validator(coverage_schema)
     errors += _errors(coverage_validator, index, f"{tree.name}/coverage/index.json")
     for catalog_id, record in files.items():
@@ -284,7 +302,7 @@ def build_tree(
         errors.append(f"{tree.name}/catalogs.parquet: {rows} rows for {len(children)} child links")
     if errors:
         raise BuildError("\n".join(errors))
-    return catalogs_path
+    return [catalogs_path, entry_path]
 
 
 def copy_schemas(out: Path, *, root: Path) -> None:
@@ -537,14 +555,14 @@ def usable_index(root: Path) -> Path | None:
 
 
 def stac_validate(catalogs: list[tuple[Tree, Path]], *, root: Path) -> None:
-    """Run stac-node-validator on each catalogs.json, with the local schemas."""
+    """Run stac-node-validator on each published STAC catalog, with the local schemas."""
     findings = []
     for tree, path in catalogs:
         local = {
             schema_url(EXTENSION, tree.version): schema_path(EXTENSION, tree.version, root=root)
         }
         for finding in run_stac_node_validator(path, schema_map=local):
-            findings.append(f"{tree.name}/catalogs.json: {finding.rule_id}: {finding.message}")
+            findings.append(f"{tree.name}/{path.name}: {finding.rule_id}: {finding.message}")
     if findings:
         raise BuildError("\n".join(findings))
 
@@ -574,16 +592,16 @@ def build_site(
     if releases:
         trees.append(Tree(line_name(line_of(releases[-1])), releases[-1]))
     catalog_index = usable_index(root)
-    catalogs = []
+    catalogs: list[tuple[Tree, Path]] = []
     failures = []
     # Build every tree before failing, so one run reports both a `next/`
     # problem and the problem it causes in a released tree.
     for tree in trees:
         try:
-            path = build_tree(
+            paths = build_tree(
                 tree, export, coverage, out=out, root=root, catalog_index=catalog_index
             )
-            catalogs.append((tree, path))
+            catalogs.extend((tree, path) for path in paths)
         except BuildError as e:
             failures.append(str(e))
     if failures:

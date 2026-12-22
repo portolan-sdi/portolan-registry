@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from registry.export import PREFIX
+from registry.guides import guide_links
 
 SITE_URL = "https://registry.portolan-sdi.org"
 
@@ -172,6 +173,24 @@ def coverage_href(base_url: str, catalog_id: str) -> str:
     return f"{base_url}coverage/{catalog_id}.json"
 
 
+def _set_self(doc: Mapping[str, Any], href: str) -> None:
+    for link in doc.get("links", []):
+        if link.get("rel") in ("root", "self"):
+            link["href"] = href
+
+
+def entry_point(doc: Mapping[str, Any], *, base_url: str) -> dict[str, Any]:
+    """The catalog.json of a tree, built from its catalogs.json document.
+
+    STAC clients expect the root of a catalog at this name. The document is
+    its own root, and it links to the reader guides.
+    """
+    entry = copy.deepcopy(dict(doc))
+    _set_self(entry, f"{base_url}catalog.json")
+    entry["links"].extend(guide_links(base_url))
+    return entry
+
+
 def publish(export: Mapping[str, Any], *, base_url: str, extension_url: str) -> dict[str, Any]:
     """The published registry document, built from the git store.
 
@@ -184,10 +203,7 @@ def publish(export: Mapping[str, Any], *, base_url: str, extension_url: str) -> 
         if old in doc:
             doc[new] = doc.pop(old)
     doc["stac_extensions"] = [extension_url]
-    self_href = f"{base_url}catalogs.json"
-    for link in doc.get("links", []):
-        if link.get("rel") in ("root", "self"):
-            link["href"] = self_href
+    _set_self(doc, f"{base_url}catalogs.json")
     for link in child_links(doc):
         licenses = link.get(PREFIX + "licenses") or {}
         link[PREFIX + "licenses"] = [
