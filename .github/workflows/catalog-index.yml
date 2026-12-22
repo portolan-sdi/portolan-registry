@@ -54,8 +54,9 @@ jobs:
         # (rhysd/actionlint#711). Switch when actionlint supports it.
         uses: ./.github/actions/fetch-catalog-index # zizmor: ignore[self-repository]
 
-      # The script leaves the file untouched when no row changed, so the
-      # checksum tells a change apart from a night with none.
+      # Each row holds the time of its last crawl, so a night that reads a
+      # document changes the file. The script leaves the file untouched when
+      # no catalog answers, and the checksum shows it.
       - name: Build the index
         id: build
         run: |

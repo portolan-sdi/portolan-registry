@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -325,12 +326,19 @@ def test_the_built_site_passes_stac_node_validator(root):
     build_site.build_site(out=out, root=root)
 
 
+CRAWLED = datetime(2026, 1, 15, tzinfo=UTC)
+
+
 def write_catalog_index(root, rows=None):
     """Put a catalog index where the build reads it."""
     if rows is None:
         doc = {"type": "Catalog", "id": "example", "description": "d", "links": []}
-        rows = [catalog_index.build_row("example", "https://ex.org/catalog.json", doc, [])]
-    table = catalog_index.build_table(rows, generated=datetime(2026, 1, 15, tzinfo=UTC))
+        rows = [
+            catalog_index.build_row(
+                "example", "https://ex.org/catalog.json", doc, [], crawled=CRAWLED
+            )
+        ]
+    table = catalog_index.build_table(rows, generated=CRAWLED)
     path = root / catalog_index.INDEX_PATH
     catalog_index.write_index(table, path)
     return path
@@ -356,10 +364,22 @@ class TestCatalogIndex:
                 }
             ]
 
+    def test_each_tree_publishes_the_checksum_and_the_coverage(self, root):
+        release(root)
+        source = write_catalog_index(root)
+        out, _ = build(root)
+        for tree in ("next", "v0.1"):
+            described = read(out / tree / "collections.meta.json")
+            assert described["sha256"] == hashlib.sha256(source.read_bytes()).hexdigest()
+            assert described["generated_at"] == "2026-01-15T00:00:00+00:00"
+            assert described["coverage"]["hosts"] == {"ex.org": 1}
+
     def test_the_landing_page_lists_the_index(self, root):
         write_catalog_index(root)
         out, _ = build(root)
-        assert "next/collections.parquet" in local_links((out / "index.html").read_text())
+        links = local_links((out / "index.html").read_text())
+        assert "next/collections.parquet" in links
+        assert "next/collections.meta.json" in links
 
     def test_the_link_passes_the_extension_schema(self, root):
         write_catalog_index(root)
@@ -370,6 +390,7 @@ class TestCatalogIndex:
     def test_a_site_without_an_index_has_no_link(self, root):
         out, _ = build(root)
         assert not (out / "next" / "collections.parquet").exists()
+        assert not (out / "next" / "collections.meta.json").exists()
         assert data_links(read(out / "next" / "catalogs.json")) == []
         assert "collections.parquet" not in (out / "index.html").read_text()
 

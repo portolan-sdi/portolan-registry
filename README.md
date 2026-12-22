@@ -90,14 +90,52 @@ Each release line directory, such as `v0.1/`, contains these files:
 - **`catalogs.parquet`**: The same child links as a GeoParquet 1.1 file, with one row for each catalog. The geometry column holds the bounding boxes of the catalog's collections.
 - **`coverage/index.json`**: An index of the geographic coverage files. Each coverage file lists the bounding boxes of one catalog's collections.
 - **`collections.parquet`**: An experimental catalog index as a GeoParquet 1.1 file. It has one row for each catalog and each collection in every registered catalog.
+- **`collections.meta.json`**: The date, SHA-256 checksum, and covered hosts of `collections.parquet`.
 
 #### Catalog index
 
 Use `collections.parquet` to search the collections of all registered catalogs with one query. The file follows the catalog index layout in the [incubating Portolan specification](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/incubating/stac-geoparquet.md). `catalogs.json` links to the file with `rel: "data"` and `type: "application/vnd.apache.parquet"`.
 
-The registry adds one column, `portolan_registry:id`. It holds the registry ID of the registered catalog that contains the row. To get the registry metadata of that catalog, join the row to `catalogs.parquet` on this column. The row of a registered catalog has an empty `parents` list.
+The registry adds these columns:
 
-A nightly workflow reads every registered catalog and updates the file when a catalog or collection document changes. The layout is experimental, and the compatibility rules in the next section don't apply to it. Read the catalog JSON when the file is missing.
+| Column | Content |
+|---|---|
+| `doi` | The DOI of the data, from `sci:doi`. |
+| `publication_dois` | The DOIs of works about the data, from `sci:publications`. |
+| `producers` | The names of the providers with the `producer` role. |
+| `portolan_registry:id` | The registry ID of the registered catalog that contains the row. Join the row to `catalogs.parquet` on this column to get the registry metadata of that catalog. |
+| `portolan_registry:last_crawled` | The start of the last nightly build that read the document. |
+
+The row of a registered catalog has an empty `parents` list. The DOI columns hold lowercase DOIs without a `https://doi.org/` or `doi:` prefix. A column is null when the document doesn't declare a usable value.
+
+Before you mirror a dataset, search for an existing mirror by DOI or by producer. This DuckDB query finds a DOI:
+
+```sql
+SELECT "portolan_registry:id", title, href
+FROM read_parquet(
+  'https://registry.portolan-sdi.org/v0.1/collections.parquet')
+WHERE doi = '10.5281/zenodo.10068479';
+```
+
+To search by producer, use this condition instead:
+
+```sql
+WHERE list_contains(producers, 'City of Philadelphia')
+```
+
+A nightly workflow reads every registered catalog. When a catalog or a part of one doesn't answer, the file keeps the earlier rows, and `portolan_registry:last_crawled` shows how old they are. The time is null when the registry doesn't know it.
+
+`collections.meta.json` describes the file. `generated_at` is its date, `sha256` is its checksum, and `coverage.hosts` counts the registered catalogs on each host.
+
+The index covers registered catalogs only, so a search with no result doesn't prove that no mirror exists. It doesn't cover these hosts:
+
+- **Data repositories**: Zenodo, Figshare, Dataverse, Dryad, and Hugging Face.
+- **Cloud data programs**: the Registry of Open Data on AWS, Google Earth Engine, and Microsoft Planetary Computer.
+- **Any other host** that `coverage.hosts` doesn't list.
+
+It also doesn't cover unregistered data on a host that it does list, such as other Source Cooperative products.
+
+The layout is experimental, and the compatibility rules in the next section don't apply to it. Read the catalog JSON when the file is missing.
 
 ### Schema compatibility
 
@@ -112,7 +150,7 @@ Maintainers announce each breaking release before it deploys. They post in the [
 
 For production tools, read a released line that [registry.portolan-sdi.org](https://registry.portolan-sdi.org/) lists. The `next/` directory shows unreleased changes, and a change there can break your tool at any time.
 
-Each published JSON file declares the URL of its schema. See the [schema guide](./schema/README.md) for schema definitions, compatibility rules, and release instructions.
+Each published JSON file except `collections.meta.json` declares the URL of its schema. See the [schema guide](./schema/README.md) for schema definitions, compatibility rules, and release instructions.
 
 This repository also keeps the older [`exports/catalogs.json`](./exports/catalogs.json). Its schema has no version.
 
