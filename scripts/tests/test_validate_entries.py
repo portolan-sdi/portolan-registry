@@ -19,9 +19,10 @@ import responses
 import validate_entries
 from conftest import FakeFetcher
 from test_validators import TOOLS
+from validate_entries import Actor, EntryError
 
 from registry import contacts, source, validators
-from registry.fetch import HttpFetcher
+from registry.fetch import HttpFetcher, NotJson
 from registry.validators import Finding, ValidatorError
 
 ROOT = "https://ex.org/catalog.json"
@@ -95,7 +96,7 @@ class TestSubmitterAddress:
         fetcher = FakeFetcher()
         errors = check(path, fetcher)
         assert len(errors) == 1
-        assert "Missing submitter_email" in errors[0]
+        assert "Missing submitter_email" in errors[0].message
 
     def test_a_missing_address_stops_the_crawl(self, tmp_path):
         """One entry, no HTTP: the address is checked before the tree walk."""
@@ -108,12 +109,12 @@ class TestSubmitterAddress:
         path = entry_file(tmp_path, "cat.yaml", f"url: {ROOT}\nsubmitter_email: not-an-email\n")
         errors = check(path, FakeFetcher())
         assert len(errors) == 1
-        assert "Invalid submitter_email" in errors[0]
+        assert "Invalid submitter_email" in errors[0].message
 
     def test_the_catalog_id_names_the_offending_file(self, tmp_path):
         path = entry_file(tmp_path, "jrc-glofas.yaml", f"url: {ROOT}\n")
         errors = check(path, FakeFetcher())
-        assert "jrc-glofas" in errors[0]
+        assert "jrc-glofas" in errors[0].message
 
     def test_a_valid_address_reaches_the_crawl(self, tmp_path, tree):
         path = entry_file(
@@ -141,10 +142,10 @@ class TestCatalogUrl:
         fetcher = FakeFetcher()
         errors = check(path, fetcher)
         assert len(errors) == 1
-        assert "STAC Browser link" in errors[0]
+        assert "STAC Browser link" in errors[0].message
         assert (
             "Set 'url' to https://ron-portolan.s3.eu-central-1.amazonaws.com/portolan/catalog.json."
-            in errors[0]
+            in errors[0].message
         )
         assert fetcher.calls == []
 
@@ -160,7 +161,7 @@ class TestCatalogUrl:
         url = f"https://radiantearth.github.io/stac-browser/{fragment}"
         path = entry_file(tmp_path, "cat.yaml", f"url: {url}\nsubmitter_email: s@example.com\n")
         errors = check(path, FakeFetcher())
-        assert f"Set 'url' to {direct}." in errors[0]
+        assert f"Set 'url' to {direct}." in errors[0].message
 
     def test_any_fragment_is_refused_before_the_crawl(self, tmp_path):
         path = entry_file(
@@ -169,7 +170,7 @@ class TestCatalogUrl:
         fetcher = FakeFetcher()
         errors = check(path, fetcher)
         assert len(errors) == 1
-        assert "'url' contains '#'. Remove '#' and the text after it." in errors[0]
+        assert "'url' contains '#'. Remove '#' and the text after it." in errors[0].message
         assert fetcher.calls == []
 
     @responses.activate
@@ -179,14 +180,13 @@ class TestCatalogUrl:
             ROOT,
             body="<!doctype html><html></html>",
             status=200,
-            content_type="text/html; charset=utf-8",
+            content_type="Text/HTML; charset=utf-8",
         )
         path = entry_file(tmp_path, "cat.yaml", ENTRY)
         errors = check(path, HttpFetcher())
-        assert errors == [
-            f"{path}: {ROOT} returns text/html, not JSON. "
-            "Set 'url' to the catalog.json file itself, not a page that shows it."
-        ]
+        assert [e.message for e in errors] == [f"{path}: {ROOT} returns text/html, not JSON."]
+        assert errors[0].actor is Actor.SUBMITTER
+        assert "not a page that shows it" in errors[0].fix
 
     @responses.activate
     def test_a_registered_root_that_answers_html_does_not_fail(self, tmp_path):
@@ -206,8 +206,8 @@ class TestValidatorGate:
         )
         errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
         assert len(errors) == 1
-        assert "rashid PTL-CNF-001 (1 finding): declare the schema" in errors[0]
-        assert "`catalog.json: none`" in errors[0]
+        assert "rashid PTL-CNF-001 (1 finding): declare the schema" in errors[0].message
+        assert "`catalog.json: none`" in errors[0].message
 
     def test_one_error_per_rule(self, tmp_path, tree, findings):
         findings.extend(
@@ -216,7 +216,7 @@ class TestValidatorGate:
         )
         errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
         assert len(errors) == 2
-        assert "and 2 more" in errors[0]
+        assert "and 2 more" in errors[0].message
 
     def test_a_clean_new_entry_passes(self, tmp_path, tree):
         assert check(entry_file(tmp_path, "cat.yaml", ENTRY), tree) == []
@@ -225,15 +225,16 @@ class TestValidatorGate:
         tree.docs["https://ex.org/sub/catalog.json"] = TimeoutError("read timed out")
         errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
         assert len(errors) == 1
-        assert "fetch FETCH" in errors[0]
-        assert "https://ex.org/sub/catalog.json" in errors[0]
+        assert "fetch FETCH" in errors[0].message
+        assert "https://ex.org/sub/catalog.json" in errors[0].message
 
     def test_a_validator_that_cannot_run_fails_a_new_entry(self, tmp_path, tree, findings):
         findings.error = "rashid is not installed"
         errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
-        assert errors == [
+        assert [e.message for e in errors] == [
             f"{tmp_path / 'cat.yaml'}: The validators could not run: rashid is not installed"
         ]
+        assert errors[0].actor is Actor.EITHER
 
     def test_a_registered_entry_reports_and_does_not_fail(self, tmp_path, tree, findings):
         """8 of 13 registered catalogs failed rashid in August 2026."""
@@ -290,60 +291,35 @@ def test_a_root_that_returns_empty_json_exits_nonzero(tmp_path, monkeypatch):
     )
     assert code == 1
     errors = json.loads(report.read_text())["errors"]
-    assert any(" rashid PTL-" in e for e in errors)
+    assert any(" rashid PTL-" in e["message"] for e in errors)
 
 
 class TestReport:
-    def test_an_approval_only_failure_says_so(self, tmp_path):
-        """The notifier tells the author that no push clears a deletion."""
+    @pytest.mark.parametrize("web_form", [False, True])
+    def test_each_error_carries_its_actor_and_next_step(self, tmp_path, web_form):
         path = tmp_path / "report.json"
-        hint = validate_entries.APPROVAL_HINT
-        validate_entries.write_report(path, [f"a.yaml: deleted. {hint}", f"b.yaml: edited. {hint}"])
-        report = json.loads(path.read_text())
-        assert report["needs_approval"] is True
-        assert report["approval_only"] is True
-
-    def test_a_mixed_failure_needs_a_push_and_an_approval(self, tmp_path):
-        path = tmp_path / "report.json"
-        hint = validate_entries.APPROVAL_HINT
-        validate_entries.write_report(path, [f"a.yaml: deleted. {hint}", "b.yaml: bad URL"])
-        report = json.loads(path.read_text())
-        assert report["needs_approval"] is True
-        assert report["approval_only"] is False
-
-    def test_a_failure_with_no_approval_error_needs_a_push(self, tmp_path):
-        path = tmp_path / "report.json"
-        validate_entries.write_report(path, ["b.yaml: bad URL"])
-        report = json.loads(path.read_text())
-        assert report["needs_approval"] is False
-        assert report["approval_only"] is False
-
-    def test_a_deletion_reports_approval_only(self, tmp_path):
-        """The real deletion error, not a hand-written one."""
-        changed = tmp_path / "changed.txt"
-        changed.write_text(f"{tmp_path / 'gone.yaml'}\n")
-        errors = validate_entries.deleted_entries(changed)
-        path = tmp_path / "report.json"
-        validate_entries.write_report(path, errors)
-        assert json.loads(path.read_text())["approval_only"] is True
+        errors = [
+            EntryError("a.yaml: bad", Actor.PUBLISHER, "Fix a."),
+            EntryError("b.yaml: worse", Actor.SUBMITTER, "Rename b.", web_step="Choose b."),
+        ]
+        validate_entries.write_report(path, errors, ["c.yaml: minor"], web_form=web_form)
+        assert json.loads(path.read_text()) == {
+            "ok": False,
+            "errors": [
+                {
+                    "message": e.message,
+                    "actor": actor,
+                    "next_step": e.next_step(web_form=web_form),
+                }
+                for e, actor in zip(errors, ["Catalog publisher", "Submitter"], strict=True)
+            ],
+            "warnings": ["c.yaml: minor"],
+        }
 
     def test_a_clean_run_records_no_errors(self, tmp_path):
         path = tmp_path / "report.json"
         validate_entries.write_report(path, [])
-        assert json.loads(path.read_text()) == {
-            "ok": True,
-            "needs_approval": False,
-            "approval_only": False,
-            "errors": [],
-            "warnings": [],
-        }
-
-    def test_errors_are_recorded_verbatim(self, tmp_path):
-        path = tmp_path / "report.json"
-        validate_entries.write_report(path, ["cat.yaml: bad", "dog.yaml: worse"])
-        report = json.loads(path.read_text())
-        assert report["ok"] is False
-        assert report["errors"] == ["cat.yaml: bad", "dog.yaml: worse"]
+        assert json.loads(path.read_text()) == {"ok": True, "errors": [], "warnings": []}
 
     def test_main_writes_the_report_it_is_asked_for(self, tmp_path):
         changed = tmp_path / "changed.txt"
@@ -361,13 +337,7 @@ class TestReport:
             ]
         )
         assert code == 0
-        assert json.loads(report.read_text()) == {
-            "ok": True,
-            "needs_approval": False,
-            "approval_only": False,
-            "errors": [],
-            "warnings": [],
-        }
+        assert json.loads(report.read_text()) == {"ok": True, "errors": [], "warnings": []}
 
     def test_main_reports_a_failing_entry_and_exits_nonzero(self, tmp_path):
         entry_file(tmp_path, "cat.yaml", f"url: {ROOT}\n")
@@ -387,6 +357,103 @@ class TestReport:
         )
         assert code == 1
         assert json.loads(report.read_text())["ok"] is False
+
+    @pytest.mark.parametrize("web_form", [False, True])
+    def test_main_passes_the_web_form_flag_through(self, tmp_path, capsys, web_form):
+        path = entry_file(tmp_path, "cat.yaml", f"url: {ROOT}\n")
+        changed = tmp_path / "changed.txt"
+        changed.write_text(f"{path}\n")
+        report = tmp_path / "report.json"
+        args = ["--changed-file", str(changed), "--catalog-dir", str(tmp_path)]
+        validate_entries.main(
+            [*args, "--report", str(report), *(["--web-form"] if web_form else [])]
+        )
+        step = json.loads(report.read_text())["errors"][0]["next_step"]
+        assert ("portolan-sdi.org/registry" in step) is web_form
+        assert f"Submitter: {step}" in capsys.readouterr().err
+
+
+class TestNextStep:
+    """Issue #362: each error says who acts, in terms that person can follow."""
+
+    def test_a_submitter_pushes_the_corrected_entry(self):
+        step = EntryError("m", Actor.SUBMITTER, "Fix it.").next_step()
+        assert step.startswith("Fix it. Then push")
+
+    @pytest.mark.parametrize("actor", [Actor.PUBLISHER, Actor.EITHER])
+    def test_a_hosted_fix_needs_a_new_run(self, actor):
+        """A change to the hosted catalog does not start the check."""
+        step = EntryError("m", actor, "Fix it.").next_step()
+        assert "does not start this check" in step
+        assert "closes and reopens the pull request" in step
+
+    @pytest.mark.parametrize("actor", [Actor.PUBLISHER, Actor.SUBMITTER, Actor.EITHER])
+    def test_a_web_form_submitter_is_never_told_to_push(self, actor):
+        step = EntryError("m", actor, "Fix it.").next_step(web_form=True)
+        assert "https://www.portolan-sdi.org/registry" in step
+        assert ("ask a maintainer" in step) is (actor is Actor.EITHER)
+        assert "push" not in step
+        assert "reopen" not in step
+
+    @pytest.mark.parametrize("web_form", [False, True])
+    def test_a_maintainer_approves_and_nobody_else_acts(self, web_form):
+        error = EntryError("m", Actor.MAINTAINER, validate_entries.APPROVAL_STEP)
+        assert error.next_step(web_form=web_form) == validate_entries.APPROVAL_STEP
+
+    def test_the_web_step_replaces_the_step_on_a_web_form_only(self):
+        error = EntryError("m", Actor.SUBMITTER, "Rename.", web_step="Choose.")
+        assert error.next_step().startswith("Rename.")
+        assert error.next_step(web_form=True) == "Choose."
+
+
+class TestActor:
+    """The actor of each problem that check_entry finds."""
+
+    @pytest.mark.parametrize(
+        "body",
+        [
+            "submitter_email: s@example.com\n",
+            f"url: {ROOT}#top\nsubmitter_email: s@example.com\n",
+            "url: https://ex.org/\nsubmitter_email: s@example.com\n",
+            f"url: {ROOT}\n",
+        ],
+    )
+    def test_a_wrong_entry_is_for_the_submitter(self, tmp_path, body):
+        errors = check(entry_file(tmp_path, "cat.yaml", body), FakeFetcher())
+        assert [e.actor for e in errors] == [Actor.SUBMITTER]
+
+    def test_a_duplicate_is_for_the_submitter(self, tmp_path, tree):
+        path = entry_file(tmp_path, "cat.yaml", ENTRY)
+        errors = check(path, tree, existing_urls={ROOT: {"dog.yaml"}})
+        assert [e.actor for e in errors] == [Actor.SUBMITTER]
+
+    # GitHub raw and object stores do not label JSON as JSON.
+    @pytest.mark.parametrize("kind", ["application/json", "text/plain", "no content type"])
+    def test_invalid_hosted_json_is_for_the_publisher(self, tmp_path, kind):
+        broken = NotJson(ROOT, kind, "Expecting value")
+        path = entry_file(tmp_path, "cat.yaml", ENTRY)
+        errors = check(path, FakeFetcher(docs={ROOT: broken}))
+        assert [e.actor for e in errors] == [Actor.PUBLISHER]
+        assert "valid JSON" in errors[0].fix
+        assert "Expecting value" in errors[0].message
+
+    def test_a_validator_finding_is_for_the_publisher(self, tmp_path, tree, findings):
+        findings.append(Finding("rashid", "PTL-CNF-001", "d", "catalog.json", "m"))
+        errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
+        assert [e.actor for e in errors] == [Actor.PUBLISHER]
+
+    def test_a_child_that_does_not_fetch_can_be_for_either(self, tmp_path, tree):
+        tree.docs["https://ex.org/sub/catalog.json"] = TimeoutError("read timed out")
+        errors = check(entry_file(tmp_path, "cat.yaml", ENTRY), tree)
+        assert [e.actor for e in errors] == [Actor.EITHER]
+
+    @pytest.mark.parametrize(
+        "failure", [requests.exceptions.ConnectionError("down"), RuntimeError("boom")]
+    )
+    def test_a_root_failure_is_for_anyone(self, tmp_path, failure):
+        path = entry_file(tmp_path, "cat.yaml", ENTRY)
+        errors = check(path, FakeFetcher(docs={ROOT: failure}))
+        assert [e.actor for e in errors] == [Actor.EITHER]
 
 
 class TestDeletedEntry:
@@ -413,16 +480,16 @@ class TestDeletedEntry:
         assert code == 1
         assert report["ok"] is False
         assert len(report["errors"]) == 1
-        assert "cadastral.yaml" in report["errors"][0]
-        assert "This pull request deletes an entry" in report["errors"][0]
+        assert "cadastral.yaml" in report["errors"][0]["message"]
+        assert "This pull request deletes an entry" in report["errors"][0]["message"]
 
     def test_the_message_names_the_removal_path(self, tmp_path):
         """Issue #234: the old message said to keep the file, which was wrong."""
         _, report = self.run(tmp_path, [tmp_path / "cadastral.yaml"])
-        message = report["errors"][0]
-        assert validate_entries.REMOVAL_FORM in message
-        assert validate_entries.APPROVAL_HINT in message
-        assert "Keep the file" not in message
+        error = report["errors"][0]
+        assert error["actor"] == "Maintainer"
+        assert validate_entries.REMOVAL_FORM in error["message"]
+        assert validate_entries.APPROVAL_STEP in error["next_step"]
 
     def test_a_deletion_fails_beside_a_valid_entry(self, tmp_path, monkeypatch):
         """A rename lists the old path as deleted and the new path as added."""
@@ -431,7 +498,7 @@ class TestDeletedEntry:
         code, report = self.run(tmp_path, [tmp_path / "old.yaml", tmp_path / "new.yaml"])
         assert code == 1
         assert len(report["errors"]) == 1
-        assert "old.yaml" in report["errors"][0]
+        assert "old.yaml" in report["errors"][0]["message"]
 
     def test_deleted_entries_ignores_existing_paths(self, tmp_path):
         present = entry_file(tmp_path, "cat.yaml", f"url: {ROOT}\n")
@@ -467,16 +534,16 @@ class TestCurrentEntryChange:
         current = entry_file(tmp_path, "cadastral.yaml", f"url: {ROOT}\n")
         errors = self.run(tmp_path, [current], [])
         assert len(errors) == 1
-        assert "cadastral.yaml" in errors[0]
-        assert "changes a current entry" in errors[0]
-        assert "maintainer" in errors[0]
+        assert "cadastral.yaml" in errors[0].message
+        assert "changes a current entry" in errors[0].message
+        assert errors[0].actor is Actor.MAINTAINER
 
     def test_an_edit_fails_beside_a_new_entry(self, tmp_path):
         new = entry_file(tmp_path, "new.yaml", f"url: {ROOT}\n")
         current = entry_file(tmp_path, "cadastral.yaml", f"url: {ROOT}\n")
         errors = self.run(tmp_path, [new, current], [new])
         assert len(errors) == 1
-        assert "cadastral.yaml" in errors[0]
+        assert "cadastral.yaml" in errors[0].message
 
     def test_a_relative_listing_matches_an_absolute_one(self, tmp_path, monkeypatch):
         """git prints relative paths. The match must not depend on the form."""
@@ -494,10 +561,10 @@ class TestCurrentEntryChange:
 
     def test_an_approved_edit_is_still_validated(self, tmp_path, monkeypatch):
         """The approval waives the review rule, not the entry checks."""
+        bad = EntryError("bad", Actor.SUBMITTER, "Fix it.")
         current = entry_file(tmp_path, "cadastral.yaml", f"url: {ROOT}\n")
-        monkeypatch.setattr(validate_entries, "check_entry", lambda path, **k: [f"{path}: bad"])
-        errors = self.run(tmp_path, [current], [], approved=True)
-        assert errors == [f"{current}: bad"]
+        monkeypatch.setattr(validate_entries, "check_entry", lambda path, **k: [bad])
+        assert self.run(tmp_path, [current], [], approved=True) == [bad]
 
     def test_main_passes_the_new_flags_through(self, tmp_path):
         current = entry_file(tmp_path, "cadastral.yaml", f"url: {ROOT}\n")
@@ -552,7 +619,7 @@ class TestPublishedExport:
         base = self.export(tmp_path / "base-export.json", [])
         errors = self.run(tmp_path, base, findings)
         assert len(errors) == 1
-        assert "PTL-CNF-001" in errors[0]
+        assert "PTL-CNF-001" in errors[0].message
 
     def test_an_entry_in_the_base_export_is_not_gated(self, tmp_path, tree, findings, monkeypatch):
         monkeypatch.setattr(validate_entries, "HttpFetcher", lambda: tree)
@@ -596,7 +663,8 @@ class TestUnexpectedFailure:
             changed_file=tmp_path / "changed.txt", catalog_dir=tmp_path
         )
         assert len(errors) == 1
-        assert "export unreadable" in errors[0]
+        assert "export unreadable" in errors[0].message
+        assert errors[0].actor is Actor.EITHER
 
 
 def git(*args, cwd):
@@ -617,7 +685,7 @@ class TestOfflineCatalog:
         path = entry_file(tmp_path, "cat.yaml", ENTRY)
         errors = check(path, self.down(), published={})
         assert len(errors) == 1
-        assert "Failed to fetch catalog" in errors[0]
+        assert "Failed to fetch catalog" in errors[0].message
 
     def test_a_removed_entry_can_be_deprecated_while_offline(self, tmp_path):
         """Review finding: the gate treated every removed catalog as new."""
@@ -629,7 +697,7 @@ class TestOfflineCatalog:
         path = entry_file(tmp_path, "cat.yaml", ENTRY)
         errors = check(path, self.down(), published=published(status="removed"))
         assert len(errors) == 1
-        assert "Failed to fetch catalog" in errors[0]
+        assert "Failed to fetch catalog" in errors[0].message
 
     def test_a_removed_deprecated_entry_at_a_new_url_is_gated(self, tmp_path):
         path = entry_file(tmp_path, "cat.yaml", ENTRY + "deprecated: true\n")
@@ -689,7 +757,8 @@ class TestDeprecationRules:
         old = self.write(catalogs, "old", "deprecated: true\nsuperseded_by: nowhere\n")
         errors = self.run(catalogs, [old])
         assert len(errors) == 1
-        assert "'nowhere'" in errors[0]
+        assert "'nowhere'" in errors[0].message
+        assert errors[0].actor is Actor.SUBMITTER
 
     def test_a_successor_in_the_same_pull_request_passes(self, catalogs):
         new = self.write(catalogs, "brand-new", "")
@@ -698,14 +767,14 @@ class TestDeprecationRules:
 
     def test_a_self_reference_fails(self, catalogs):
         old = self.write(catalogs, "old", "deprecated: true\nsuperseded_by: old\n")
-        assert "names this entry" in self.run(catalogs, [old])[0]
+        assert "names this entry" in self.run(catalogs, [old])[0].message
 
     def test_a_cycle_fails(self, catalogs):
         self.write(catalogs, "next", "deprecated: true\nsuperseded_by: old\n")
         old = self.write(catalogs, "old", "deprecated: true\nsuperseded_by: next\n")
         errors = self.run(catalogs, [old])
         assert len(errors) == 1
-        assert "old -> next -> old" in errors[0]
+        assert "old -> next -> old" in errors[0].message
 
     def test_a_chain_passes(self, catalogs):
         self.write(catalogs, "last", "")
@@ -718,29 +787,29 @@ class TestDeprecationRules:
         old = self.write(catalogs, "old", extra)
         errors = self.run(catalogs, [old])
         assert len(errors) == 1
-        assert "only with 'deprecated: true'" in errors[0]
+        assert "only with 'deprecated: true'" in errors[0].message
 
     def test_the_flag_must_be_a_boolean(self, catalogs):
         old = self.write(catalogs, "old", "deprecated: 'yes'\n")
-        assert "must be true or false" in self.run(catalogs, [old])[0]
+        assert "must be true or false" in self.run(catalogs, [old])[0].message
 
     @pytest.mark.parametrize("reason", ["''", "'" + "x" * 301 + "'", "5"])
     def test_the_reason_must_be_short_text(self, catalogs, reason):
         old = self.write(catalogs, "old", f"deprecated: true\ndeprecated_reason: {reason}\n")
-        assert "1 to 300 characters" in self.run(catalogs, [old])[0]
+        assert "1 to 300 characters" in self.run(catalogs, [old])[0].message
 
     def test_a_new_entry_cannot_be_deprecated(self, catalogs):
         new = self.write(catalogs, "fresh", "deprecated: true\n")
         errors = self.run(catalogs, [new], added=[new])
         assert len(errors) == 1
-        assert "A new entry cannot be deprecated" in errors[0]
+        assert "A new entry cannot be deprecated" in errors[0].message
 
     def test_a_deletion_of_a_named_successor_fails(self, catalogs):
         self.write(catalogs, "old", "deprecated: true\nsuperseded_by: next\n")
         (catalogs / "next.yaml").unlink()
         errors = self.run(catalogs, [catalogs / "next.yaml"])
         assert len(errors) == 1
-        assert "'old' names 'next'" in errors[0]
+        assert "'old' names 'next'" in errors[0].message
 
     def test_an_approval_does_not_clear_the_rules(self, catalogs):
         old = self.write(catalogs, "old", "deprecated: true\nsuperseded_by: nowhere\n")
@@ -759,7 +828,7 @@ class TestDeprecationRules:
         )
         errors = self.run(catalogs, [old], base_ref="main")
         assert len(errors) == 1
-        assert "deprecates the entry and changes its URL" in errors[0]
+        assert "deprecates the entry and changes its URL" in errors[0].message
 
     def test_a_deprecation_at_the_same_url_passes_with_a_base_ref(self, catalogs):
         git("init", "-q", "-b", "main", cwd=catalogs)
@@ -803,8 +872,8 @@ class TestDuplicateUrl:
         new = entry_file(catalogs, f"{stem}.yaml", ENTRY)
         errors = self.run(catalogs, new)
         assert len(errors) == 1
-        assert "Duplicate catalog URL detected" in errors[0]
-        assert "'new-id.yaml'" in errors[0]
+        assert "Duplicate catalog URL detected" in errors[0].message
+        assert "'new-id.yaml'" in errors[0].message
 
     def test_a_duplicate_of_a_url_a_removed_id_held_fails_once(self, catalogs):
         """The URL rule stays quiet and the duplicate check reports it."""
@@ -824,7 +893,7 @@ class TestDuplicateUrl:
         new = entry_file(catalogs, "zeta.yaml", ENTRY)
         errors = self.run(catalogs, new, base_ref="main")
         assert len(errors) == 1
-        assert "Duplicate catalog URL detected" in errors[0]
+        assert "Duplicate catalog URL detected" in errors[0].message
 
 
 class TestRegistryIds:
@@ -895,7 +964,7 @@ class TestRegistryIds:
         new = self.write(repo, stem)
         errors = self.run(repo, [new], [new], approved=True)
         assert len(errors) == 1
-        assert "not a valid registry ID" in errors[0]
+        assert "not a valid registry ID" in errors[0].message
 
     def test_a_current_id_outside_the_pattern_is_not_checked(self, repo):
         """The rule gates new IDs. An edit keeps the ID it has."""
@@ -911,8 +980,8 @@ class TestRegistryIds:
         old, new = repo / "old-name.yaml", repo / "new-name.yaml"
         errors = self.run(repo, [old, new], [new], approved=True)
         assert len(errors) == 1
-        assert "renames 'old-name' to 'new-name'" in errors[0]
-        assert "Keep old-name.yaml" in errors[0]
+        assert "renames 'old-name' to 'new-name'" in errors[0].message
+        assert "Keep old-name.yaml" in errors[0].fix
 
     def test_an_uncommitted_rename_still_fails(self, repo):
         """The old URL comes from the base branch, not from the PR commits."""
@@ -923,7 +992,7 @@ class TestRegistryIds:
         new = self.write(repo, "new-name")
         errors = self.run(repo, [repo / "old-name.yaml", new], [new], approved=True)
         assert len(errors) == 1
-        assert "renames" in errors[0]
+        assert "renames" in errors[0].message
 
     def test_a_rename_that_respells_the_url_still_fails(self, repo):
         self.write(repo, "old-name", url="https://www.ex.org/catalog.json")
@@ -934,7 +1003,7 @@ class TestRegistryIds:
         self.commit(repo, "rename")
         errors = self.run(repo, [repo / "old-name.yaml", new], [new], approved=True)
         assert len(errors) == 1
-        assert "renames" in errors[0]
+        assert "renames" in errors[0].message
 
     def test_a_rename_split_across_two_pull_requests_fails(self, repo):
         """Review finding: the first PR removes the entry, the second re-adds
@@ -944,8 +1013,10 @@ class TestRegistryIds:
         renamed = self.write(repo, "renamed")
         errors = self.run(repo, [renamed], [renamed], approved=True)
         assert len(errors) == 1
-        assert "belonged to registry ID 'original'" in errors[0]
-        assert "name the file original.yaml" in errors[0]
+        assert "belonged to registry ID 'original'" in errors[0].message
+        assert "name the file original.yaml" in errors[0].fix
+        # No resubmission: the form refuses an old ID that is generic.
+        assert errors[0].next_step(web_form=True).endswith("rename the file to original.yaml.")
 
     def test_a_url_that_moved_to_a_current_entry_is_not_an_id_error(self, repo):
         """The duplicate URL check owns this case. The ID rule stays quiet."""
@@ -976,7 +1047,7 @@ class TestRegistryIds:
         finland = self.write(repo, "finland", url="https://finland.org/catalog.json")
         errors = self.run(repo, [finland], [finland], approved=True)
         assert len(errors) == 1
-        assert "name the file main.yaml" in errors[0]
+        assert "name the file main.yaml" in errors[0].fix
 
     def test_a_deletion_beside_an_unrelated_addition_passes_with_an_approval(self, repo):
         self.write(repo, "leaving")
@@ -993,8 +1064,9 @@ class TestRegistryIds:
         new = self.write(repo, "placeholder", url="https://other.org/catalog.json")
         errors = self.run(repo, [new], [new], approved=True)
         assert len(errors) == 1
-        assert "belonged to another catalog" in errors[0]
-        assert "Choose a different filename" in errors[0]
+        assert "belonged to another catalog" in errors[0].message
+        assert "Choose a different filename" in errors[0].fix
+        assert errors[0].next_step(web_form=True).startswith("If you entered this ID")
 
     def test_the_same_catalog_needs_an_approval_to_return(self, repo):
         self.registered_then_removed(repo, "placeholder")
@@ -1002,8 +1074,8 @@ class TestRegistryIds:
         back = self.write(repo, "placeholder")
         errors = self.run(repo, [back], [back])
         assert len(errors) == 1
-        assert "register the same catalog again" in errors[0]
-        assert validate_entries.APPROVAL_HINT in errors[0]
+        assert "register the same catalog again" in errors[0].message
+        assert errors[0].actor is Actor.MAINTAINER
 
     def test_an_approval_lets_the_same_catalog_return(self, repo):
         self.registered_then_removed(repo, "placeholder")
@@ -1029,7 +1101,7 @@ class TestRegistryIds:
         assert entry.exists()
         errors = self.run(repo, [entry], [entry])
         assert len(errors) == 1
-        assert "belonged to another catalog" in errors[0]
+        assert "belonged to another catalog" in errors[0].message
 
     def test_a_draft_deleted_inside_the_pull_request_retires_nothing(self, repo):
         """Review finding: the PR adds a draft, deletes it, and adds it again
@@ -1049,6 +1121,125 @@ class TestRegistryIds:
         assert self.run(repo, [new], [new], base_ref=None) == []
         bad = self.write(repo, "Bad_Name")
         assert len(self.run(repo, [bad], [bad], base_ref=None)) == 1
+
+    def serve(self, monkeypatch, url, root=None):
+        """Serve `root` at `url`. An empty root means the host does not answer."""
+        doc = root or requests.exceptions.ConnectionError("down")
+        monkeypatch.setattr(validate_entries, "HttpFetcher", lambda: FakeFetcher(docs={url: doc}))
+
+    @pytest.mark.parametrize(
+        ("url", "root", "proposal"),
+        [
+            (ROOT, {"id": "City Parcels"}, "city-parcels"),
+            (ROOT, {"id": "main", "title": "City of Example: Parcels"}, "city-of-example-parcels"),
+            # Already registered.
+            (ROOT, {"id": "seed", "title": "Seed two"}, "seed-two"),
+            # Previously deleted.
+            (ROOT, {"id": "retired", "title": "Retired two"}, "retired-two"),
+            (ROOT, {"id": 5, "title": "x" * 51}, None),
+            ("https://ex.org/city/parcels/v1.0/main/catalog.json", {"id": "main"}, "parcels"),
+            # The crawl can fail. The URL still gives a proposal.
+            ("https://ex.org/city/main/catalog.json", {}, "city"),
+            # A real submission.
+            (
+                "https://utrecht.blob.core.windows.net/catalog/catalog.json",
+                {
+                    "id": "catalog",
+                    "title": "Clone of https://utrecht.blob.core.windows.net/catalog",
+                },
+                None,
+            ),
+            # A root that is not an object must not stop the run.
+            ("https://ex.org/city/catalog.json", ["x"], "city"),
+            # Generic words together are no clearer.
+            ("https://ex.org/city/catalog.json", {"title": "Portolan Data Catalog"}, "city"),
+            (
+                "https://raw.githubusercontent.com/org/parcels/refs/heads/main/catalog.json",
+                {},
+                "parcels",
+            ),
+            (
+                "https://ex.org/city/1e760dc8-50cb-4a5a-a5f8-afb77713f8cd/catalog.json",
+                {},
+                "city",
+            ),
+            ("https://ex.org/K%C3%B8benhavn/catalog.json", {"title": "K\u00f8benhavn"}, None),
+            ("https://pub-1e760dc850cb4a5aa5f8afb77713f8cd.r2.dev/catalog.json", {}, None),
+            ("https://data.ex.org/catalog.json", {}, None),
+            # A STAC Browser link is a web page, so its path says nothing.
+            ("https://ex.org/stac-browser/#/external/x.org/catalog.json", {}, None),
+        ],
+    )
+    def test_a_generic_id_fails_and_proposes_a_clearer_one(
+        self, repo, monkeypatch, url, root, proposal
+    ):
+        self.registered_then_removed(repo, "retired", url="https://gone.org/catalog.json")
+        self.open_pull_request(repo)
+        self.serve(monkeypatch, url, root)
+        new = self.write(repo, "main", url=url)
+        errors = self.run(repo, [new], [new], approved=True)
+        assert len(errors) == 1
+        assert "'main' is too generic" in errors[0].message
+        assert errors[0].actor is Actor.SUBMITTER
+        clearer = proposal or "city-of-example-parcels"
+        assert errors[0].fix.startswith("Rename the file")
+        assert errors[0].next_step(web_form=True).startswith("Choose a clearer ID for the form")
+        for fix in (errors[0].fix, errors[0].next_step(web_form=True)):
+            assert f"such as '{clearer}'." in fix
+            assert ("names the publisher" in fix) is (proposal is None)
+
+    @pytest.mark.parametrize("retired", [False, True])
+    def test_a_generic_id_on_a_registered_url_is_only_a_duplicate(self, repo, retired):
+        if retired:
+            self.registered_then_removed(repo, "main", url="https://gone.org/catalog.json")
+            self.open_pull_request(repo)
+        self.write(repo, "original")
+        new = self.write(repo, "main")
+        assert self.run(repo, [new], [new]) == []
+
+    def test_an_id_that_contains_a_generic_word_passes(self, repo):
+        new = self.write(repo, "city-data")
+        assert self.run(repo, [new], [new]) == []
+
+    def test_a_registered_generic_id_is_not_checked(self, repo):
+        current = self.write(repo, "catalog")
+        assert self.run(repo, [current], [], approved=True) == []
+
+    @pytest.mark.parametrize("approved", [False, True])
+    def test_a_generic_id_can_return_at_the_same_url(self, repo, approved):
+        """IDs cannot change, so only the approval stands in its way."""
+        self.registered_then_removed(repo, "catalog")
+        self.open_pull_request(repo)
+        back = self.write(repo, "catalog")
+        errors = self.run(repo, [back], [back], approved=approved)
+        assert [e.actor for e in errors] == ([] if approved else [Actor.MAINTAINER])
+
+    def test_a_retired_generic_id_gets_one_error_for_another_catalog(self, repo, monkeypatch):
+        self.registered_then_removed(repo, "staging")
+        self.open_pull_request(repo)
+        url = "https://other.org/parcels/catalog.json"
+        self.serve(monkeypatch, url)
+        new = self.write(repo, "staging", url=url)
+        errors = self.run(repo, [new], [new], approved=True)
+        assert len(errors) == 1
+        assert "such as 'parcels'" in errors[0].fix
+
+    def test_a_rename_to_a_generic_id_only_names_the_old_id(self, repo):
+        self.write(repo, "old-name")
+        self.commit(repo, "add old-name")
+        self.open_pull_request(repo)
+        (repo / "old-name.yaml").unlink()
+        new = self.write(repo, "main")
+        errors = self.run(repo, [repo / "old-name.yaml", new], [new], approved=True)
+        assert [e.fix.split(". ")[0] for e in errors] == ["Keep old-name.yaml"]
+
+    def test_a_removed_catalog_under_a_generic_id_only_names_the_old_id(self, repo):
+        self.registered_then_removed(repo, "original")
+        self.open_pull_request(repo)
+        new = self.write(repo, "main")
+        errors = self.run(repo, [new], [new], approved=True)
+        assert len(errors) == 1
+        assert "name the file original.yaml" in errors[0].fix
 
     def test_main_passes_the_base_ref_through(self, repo, monkeypatch):
         monkeypatch.setattr(validate_entries, "load_links", lambda p: {})

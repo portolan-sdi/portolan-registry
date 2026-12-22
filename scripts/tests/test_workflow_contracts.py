@@ -1,7 +1,12 @@
+import json
+import os
 import re
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
+from validate_entries import RERUN_STEP, Actor, EntryError, write_report
 
 UPSTREAM_REPOSITORY_GUARD = "github.repository == 'portolan-sdi/portolan-registry'"
 SYNCED_FROM_OPS = re.compile(r"synced from portolan-sdi/portolan-ops", re.IGNORECASE)
@@ -270,16 +275,87 @@ def test_the_gate_reads_registry_id_history_from_the_base_branch():
     assert '--base-ref "origin/$BASE_REF"' in validate["run"]
 
 
-def test_the_failure_comment_reads_the_approval_flags():
-    """A deletion waits for a maintainer. The comment must not tell the
-    author that a push clears it."""
-    write = next(
-        step
-        for step in _steps("notify-pr.yml", "report")
-        if step.get("name") == "Write the comment"
+def _run_step(name, job, step_name, cwd, env, prelude=""):
+    """Run the shell of one step as the runner does, and return its output."""
+    step = next(step for step in _steps(name, job) if step.get("name") == step_name)
+    # Event values reach the script through env, never interpolated into run.
+    assert "${{" not in step["run"]
+    assert set(env) <= set(step["env"])
+    return subprocess.run(
+        ["bash", "-e", "-c", prelude + step["run"]],
+        cwd=cwd,
+        env={"PATH": os.environ["PATH"], **env},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+
+
+@pytest.mark.parametrize(
+    ("author", "branch", "expected"),
+    [
+        ("portolan-registry-bot[bot]", "add-parcels-1796349588857", True),
+        ("portolan-registry-bot[bot]", "bot/export", False),
+        ("someone", "add-parcels", False),
+        # A manual run has no pull request.
+        ("", "", False),
+    ],
+)
+def test_the_gate_knows_a_registry_page_submission(tmp_path, author, branch, expected):
+    env = {"PR_AUTHOR": author, "HEAD_REF": branch, "BASE_REF": "main", "APPROVED": "false"}
+    stub = 'uv() { printf "%s\\n" "$@"; }\n'
+    args = _run_step("validate.yml", "validate", "Validate changed catalogs", tmp_path, env, stub)
+    assert ("--web-form" in args.splitlines()) is expected
+    # An unset option must not reach the script as an empty argument.
+    assert "" not in args.splitlines()
+
+
+def _comment(tmp_path, report, conclusion="failure"):
+    (tmp_path / "outcome").mkdir()
+    if report is not None:
+        (tmp_path / "outcome/report.json").write_text(report)
+    env = {"CONCLUSION": conclusion, "RUN_URL": "https://example.org/run"}
+    _run_step("notify-pr.yml", "report", "Write the comment", tmp_path, env)
+    return (tmp_path / "comment.md").read_text()
+
+
+def test_the_failure_comment_gives_each_error_its_next_step(tmp_path):
+    # The real report, so the gate and the notifier cannot drift apart.
+    fix = "Fix the catalog."
+    errors = [
+        EntryError("a.yaml: rashid R-1 (1 finding): text\n  - `an example`", Actor.PUBLISHER, fix),
+        EntryError("a.yaml: Gone.", Actor.MAINTAINER, "Approve $(id)."),
+        EntryError("a.yaml: rashid R-2: usage\nbad option $(id)", Actor.PUBLISHER, fix),
+    ]
+    write_report(tmp_path / "real.json", errors, ["a.yaml: private"])
+    assert _comment(tmp_path, (tmp_path / "real.json").read_text()) == (
+        "## Catalog validation failed\n\n"
+        f"**Catalog publisher:** {fix} {RERUN_STEP}\n\n"
+        "- a.yaml: rashid R-1 (1 finding): text\n  - `an example`\n"
+        "- a.yaml: rashid R-2: usage\n  bad option $(id)\n\n"
+        "**Maintainer:** Approve $(id).\n\n"
+        "- a.yaml: Gone.\n\n\n"
+        "### Warnings\n\n- a.yaml: private\n\n"
+        "Warnings do not block this pull request.\n\n"
+        "[Full log](https://example.org/run)\n"
     )
-    assert "jq -e '.approval_only'" in write["run"]
-    assert "jq -e '.needs_approval'" in write["run"]
+
+
+def test_the_failure_comment_reads_an_older_report(tmp_path):
+    report = json.dumps({"errors": ["a.yaml: one\n  - `an example`", "a.yaml: two"]})
+    comment = _comment(tmp_path, report)
+    assert "\n- a.yaml: one\n  - `an example`\n- a.yaml: two\n\n[Full log]" in comment
+
+
+@pytest.mark.parametrize("report", [None, "", "{", "[]", '{"errors": null}', '{"errors": [1]}'])
+def test_the_failure_comment_survives_a_missing_or_malformed_report(tmp_path, report):
+    comment = _comment(tmp_path, report)
+    assert "\n- The run ended before it recorded a reason. Ask a maintainer" in comment
+
+
+def test_the_success_comment_lists_no_error(tmp_path):
+    comment = _comment(tmp_path, '{"ok": true, "errors": [], "warnings": []}', "success")
+    assert comment == "## Catalog validation passed\n\n[Full log](https://example.org/run)\n"
 
 
 def _index_branch_of(steps):

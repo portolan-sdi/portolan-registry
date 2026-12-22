@@ -126,10 +126,18 @@ jobs:
         env:
           APPROVED: ${{ steps.approval.outputs.result }}
           BASE_REF: ${{ github.event.pull_request.base.ref }}
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+          PR_AUTHOR: ${{ github.event.pull_request.user.login }}
         run: |
           approval=()
           if [ "$APPROVED" = "true" ]; then
             approval=(--maintainer-approved)
+          fi
+          # The registry page opens its pull requests as this bot. The bot
+          # also opens `bot/export`, so check the branch name too.
+          web_form=()
+          if [[ "$PR_AUTHOR" = "portolan-registry-bot[bot]" && "$HEAD_REF" = add-* ]]; then
+            web_form=(--web-form)
           fi
           uv run --frozen --group validators scripts/validate_entries.py \
             --changed-file changed.txt \
@@ -137,6 +145,7 @@ jobs:
             --export base-export.json \
             --base-ref "origin/$BASE_REF" \
             "${approval[@]}" \
+            "${web_form[@]}" \
             --report report.json
 
       - name: Upload the outcome

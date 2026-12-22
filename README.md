@@ -32,7 +32,10 @@ Submitting through the registry page creates a pull request in this repository. 
 - **Deterministic validation.** `rashid` checks Portolan requirements, and `stac-node-validator` checks STAC core and extension schemas. These checks read a copy of your catalog metadata. They do not download or validate the data assets.
 - **Catalog grade.** A Codex agent runs the catalog grader skill and posts a comment with its grade, findings, and suggested fixes. This integration is new, and its output can change.
 
-New catalogs must pass deterministic validation before they enter the registry. The agent's grade provides feedback. If validation fails, fix the reported errors and update your submission.
+New catalogs must pass deterministic validation before they enter the registry. The agent's grade provides feedback. If validation fails, a comment on the pull request lists each error and its next step. Fix the reported errors, then update your submission in the same way that you submitted it:
+
+- **GitHub pull request.** Push a commit that fixes your entry file. If you fixed the hosted catalog instead, push any commit, or close and reopen the pull request, to run the check again.
+- **Registry page.** Submit the form on the [registry page](https://www.portolan-sdi.org/registry) again. This creates a new pull request, and a maintainer closes the old one.
 
 After your submission passes validation and a maintainer merges it, the registry publishes its metadata in [`exports/catalogs.json`](./exports/catalogs.json). The registry updates this file once a day, so your catalog usually appears on the registry page within a day of the merge. Scheduled checks revisit registered catalogs and notify submitters about failures.
 
@@ -40,7 +43,7 @@ Each night, the registry checks catalog metadata with `rashid` and `stac-node-va
 
 In the [JSON registry](./exports/catalogs.json), `portolan_registry:stac_valid` records the validation result. The `portolan_registry:stac_invalid_since` field records when the registry first detected the current failure. A passing check sets `portolan_registry:stac_valid` to `true` and clears the failure timestamp.
 
-Your catalog's registry ID is its filename without `.yaml`, such as `city-of-example-parcels`. Use lowercase letters and digits, with single hyphens between groups. Once a maintainer merges your submission, you cannot change the ID or reuse it for another catalog. The registry reads the title from your catalog, so the ID does not need to match the title.
+Your catalog's registry ID is its filename without `.yaml`, such as `city-of-example-parcels`. Use lowercase letters and digits, with single hyphens between groups. Choose an ID that identifies your catalog, because validation rejects generic IDs such as `main` or `catalog`. The registry page takes the ID from the `id` in your root `catalog.json`. If that `id` is generic, enter another one on the page. Once a maintainer merges your submission, you cannot change the ID or reuse it for another catalog. The registry reads the title from your catalog, so the ID does not need to match the title.
 
 ### Link your repository and issue tracker
 

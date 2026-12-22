@@ -20,6 +20,7 @@ nightly re-validation publishes the same result as
 Pass `--report` to also write the outcome as JSON. The pull request gate runs
 on `pull_request`, so on a fork it holds a read-only token and cannot report a
 failure itself; it hands this file to the notifier over an artifact instead.
+Each error in the report names who acts and the next step.
 """
 
 from __future__ import annotations
@@ -28,27 +29,89 @@ import argparse
 import json
 import re
 import traceback
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping, Sequence, Set
+from dataclasses import dataclass
+from enum import StrEnum
 from pathlib import Path
 from typing import Any
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import requests
 
 from registry.contacts import validate_submitter_email
-from registry.entries import CATALOG_DIR, deprecation, load_entries, load_entry, normalize_url
+from registry.entries import (
+    CATALOG_DIR,
+    deprecation,
+    entry_paths,
+    load_entries,
+    load_entry,
+    normalize_url,
+)
 from registry.export import EXPORT_PATH, load_links, load_state
 from registry.fetch import HttpFetcher, NotJson
 from registry.history import Deletion, deletions, entry_at, url_at
 from registry.mirror import MirrorSource
 from registry.report import log
 from registry.source import check_links
-from registry.validators import crawl_and_validate
+from registry.validators import FETCH_TOOL, crawl_and_validate
 
-APPROVAL_HINT = (
+APPROVAL_STEP = (
     "A maintainer with the admin or maintain role must approve the head "
-    "commit of this pull request."
+    "commit of this pull request. Fix any other errors first, because a new "
+    "commit needs a new approval."
 )
+
+PUSH_STEP = "Then push the change to this pull request. The push runs this check again."
+
+RERUN_STEP = (
+    "A change to the hosted catalog does not start this check. To run it again, "
+    "the pull request author pushes a commit, or closes and reopens the pull request."
+)
+
+# A bot owns the pull request and the branch of a web-form submission, so the
+# submitter can neither push nor reopen.
+RESUBMIT_STEP = (
+    "Then submit the catalog again at https://www.portolan-sdi.org/registry. "
+    "A maintainer closes this pull request."
+)
+
+
+class Actor(StrEnum):
+    """Who can clear an error."""
+
+    PUBLISHER = "Catalog publisher"
+    SUBMITTER = "Submitter"
+    EITHER = "Submitter or maintainer"
+    MAINTAINER = "Maintainer"
+
+
+@dataclass(frozen=True)
+class EntryError:
+    """One problem that fails the check, who acts on it, and what they do.
+
+    `fix` says how to clear the problem. `next_step` adds how to run the check
+    again. `web_step` replaces the whole step for a web-form submitter, who
+    cannot rename the entry file.
+    """
+
+    message: str
+    actor: Actor
+    fix: str
+    web_step: str | None = None
+
+    def next_step(self, *, web_form: bool = False) -> str:
+        if self.actor is Actor.MAINTAINER:
+            return self.fix
+        if web_form and self.web_step:
+            return self.web_step
+        if web_form:
+            step = f"{self.fix} {RESUBMIT_STEP}"
+        else:
+            step = f"{self.fix} {PUSH_STEP if self.actor is Actor.SUBMITTER else RERUN_STEP}"
+        if self.actor is Actor.EITHER:
+            step += " If the same error returns, ask a maintainer in this pull request."
+        return step
+
 
 REMOVAL_FORM = (
     "https://github.com/portolan-sdi/portolan-registry/issues/new?template=catalog-removal.yml"
@@ -60,6 +123,22 @@ REASON_MAX = 300
 # The filename without its extension is the registry ID. IDs cannot change
 # or be reused for another catalog (#242).
 STEM_RE = re.compile(r"^[a-z0-9]+(-[a-z0-9]+)*$")
+
+# IDs that say nothing about the catalog. Only an exact match counts. The
+# registry page on portolan-sdi.org holds a copy for earlier feedback.
+GENERIC_IDS = frozenset(
+    """
+    api catalog catalogs collection collections data dataset datasets default
+    dev example geodata geospatial home index latest main master my-catalog
+    prod production public root stac stac-catalog staging test untitled v1 v2 v3
+    """.split()
+)
+
+# A proposal made only of these words and generic IDs is no clearer.
+WEAK_WORDS = GENERIC_IDS | {"assets", "files", "heads", "my", "open", "portolan", "refs", "the"}
+
+# A longer candidate is a sentence, not a clear ID.
+PROPOSAL_MAX = 50
 
 # A STAC Browser route that loads a catalog from another host, such as
 # `#/external/<host>/<path>`. A tool route can come before it.
@@ -101,7 +180,7 @@ def changed_entries(changed_file: Path) -> list[Path]:
     return [p for p in read_paths(changed_file) if p.exists()]
 
 
-def deleted_entries(changed_file: Path) -> list[str]:
+def deleted_entries(changed_file: Path) -> list[EntryError]:
     """One error for each path in `changed_file` that no longer exists.
 
     The gate lists every changed entry, deleted ones too. Without this check
@@ -110,16 +189,19 @@ def deleted_entries(changed_file: Path) -> list[str]:
     review the request and approve the pull request's head commit.
     """
     return [
-        f"{p}: This pull request deletes an entry, which removes the catalog "
-        "from the registry. You cannot reuse its ID for another catalog. "
-        f"Before deleting the entry, open a catalog removal request: {REMOVAL_FORM} "
-        f"{APPROVAL_HINT}"
+        EntryError(
+            f"{p}: This pull request deletes an entry, which removes the catalog "
+            "from the registry. You cannot reuse its ID for another catalog. "
+            f"If there is no removal request yet, open one: {REMOVAL_FORM}",
+            Actor.MAINTAINER,
+            APPROVAL_STEP,
+        )
         for p in read_paths(changed_file)
         if not p.exists()
     ]
 
 
-def modified_entries(changed_file: Path, added_file: Path) -> list[str]:
+def modified_entries(changed_file: Path, added_file: Path) -> list[EntryError]:
     """One error for each current entry that the pull request changes.
 
     An edit can point another party's catalog at a new URL or address. So
@@ -127,7 +209,9 @@ def modified_entries(changed_file: Path, added_file: Path) -> list[str]:
     """
     added = {p.resolve() for p in read_paths(added_file)}
     return [
-        f"{p}: This pull request changes a current entry. {APPROVAL_HINT}"
+        EntryError(
+            f"{p}: This pull request changes a current entry.", Actor.MAINTAINER, APPROVAL_STEP
+        )
         for p in changed_entries(changed_file)
         if p.resolve() not in added
     ]
@@ -154,6 +238,59 @@ def _url_of(path: Path) -> str | None:
     return normalize_url(url) if isinstance(url, str) and url else None
 
 
+def propose_id(url: str, taken: Set[str]) -> str | None:
+    """Return a clear registry ID for the catalog at `url`, or `None`.
+
+    The candidates are the root's `id` and `title`, then the directories of the
+    URL from last to first. `taken` holds the IDs that the registry has or had.
+    """
+    try:
+        root = HttpFetcher().get_json(url)
+    except Exception as e:
+        # check_entry reports the failure. The URL can still give a proposal.
+        log(f"  Could not read {url} to propose an ID: {e}")
+        root = None
+    if not isinstance(root, dict):
+        root = {}
+    directories = unquote(urlsplit(url).path).split("/")[:-1]
+    for text in (root.get("id"), root.get("title"), *reversed(directories)):
+        # A URL in a title makes no clear ID. Neither does a word that loses
+        # its non-ASCII letters.
+        if not isinstance(text, str) or "://" in text or not text.isascii():
+            continue
+        candidate = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
+        # Three letters in a row rule out a version, a date, and `s3`. A long
+        # hexadecimal run is a hash or a UUID.
+        if (
+            len(candidate) <= PROPOSAL_MAX
+            and re.search(r"[a-z]{3}", candidate)
+            and not re.search(r"[0-9a-f]{16}", candidate.replace("-", ""))
+            and not set(candidate.split("-")) <= WEAK_WORDS
+            and candidate not in taken
+        ):
+            return candidate
+    return None
+
+
+def generic_id_error(path: Path, taken: Set[str]) -> EntryError:
+    """Return the error for a new entry whose ID is in `GENERIC_IDS`."""
+    url = load_entry(path).get("url")
+    # A URL with a fragment names a web page, not the catalog.
+    proposal = propose_id(url, taken) if isinstance(url, str) and "#" not in url else None
+    clearer = (
+        f"such as '{proposal}'"
+        if proposal
+        else "one that names the publisher or the data, such as 'city-of-example-parcels'"
+    )
+    return EntryError(
+        f"{path}: '{path.stem}' is too generic for a registry ID. "
+        "You cannot change the ID after the pull request merges.",
+        Actor.SUBMITTER,
+        f"Rename the file to a clearer ID, {clearer}.",
+        web_step=f"Choose a clearer ID for the form, {clearer}. {RESUBMIT_STEP}",
+    )
+
+
 def id_errors(
     changed_file: Path,
     added_file: Path,
@@ -162,7 +299,7 @@ def id_errors(
     holders: Mapping[str, set[str]],
     base_ref: str | None,
     maintainer_approved: bool,
-) -> list[str]:
+) -> list[EntryError]:
     """Return an error for each new entry with an invalid registry ID (#242).
 
     An ID is the filename without its extension and must match `STEM_RE`.
@@ -182,9 +319,12 @@ def id_errors(
       The rule stays quiet when another current entry holds the URL, because
       the duplicate URL check reports that. It also stays quiet when the old
       ID's newest deletion held another URL, because no ID is left to name.
+    - A generic ID fails even with approval (#362). A catalog that must keep
+      an old ID does not get this error, because IDs cannot change.
 
     `holders` maps each URL to the current entry files that hold it, from
-    `url_holders`. Without `base_ref`, only the `STEM_RE` rule runs.
+    `url_holders`. Without `base_ref`, only the
+    `STEM_RE` and generic ID rules run.
     """
     added = [p for p in read_paths(added_file) if p.exists()]
     if base_ref is None:
@@ -206,14 +346,19 @@ def id_errors(
             if deletion.url:
                 by_url.setdefault(normalize_url(deletion.url), deletion)
 
+    taken = {p.stem for p in entry_paths(catalog_dir)} | by_stem.keys()
     errors = []
     for path in added:
         if not STEM_RE.match(path.stem):
             errors.append(
-                f"{path}: '{path.stem}' is not a valid registry ID. "
-                "Use lowercase letters and digits, with single hyphens between "
-                "groups, such as 'city-of-example-parcels'. "
-                "You cannot change the ID after the pull request merges."
+                EntryError(
+                    f"{path}: '{path.stem}' is not a valid registry ID. "
+                    "Use lowercase letters and digits, with single hyphens between "
+                    "groups, such as 'city-of-example-parcels'. "
+                    "You cannot change the ID after the pull request merges.",
+                    Actor.SUBMITTER,
+                    "Rename the file to a valid ID.",
+                )
             )
             continue
 
@@ -221,31 +366,32 @@ def id_errors(
         old = renamed_from.get(url) if url else None
         if old is not None:
             errors.append(
-                f"{path}: This pull request renames '{old.stem}' to '{path.stem}'. "
-                f"Registry IDs cannot change. Keep {old.name}. "
-                "To change the display title, update the title in your catalog."
+                EntryError(
+                    f"{path}: This pull request renames '{old.stem}' to '{path.stem}'. "
+                    "Registry IDs cannot change.",
+                    Actor.SUBMITTER,
+                    f"Keep {old.name}. "
+                    "To change the display title, update the title in your catalog.",
+                )
             )
             continue
 
         gone = by_stem.get(path.stem)
-        if gone is not None:
-            if url and gone.url and normalize_url(gone.url) == url:
-                if maintainer_approved:
-                    log(
-                        f"{path}: A maintainer approved re-registration of "
-                        f"'{path.stem}' at the same URL."
-                    )
-                    continue
-                errors.append(
-                    f"{path}: Commit {gone.commit[:12]} removed registry ID "
-                    f"'{path.stem}'. This entry uses the same URL to register "
-                    f"the same catalog again. {APPROVAL_HINT}"
+        if gone is not None and url and gone.url and normalize_url(gone.url) == url:
+            if maintainer_approved:
+                log(
+                    f"{path}: A maintainer approved re-registration of "
+                    f"'{path.stem}' at the same URL."
                 )
                 continue
             errors.append(
-                f"{path}: Registry ID '{path.stem}' belonged to another catalog, "
-                f"which commit {gone.commit[:12]} removed. "
-                "You cannot reuse an ID for another catalog. Choose a different filename."
+                EntryError(
+                    f"{path}: Commit {gone.commit[:12]} removed registry ID "
+                    f"'{path.stem}'. This entry uses the same URL to register "
+                    "the same catalog again.",
+                    Actor.MAINTAINER,
+                    APPROVAL_STEP,
+                )
             )
             continue
 
@@ -259,9 +405,34 @@ def id_errors(
             and not holders.get(url, set()) - {path.name}
         ):
             errors.append(
-                f"{path}: This URL belonged to registry ID '{owner.stem}', which "
-                f"commit {owner.commit[:12]} removed. Registry IDs cannot change. "
-                f"To register this catalog again, name the file {owner.stem}.yaml."
+                EntryError(
+                    f"{path}: This URL belonged to registry ID '{owner.stem}', which "
+                    f"commit {owner.commit[:12]} removed. Registry IDs cannot change.",
+                    Actor.SUBMITTER,
+                    f"To register this catalog again, name the file {owner.stem}.yaml.",
+                    # The form refuses a generic ID, and the old one can be generic.
+                    web_step="Ask a maintainer in this pull request to rename the file "
+                    f"to {owner.stem}.yaml.",
+                )
+            )
+        elif url and holders.get(url, set()) - {path.name}:
+            # The duplicate URL check reports this entry. It needs no other ID.
+            continue
+        elif path.stem in GENERIC_IDS:
+            errors.append(generic_id_error(path, taken))
+        elif gone is not None:
+            errors.append(
+                EntryError(
+                    f"{path}: Registry ID '{path.stem}' belonged to another catalog, "
+                    f"which commit {gone.commit[:12]} removed. "
+                    "You cannot reuse an ID for another catalog.",
+                    Actor.SUBMITTER,
+                    "Choose a different filename.",
+                    web_step="If you entered this ID on the form, choose another one. Otherwise, "
+                    f"change the `id` in the root catalog. {RESUBMIT_STEP} If you cannot "
+                    "change the `id`, ask a maintainer to rename the file"
+                    " in this pull request.",
+                )
             )
     return errors
 
@@ -364,7 +535,7 @@ def deprecation_errors(
     catalog_dir: Path,
     base_ref: str | None,
     state: Mapping[str, Mapping[str, Any]],
-) -> list[str]:
+) -> list[EntryError]:
     """Check deprecation fields and replacement references in changed entries.
 
     - `superseded_by` and `deprecated_reason` require `deprecated: true`.
@@ -379,9 +550,9 @@ def deprecation_errors(
     """
     entries = load_entries(catalog_dir)
     added = {p.resolve() for p in read_paths(added_file)} if added_file else set()
-    errors: list[str] = []
+    messages: list[str] = []
     for path in changed_entries(changed_file):
-        errors.extend(
+        messages.extend(
             _entry_deprecation_errors(
                 path, added=added, entries=entries, base_ref=base_ref, state=state
             )
@@ -395,11 +566,14 @@ def deprecation_errors(
         )
         if referrers:
             verb = "names" if len(referrers) == 1 else "name"
-            errors.append(
+            messages.append(
                 f"{path}: {', '.join(repr(r) for r in referrers)} {verb} '{path.stem}' in "
                 "'superseded_by'. Update or remove those references before deleting this entry."
             )
-    return errors
+    return [
+        EntryError(message, Actor.SUBMITTER, "Correct the entry as this error says.")
+        for message in messages
+    ]
 
 
 def is_new_entry(
@@ -433,8 +607,8 @@ def check_entry(
     source_factory: Callable[[], MirrorSource],
     published: Mapping[str, Mapping[str, Any]] | None = None,
     warnings: list[str] | None = None,
-) -> list[str]:
-    """Validate one entry. Returns a list of error strings.
+) -> list[EntryError]:
+    """Validate one entry. Returns its errors.
 
     A problem with the repository or issue link goes to `warnings`, and never
     fails the entry.
@@ -447,12 +621,24 @@ def check_entry(
 
     url = entry.get("url")
     if not url:
-        return [f"{path}: Missing 'url' field"]
+        return [
+            EntryError(
+                f"{path}: Missing 'url' field",
+                Actor.SUBMITTER,
+                "Give the URL of the root catalog.json file.",
+            )
+        ]
     fragment = fragment_error(url)
     if fragment:
-        return [f"{path}: {fragment}"]
+        return [EntryError(f"{path}: {fragment}", Actor.SUBMITTER, "Correct the catalog URL.")]
     if not url.endswith("catalog.json"):
-        return [f"{path}: URL must end with 'catalog.json'"]
+        return [
+            EntryError(
+                f"{path}: URL must end with 'catalog.json'",
+                Actor.SUBMITTER,
+                "Give the URL of the root catalog.json file.",
+            )
+        ]
 
     # Checked before the crawl: it costs one DNS lookup rather than a walk of
     # the whole catalog tree, and an entry the registry cannot write back to
@@ -460,7 +646,13 @@ def check_entry(
     try:
         submitter = validate_submitter_email(entry.get("submitter_email"), path.stem)
     except ValueError as e:
-        return [f"{path}: {e}"]
+        return [
+            EntryError(
+                f"{path}: {e}",
+                Actor.SUBMITTER,
+                "Give an email address that can receive mail.",
+            )
+        ]
     log(f"  Submitter: {submitter}")
 
     catalog_state = state.get(path.stem, {})
@@ -471,8 +663,13 @@ def check_entry(
     others = sorted(existing_urls.get(normalize_url(url), set()) - {path.name})
     if others:
         return [
-            f"{path}: Duplicate catalog URL detected. "
-            f"This catalog already exists in {', '.join(repr(o) for o in others)}"
+            EntryError(
+                f"{path}: Duplicate catalog URL detected. "
+                f"This catalog already exists in {', '.join(repr(o) for o in others)}",
+                Actor.SUBMITTER,
+                "If this is the same catalog, stop here. It needs no second entry. "
+                "If it is another catalog, correct the catalog URL.",
+            )
         ]
 
     gated = is_new_entry(path.stem, url, published or {}, deprecated=deprecation(entry).deprecated)
@@ -487,7 +684,15 @@ def check_entry(
                 f"  Could not fetch the catalog ({e}). Its registered URL has not changed, so this does not block the pull request."
             )
             return []
-        return [f"{path}: Failed to fetch catalog: {e}"]
+        return [
+            EntryError(
+                f"{path}: Failed to fetch catalog: {e}",
+                Actor.EITHER,
+                "The URL can be wrong, or the host can have a fault or an outage. "
+                "Open the URL without signing in. If it does not return the catalog, "
+                "correct the URL or the host.",
+            )
+        ]
     except NotJson as e:
         # The crawl catches a child that fails, so this is the root.
         if not gated:
@@ -495,10 +700,16 @@ def check_entry(
                 f"  Could not read the catalog ({e}). Its registered URL has not changed, so this does not block the pull request."
             )
             return []
-        if "json" in e.content_type:
-            return [f"{path}: {e}. Fix the JSON in the catalog file."]
+        if "html" not in e.content_type:
+            return [
+                EntryError(f"{path}: {e}.", Actor.PUBLISHER, "Make the hosted file valid JSON.")
+            ]
         return [
-            f"{path}: {e}. Set 'url' to the catalog.json file itself, not a page that shows it."
+            EntryError(
+                f"{path}: {e}.",
+                Actor.SUBMITTER,
+                "Give the URL of the catalog.json file itself, not a page that shows it.",
+            )
         ]
     except Exception as e:
         if not gated:
@@ -506,7 +717,13 @@ def check_entry(
                 f"  Could not process the catalog ({e}). Its registered URL has not changed, so this does not block the pull request."
             )
             return []
-        return [f"{path}: Error processing catalog: {e}"]
+        return [
+            EntryError(
+                f"{path}: Error processing catalog: {e}",
+                Actor.EITHER,
+                "The cause is not known. Check that the URL returns a valid STAC catalog.",
+            )
+        ]
 
     log(f"  Title: {result['title']}")
     log(f"  Collections: {result['collection_count']}")
@@ -550,8 +767,28 @@ def check_entry(
 
     errors = []
     if report.error:
-        errors.append(f"{path}: The validators could not run: {report.error}")
-    errors.extend(f"{path}: {group.render()}" for group in report.groups)
+        errors.append(
+            EntryError(
+                f"{path}: The validators could not run: {report.error}",
+                Actor.EITHER,
+                "The validators gave no answer. If the error names a document or a limit, "
+                "ask a maintainer in this pull request. Otherwise, try again.",
+            )
+        )
+    for group in report.groups:
+        actor = Actor.PUBLISHER
+        fix = (
+            "Fix this problem in the hosted catalog. If a schema was not found but "
+            "its URL opens, the catalog needs no change for it."
+        )
+        if group.tool == FETCH_TOOL:
+            actor = Actor.EITHER
+            fix = (
+                "A link can be wrong, or the host can have a fault or an outage. "
+                "Open the listed URLs. If one does not return its document, "
+                "correct the link or the host."
+            )
+        errors.append(EntryError(f"{path}: {group.render()}", actor, fix))
     return errors
 
 
@@ -564,14 +801,14 @@ def collect_errors(
     export_path: Path = EXPORT_PATH,
     base_ref: str | None = None,
     warnings: list[str] | None = None,
-) -> list[str]:
-    """Validate every changed entry. Returns error strings, and never raises.
+) -> list[EntryError]:
+    """Validate every changed entry. Returns its errors, and never raises.
 
     `warnings` collects the problems that do not fail the check.
 
     A crash would leave the notifier with no report to read, and the submitter
     with a red check and no explanation. So an unexpected failure becomes an
-    error string like any other. The traceback still reaches the run log.
+    error like any other. The traceback still reaches the run log.
 
     If you pass `added_file`, a deleted or edited entry fails unless you set
     `maintainer_approved`. The `id_errors` function also checks each new ID.
@@ -589,7 +826,7 @@ def collect_errors(
         published = load_links(export_path)
         existing_urls = url_holders(catalog_dir)
 
-        errors: list[str] = []
+        errors: list[EntryError] = []
         if maintainer_approved:
             log("A maintainer approved the head commit. Changes to current entries pass.")
         else:
@@ -630,24 +867,37 @@ def collect_errors(
         return errors
     except Exception as e:
         log(traceback.format_exc())
-        return [f"The validation run failed before it could check the entry: {e}"]
+        return [
+            EntryError(
+                f"The validation run failed before it could check the entry: {e}",
+                Actor.EITHER,
+                "The cause is not known. If an entry file is not valid YAML, correct it.",
+            )
+        ]
 
 
-def write_report(path: Path, errors: list[str], warnings: Sequence[str] = ()) -> None:
+def write_report(
+    path: Path,
+    errors: Sequence[EntryError],
+    warnings: Sequence[str] = (),
+    *,
+    web_form: bool = False,
+) -> None:
     """Record the outcome where the notifier can find it.
 
-    The notifier picks its closing line from two flags. An error that a
-    maintainer approval clears ends with APPROVAL_HINT, and no other error
-    does. `needs_approval` is true when at least one error is of that kind.
-    `approval_only` is true when every error is, so a push cannot clear the
-    check and an approval can. `warnings` never fail the check.
+    The notifier prints each error with its actor and next step, and adds no
+    advice of its own. `warnings` never fail the check.
     """
-    approvable = [e for e in errors if e.endswith(APPROVAL_HINT)]
     report = {
         "ok": not errors,
-        "needs_approval": bool(approvable),
-        "approval_only": bool(errors) and len(approvable) == len(errors),
-        "errors": errors,
+        "errors": [
+            {
+                "message": e.message,
+                "actor": e.actor,
+                "next_step": e.next_step(web_form=web_form),
+            }
+            for e in errors
+        ],
         "warnings": list(warnings),
     }
     path.write_text(json.dumps(report, indent=2) + "\n")
@@ -669,6 +919,12 @@ def main(argv: list[str] | None = None) -> int:
         "--maintainer-approved",
         action="store_true",
         help="A maintainer approved the head commit. Deleted and edited entries pass.",
+    )
+    parser.add_argument(
+        "--web-form",
+        action="store_true",
+        help="The pull request came from the registry page. The next steps then "
+        "say to submit the form again, not to push.",
     )
     parser.add_argument("--catalog-dir", default=str(CATALOG_DIR))
     parser.add_argument(
@@ -700,13 +956,14 @@ def main(argv: list[str] | None = None) -> int:
     )
 
     if args.report:
-        write_report(Path(args.report), errors, warnings)
+        write_report(Path(args.report), errors, warnings, web_form=args.web_form)
 
     if errors:
         log("\n=== ERRORS ===")
         for err in errors:
-            nested = err.replace("\n", "\n  ")
+            nested = err.message.replace("\n", "\n  ")
             log(f"  - {nested}")
+            log(f"    {err.actor}: {err.next_step(web_form=args.web_form)}")
         return 1
 
     log("\n=== All changed catalogs validated successfully ===")
