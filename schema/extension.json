@@ -339,7 +339,15 @@
             "minimum": 0
           },
           "portolan_registry:feature_count": {
-            "description": "Sum of `table:row_count` over the collections beneath this catalog. A collection that declares none adds zero, so a low number can mean that the counts are missing.",
+            "description": "The sum of table:row_count over the collections that declare it. Null when no collection declares it, so the count is unknown. Zero means that the declared counts add up to zero. Read portolan_registry:feature_count_collections to see how many collections the sum covers.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "portolan_registry:feature_count_collections": {
+            "description": "How many collections declare table:row_count, out of portolan_registry:collection_count. A raster collection has no rows, so a lower number does not always mean a missing count. Absent on an entry that the registry last read before this field existed.",
             "type": "integer",
             "minimum": 0
           },
@@ -357,15 +365,19 @@
             "minimum": 0
           },
           "portolan_registry:total_size_bytes": {
-            "description": "Sum of file:size over the collection-level assets beneath this catalog. Assets that declare no file:size are left out, and portolan_registry:assets_without_size counts them. Assets of STAC Items are not included. Null when nothing declared file:size. Null is the absence of a measurement, where zero would claim the catalog holds no bytes.",
+            "description": "The sum of `file:size` over the assets of the collections and items beneath this catalog. Each asset URL counts once. Null when no asset declares `file:size`. Null is the absence of a measurement, where zero would claim the catalog holds no bytes. Read portolan_registry:total_size_partial before treating this number as a total.",
             "type": [
               "integer",
               "null"
             ],
             "minimum": 0
           },
+          "portolan_registry:total_size_partial": {
+            "description": "True when portolan_registry:total_size_bytes is lower than the real size as far as the registry can tell. An asset declares no `file:size`, the registry did not read a linked child or item, or a collection does not link its items. Absent on an entry that the registry last read before this field existed.",
+            "type": "boolean"
+          },
           "portolan_registry:assets_without_size": {
-            "description": "How many of the assets in portolan_registry:asset_count declare no `file:size`. When this number is above zero, portolan_registry:total_size_bytes is a floor. Null when the registry has not measured it.",
+            "description": "How many of the assets in portolan_registry:asset_count declare no `file:size`. Null when the registry has not measured it.",
             "type": [
               "integer",
               "null"

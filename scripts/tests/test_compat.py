@@ -199,15 +199,11 @@ class TestCheck:
         assert "is breaking, so it needs version 0.2.0 or later" in problem
         assert "portolan_registry:has_readme" in problem
 
-    def test_a_breaking_change_under_an_unreleased_heading_fails(self, repo):
-        """The store has one shape, so a breaking change merges as its release."""
+    def test_a_breaking_change_can_wait_under_an_unreleased_heading(self, repo):
         repo.release()
         repo.changelog("## [0.2.0] - Unreleased", "## [0.1.0] - 2026-10-22")
         repo.edit(lambda s: link_fields(s).pop("portolan_registry:has_readme"))
-        [problem] = repo.check()
-        assert "must merge as that release" in problem
-        assert "release_contract.py" in problem
-        assert "portolan_registry:has_readme" in problem
+        assert repo.check() == []
 
     def test_a_breaking_change_merged_as_its_release_passes(self, repo):
         repo.release()

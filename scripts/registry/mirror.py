@@ -32,6 +32,7 @@ from urllib.parse import unquote, urlsplit
 
 import requests
 
+from registry.crawl import asset_sizes
 from registry.fetch import Fetcher, NotFound, resolve_url
 from registry.report import log
 
@@ -107,6 +108,9 @@ class Mirror:
         # The same for those outside the root catalog's directory. The mirror
         # does not follow their links, and document_counts counts them.
         self.outside_containers: dict[str, dict[str, Any]] = {}
+        # URL -> asset sizes, for each document that the crawl did not read.
+        # The items themselves would not fit in memory for a large catalog.
+        self.asset_sizes: dict[str, dict[str, int | None]] = {}
         # Every URL whose document is on disk.
         self.written: set[str] = set()
         # Every URL a fetch was started for, whether or not it succeeded.
@@ -187,6 +191,15 @@ class Mirror:
             linked.update(_linked(url, doc))
         checked = [url for url in linked & self.written if urlsplit(url).path.endswith(".json")]
         return len(linked), len(checked)
+
+    def complete(self) -> bool:
+        """True when every document that the catalog links was read."""
+        containers = self.containers | self.outside_containers
+        return all(
+            target in containers or target in self.asset_sizes
+            for url, doc in containers.items()
+            for target in _linked(url, doc)
+        )
 
     def add_document(self, url: str, doc: Any) -> None:
         """Write a parsed document the crawl already holds."""
@@ -312,6 +325,8 @@ def complete_mirror(
                     doc = json.loads(data)
                 except ValueError:
                     continue
+                if isinstance(doc, dict):
+                    mirror.asset_sizes[url] = asset_sizes(url, doc)
                 if _is_container(doc):
                     mirror.containers[url] = doc
                     pending[url] = doc

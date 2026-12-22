@@ -224,8 +224,16 @@ def declared_fields(extension: Mapping[str, Any]) -> tuple[set[str], set[str]]:
     return root, link
 
 
+# What a tree publishes for a null when its schema does not accept null there.
+# A breaking change can then wait on main, and `next/` shows it first.
+NULL_BEFORE = {PREFIX + "feature_count": 0}
+
+
 def project(doc: Mapping[str, Any], extension: Mapping[str, Any]) -> dict[str, Any]:
-    """Drop each registry field that the extension schema does not declare.
+    """Cut a document to the shape that the extension schema declares.
+
+    Drop each registry field that the schema does not declare, and replace
+    each null in NULL_BEFORE that it does not accept.
 
     An additive release adds fields. `next/` gains a field when it lands on
     main, but a released tree such as `v0.1/` keeps the shape of its latest
@@ -233,10 +241,20 @@ def project(doc: Mapping[str, Any], extension: Mapping[str, Any]) -> dict[str, A
     Fields outside the registry prefix are STAC fields and stay.
     """
     root_fields, link_fields = declared_fields(extension)
+    properties = extension["definitions"]["link"]["then"]["properties"]
+    fill = {
+        k: v
+        for k, v in NULL_BEFORE.items()
+        if k in properties and "null" not in properties[k]["type"]
+    }
     projected = {k: v for k, v in doc.items() if not k.startswith(PREFIX) or k in root_fields}
     projected["links"] = [
         (
-            {k: v for k, v in link.items() if not k.startswith(PREFIX) or k in link_fields}
+            {
+                k: fill[k] if v is None and k in fill else v
+                for k, v in link.items()
+                if not k.startswith(PREFIX) or k in link_fields
+            }
             if link.get("rel") == "child"
             else dict(link)
         )

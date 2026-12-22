@@ -103,6 +103,9 @@ def current_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
         for name, default in CARRIED_DEFAULTS.items():
             # A copy, so no two links share one mutable default.
             current.setdefault(name, copy.copy(default))
+        # Before `feature_count_collections`, a 0 also meant an unknown count.
+        if PREFIX + "feature_count_collections" not in current:
+            current[PREFIX + "feature_count"] = current.get(PREFIX + "feature_count") or None
         links.append(current)
     return links
 
@@ -219,14 +222,20 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # portolan_registry:collection_count.
             "portolan_registry:licenses": catalog.get("licenses") or {},
             "portolan_registry:collection_count": catalog.get("collection_count", 0),
-            "portolan_registry:feature_count": catalog.get("feature_count", 0),
-            # Null, not zero, when the crawl could measure nothing: no item was
-            # countable, or no asset declared `file:size`. A zero here would
-            # read as a catalog that holds no items or no bytes, which is a
-            # different and much stronger claim than "not measured".
+            # Null, not zero, when the crawl could measure nothing: no
+            # collection declared a row count, no item was countable, or no
+            # asset declared `file:size`. A zero here would read as a catalog
+            # that holds no features, items, or bytes, which is a different
+            # and much stronger claim than "not measured".
+            "portolan_registry:feature_count": catalog.get("feature_count"),
+            "portolan_registry:feature_count_collections": catalog.get(
+                "feature_count_collections", 0
+            ),
             "portolan_registry:item_count": catalog.get("item_count"),
             "portolan_registry:asset_count": catalog.get("asset_count", 0),
             "portolan_registry:total_size_bytes": catalog.get("total_size_bytes"),
+            # True when the sum above is known to be too low.
+            "portolan_registry:total_size_partial": catalog.get("total_size_partial", False),
             "portolan_registry:assets_without_size": catalog.get("assets_without_size"),
             # True when the counts above are a floor: a child failed to fetch,
             # or a collection has items that it neither links nor counts.

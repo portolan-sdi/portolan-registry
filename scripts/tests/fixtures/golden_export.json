@@ -71,9 +71,11 @@
       },
       "portolan_registry:collection_count": 3,
       "portolan_registry:feature_count": 1500,
+      "portolan_registry:feature_count_collections": 2,
       "portolan_registry:item_count": 5,
       "portolan_registry:asset_count": 3,
       "portolan_registry:total_size_bytes": 6144,
+      "portolan_registry:total_size_partial": true,
       "portolan_registry:assets_without_size": 1,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [

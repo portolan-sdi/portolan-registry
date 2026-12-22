@@ -11,9 +11,10 @@ from __future__ import annotations
 
 import re
 from collections import Counter
-from collections.abc import Mapping
-from dataclasses import dataclass
+from collections.abc import Iterable, Mapping
+from dataclasses import dataclass, field
 from datetime import UTC, datetime
+from itertools import chain
 from typing import Any, TypedDict
 from urllib.parse import urlsplit
 
@@ -106,6 +107,30 @@ def _instant(value: str | None) -> datetime:
     return parsed
 
 
+def _count(value: Any) -> int | None:
+    """`value` if it is a count, else None. An item can hold any JSON."""
+    is_count = isinstance(value, int) and not isinstance(value, bool) and value >= 0
+    return value if is_count else None
+
+
+def asset_sizes(url: str, doc: Mapping[str, Any]) -> dict[str, int | None]:
+    """Asset URL -> `file:size`, or None when the asset declares no size."""
+    assets = doc.get("assets")
+    sizes: dict[str, int | None] = {}
+    for asset in assets.values() if isinstance(assets, dict) else ():
+        if not isinstance(asset, dict) or not isinstance(asset.get("href"), str):
+            continue
+        href = asset["href"]
+        try:
+            href = resolve_url(url, href)
+        except ValueError:  # Not a URL, such as "//[x". The size still counts.
+            pass
+        size = _count(asset.get("file:size"))
+        if size is not None or href not in sizes:
+            sizes[href] = size
+    return sizes
+
+
 def _links_to_markdown_file(obj: Mapping[str, Any], rel: str, filename: str) -> bool:
     """True when `obj` links `filename` under `rel` as Markdown.
 
@@ -165,14 +190,18 @@ class CollectionSummary:
     temporal: list[str | None] | None = None
     license: str | None = None
     spec_version: str | None = None
-    row_count: int = 0
+    # None when the collection declares no `table:row_count`.
+    row_count: int | None = None
     asset_count: int = 0
-    size_bytes: int = 0
+    # Keyed by URL because an item often repeats an asset of its collection,
+    # and the file counts once.
+    asset_sizes: dict[str, int | None] = field(default_factory=dict)
     item_count: int = 0
-    # How many of `asset_count` declared `file:size`. A collection can publish
-    # assets and no sizes, and the registry has to tell that apart from a
-    # collection whose assets really do sum to zero bytes.
+    # How many of `asset_count` declared `file:size`.
     sized_asset_count: int = 0
+    # The collection has items and links neither them nor a child that could,
+    # so nothing reads their sizes.
+    items_unlinked: bool = False
     # The collection has items that nothing in its own document counts. It
     # links none of them, and it points at a `rel="items"` endpoint, which the
     # crawler does not page, or at an item mirror that declares no row count.
@@ -217,7 +246,10 @@ class CrawlResult(TypedDict, total=False):
     bbox: list[float] | None
     licenses: dict[str, int]
     collection_count: int
-    feature_count: int
+    # The sum over the collections that declare `table:row_count`, and how many
+    # do. The sum is None when none does.
+    feature_count: int | None
+    feature_count_collections: int
     # None when no item was countable: no collection that has items links them
     # or declares a row count. Zero means the catalog was fully enumerable and
     # holds no items.
@@ -226,6 +258,8 @@ class CrawlResult(TypedDict, total=False):
     # None when nothing in the catalog declared `file:size`. Zero would read as
     # a measurement of an empty catalog; this is the absence of a measurement.
     total_size_bytes: int | None
+    # True when the sum above is known to be too low. See settle_size.
+    total_size_partial: bool
     # How many of `asset_count` declared no `file:size`, so the sum above
     # leaves them out.
     assets_without_size: int
@@ -276,10 +310,12 @@ def _empty_result(catalog_url: str, catalog: Mapping[str, Any], now: datetime) -
         "bbox": None,
         "licenses": {},
         "collection_count": 0,
-        "feature_count": 0,
+        "feature_count": None,
+        "feature_count_collections": 0,
         "item_count": 0,
         "asset_count": 0,
-        "total_size_bytes": 0,
+        "total_size_bytes": None,
+        "total_size_partial": False,
         "assets_without_size": 0,
         "counts_partial": False,
         "fetch_failures": [],
@@ -296,6 +332,7 @@ def _empty_result(catalog_url: str, catalog: Mapping[str, Any], now: datetime) -
 
 
 def _summarize_collection(url: str, collection: Mapping[str, Any]) -> CollectionSummary:
+    assets = collection.get("assets") or {}
     summary = CollectionSummary(
         id=collection.get("id"),
         url=url,
@@ -303,32 +340,32 @@ def _summarize_collection(url: str, collection: Mapping[str, Any]) -> Collection
         bbox=collection_bbox(collection),
         license=collection.get("license"),
         spec_version=declared_version(collection),
-        row_count=collection.get("table:row_count") or 0,
+        row_count=_count(collection.get("table:row_count")),
         providers=collection.get("providers"),
         temporal=temporal_interval(collection),
+        asset_count=len(assets),
+        sized_asset_count=sum(
+            isinstance(a, dict) and _count(a.get("file:size")) is not None for a in assets.values()
+        ),
+        asset_sizes=asset_sizes(url, collection),
     )
 
-    for asset in (collection.get("assets") or {}).values():
-        summary.asset_count += 1
-        if isinstance(asset, dict) and "file:size" in asset:
-            summary.sized_asset_count += 1
-            summary.size_bytes += asset["file:size"]
-
-    # Items are counted from the links already in hand, never fetched. A
-    # catalog's items outnumber its collections by orders of magnitude, so
-    # fetching them would multiply the crawl for a number the collection has
-    # already told us.
-    has_items_endpoint = False
+    # Items are counted from the links already in hand. The crawl does not
+    # fetch them. The mirror does, and settle_size adds their sizes.
+    has_items_endpoint = has_child = False
     for link in collection.get("links") or []:
         rel = link.get("rel")
         if rel == "item":
             summary.item_count += 1
         elif rel == "items":
             has_items_endpoint = True
+        elif rel == "child":
+            has_child = True
     if summary.item_count == 0:
         has_mirror, rows = _mirrored_items(collection)
         summary.item_count = rows or 0
         summary.items_unenumerable = rows is None and (has_items_endpoint or has_mirror)
+        summary.items_unlinked = bool(rows) and not has_child
 
     return summary
 
@@ -336,9 +373,9 @@ def _summarize_collection(url: str, collection: Mapping[str, Any]) -> Collection
 def _running(total: int | None) -> int:
     """A running total, which stays an int until _settle_totals.
 
-    Only _settle_totals turns item_count or total_size_bytes into None, after
-    the last child. A None before then is a bug. It raises here, as the plain
-    `+=` did, and does not restart the count at 0.
+    Only _settle_totals turns item_count into None, after the last child. A
+    None before then is a bug. It raises here, as the plain `+=` did, and does
+    not restart the count at 0.
     """
     if total is None:
         raise TypeError("a running total is None before _settle_totals")
@@ -356,10 +393,8 @@ def _add_collection(
     summary = _summarize_collection(child_url, child)
     result["collections"].append(summary)
     result["collection_count"] += 1
-    result["feature_count"] += summary.row_count
     result["item_count"] = _running(result["item_count"]) + summary.item_count
     result["asset_count"] += summary.asset_count
-    result["total_size_bytes"] = _running(result["total_size_bytes"]) + summary.size_bytes
     if summary.items_unenumerable:
         result["counts_partial"] = True
 
@@ -392,15 +427,11 @@ def _add_subcatalog(
 ) -> None:
     result["collections"].extend(sub["collections"])
     result["collection_count"] += sub["collection_count"]
-    result["feature_count"] += sub["feature_count"]
-    # A sub-catalog has already resolved its own unmeasurable
-    # counts to None. Add what it did measure and let this level
-    # decide again, over the whole merged collection list.
+    # A sub-catalog has already resolved an unmeasurable count to
+    # None. Add what it did measure and let this level decide
+    # again, over the whole merged collection list.
     result["item_count"] = _running(result["item_count"]) + (sub["item_count"] or 0)
     result["asset_count"] += sub["asset_count"]
-    result["total_size_bytes"] = _running(result["total_size_bytes"]) + (
-        sub["total_size_bytes"] or 0
-    )
     if sub["counts_partial"]:
         result["counts_partial"] = True
     result["fetch_failures"].extend(sub["fetch_failures"])
@@ -420,6 +451,31 @@ def _add_subcatalog(
         )
 
 
+def settle_size(
+    result: CrawlResult, mirrored: Iterable[Mapping[str, int | None]], *, complete: bool
+) -> None:
+    """Sum the asset sizes of the collections and `mirrored`, each URL once.
+
+    `mirrored` holds the `asset_sizes` of each document that only the mirror
+    read, such as an item. `complete` is False when the catalog links a
+    document that nothing read. The crawl calls this without the mirror, and
+    crawl_and_validate calls it again with the mirror.
+    """
+    sizes: dict[str, int | None] = {}
+    for document in chain(mirrored, (c.asset_sizes for c in result["collections"])):
+        for url, size in document.items():
+            if size is not None or url not in sizes:
+                sizes[url] = size
+    known = [size for size in sizes.values() if size is not None]
+    result["total_size_bytes"] = sum(known) if known else None
+    result["total_size_partial"] = (
+        not complete
+        or result["counts_partial"]
+        or len(known) < len(sizes)
+        or any(c.items_unlinked for c in result["collections"])
+    )
+
+
 def _settle_totals(
     result: CrawlResult,
     bboxes: list[list[float]],
@@ -430,11 +486,13 @@ def _settle_totals(
     # collection merged up from every sub-catalog. A nested catalog therefore
     # keeps a measurement any descendant managed to make, instead of one
     # unmeasurable branch turning the whole tree null.
-    if not any(c.sized_asset_count for c in result["collections"]):
-        result["total_size_bytes"] = None
     result["assets_without_size"] = sum(
         c.asset_count - c.sized_asset_count for c in result["collections"]
     )
+    rows = [c.row_count for c in result["collections"] if c.row_count is not None]
+    result["feature_count"] = sum(rows) if rows else None
+    result["feature_count_collections"] = len(rows)
+    settle_size(result, (), complete=not result["item_count"])
     if result["item_count"] == 0 and any(c.items_unenumerable for c in result["collections"]):
         result["item_count"] = None
 

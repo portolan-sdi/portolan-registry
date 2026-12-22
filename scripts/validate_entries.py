@@ -510,7 +510,8 @@ def check_entry(
 
     log(f"  Title: {result['title']}")
     log(f"  Collections: {result['collection_count']}")
-    log(f"  Features: {result['feature_count']}")
+    features = result["feature_count"]
+    log(f"  Features: {'no table:row_count declared' if features is None else features}")
     items = result["item_count"]
     log(f"  Items: {'not countable' if items is None else items}")
     log(f"  Assets: {result['asset_count']}")
