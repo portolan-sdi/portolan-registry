@@ -440,3 +440,54 @@ def test_the_index_workflow_publishes_only_a_changed_index():
     # The deploy needs a manual trigger on the Pages workflow.
     pages = yaml.safe_load(Path(".github/workflows/pages.yml").read_text())
     assert "workflow_dispatch" in pages[True]
+
+
+def test_the_feedback_workflow_runs_trusted_code_with_a_narrow_token():
+    workflow = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())
+    assert workflow["permissions"] == {"contents": "read"}
+    job = workflow["jobs"]["evaluate"]
+    assert job["permissions"] == {
+        "contents": "read",
+        "pull-requests": "read",
+        "statuses": "write",
+    }
+    # The token can write, so the job must never check out the pull request.
+    checkout = job["steps"][0]
+    assert checkout["with"] == {
+        "ref": "${{ github.event.repository.default_branch }}",
+        "persist-credentials": False,
+    }
+    assert all("${{" not in step.get("run", "") for step in job["steps"])
+
+
+def test_the_feedback_workflow_reports_on_every_pull_request():
+    """A required status that a filter skips blocks the pull request forever."""
+    # PyYAML reads the `on` key as True.
+    triggers = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())[True]
+    assert triggers == {
+        "pull_request_target": {"types": ["opened", "reopened", "synchronize", "edited"]},
+        "issue_comment": {"types": ["created", "edited"]},
+    }
+
+
+def test_no_job_takes_the_name_of_the_feedback_status():
+    """A job reports a check run under its name, and would pass while the status waits."""
+    from check_catalog_feedback import CONTEXT
+
+    for path in Path(".github/workflows").glob("*.y*ml"):
+        for key, job in yaml.safe_load(path.read_text())["jobs"].items():
+            assert CONTEXT not in (key, job.get("name")), path.name
+
+
+def test_the_feedback_workflow_and_script_name_one_grader():
+    from check_catalog_feedback import GRADER_ID
+
+    workflow = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())
+    condition = f"github.event.comment.user.id == {GRADER_ID}"
+    assert condition in workflow["jobs"]["evaluate"]["if"]
+    # Any other comment must stay out of the pull request's group.
+    # It would cancel a waiting run and then skip its own job.
+    group = workflow["concurrency"]["group"]
+    assert f"({condition} && github.event.issue.number)" in group
+    assert "|| github.run_id" in group
+    assert workflow["concurrency"]["cancel-in-progress"] is False
