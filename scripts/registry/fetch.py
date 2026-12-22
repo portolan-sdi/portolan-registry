@@ -201,7 +201,9 @@ class HttpFetcher:
             # Streamed and closed, so the body stays unread.
             with self._session.get(url, timeout=timeout, stream=True) as resp:
                 return resp.status_code
-        except requests.RequestException:
+        # requests lets urllib3's error for a malformed host through. That
+        # error is a ValueError.
+        except (requests.RequestException, ValueError):
             return None
 
     def head(self, url: str, timeout: float = 5) -> Mapping[str, str] | None:

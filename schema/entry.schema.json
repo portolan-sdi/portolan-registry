@@ -49,7 +49,7 @@
     },
     "vcs_ref": {
       "type": "string",
-      "pattern": "^[A-Za-z0-9_][A-Za-z0-9._/+-]*$",
+      "pattern": "^[^-\\s~^:?*\\[\\\\][^\\s~^:?*\\[\\\\]*$",
       "description": "The branch or tag of the catalog's `vcs` repository that holds its source. Set this field only when the source is not on the default branch."
     },
     "vcs_path": {

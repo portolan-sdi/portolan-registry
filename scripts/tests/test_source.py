@@ -94,6 +94,16 @@ class TestRepository:
         repo({"catalog/catalog.json": catalog("a"), "catalog.publish.yaml": SENTINEL_CONFIG})
         assert check_repository(REPO, "a").status == TEMPLATE
 
+    def test_a_leftover_setup_comment_does_not_flag_a_catalog(self, repo):
+        config = "# TODO(setup): replace the values below.\nwrite_prefix: s3://real/a\n"
+        repo({"catalog/catalog.json": catalog("a"), "catalog.publish.yaml": config})
+        assert check_repository(REPO, "a").status == VERIFIED
+
+    def test_one_time_limit_covers_every_git_command(self, repo, monkeypatch):
+        repo({"catalog.json": catalog("a")})
+        monkeypatch.setattr(source, "CHECK_SECONDS", 0)
+        assert check_repository(REPO, "a").status is None
+
     def test_a_template_in_another_folder_does_not_count(self, repo):
         repo(
             {
@@ -129,6 +139,11 @@ class TestRepository:
         repo({"catalog.json": catalog("parcels")}, branch="release/1")
         assert check_repository(REPO, "parcels").status == UNMATCHED
         assert check_repository(REPO, "parcels", ref="release/1").status == VERIFIED
+
+    def test_reads_a_tag_style_branch(self, repo):
+        repo({"README.md": "docs"})
+        repo({"catalog.json": catalog("parcels")}, branch="catalog@1.2.0#a")
+        assert check_repository(REPO, "parcels", ref="catalog@1.2.0#a").status == VERIFIED
 
     def test_a_missing_branch(self, repo):
         repo({"catalog.json": catalog("parcels")})
@@ -189,7 +204,7 @@ def test_git_gets_no_credentials(monkeypatch, tmp_path):
     monkeypatch.setenv("GIT_ASKPASS", "helper")
     monkeypatch.setenv("SSH_ASKPASS", "helper")
     monkeypatch.setattr(source.subprocess, "run", run)
-    source._git(str(tmp_path), "version")
+    source._git(str(tmp_path), "version", timeout=5)
     assert not {"GIT_ASKPASS", "SSH_ASKPASS"} & seen.keys()
     assert seen["HOME"] == str(tmp_path)
     assert seen["GIT_TERMINAL_PROMPT"] == "0"
@@ -220,6 +235,11 @@ def test_the_issue_page(code, status):
 @responses.activate
 def test_an_issue_page_that_does_not_connect():
     assert check_page(f"{REPO}/issues") == Answer(None, "gave no answer")
+
+
+@pytest.mark.parametrize("host", ["github..com", "a" * 64 + ".com"])
+def test_a_malformed_host_is_no_answer(host):
+    assert check_page(f"https://{host}/o/r/issues").status is None
 
 
 def test_the_placeholder_issue_link():
@@ -273,6 +293,17 @@ class TestCheckLinks:
             f"The repository `{REPO}` is private or does not exist.",
             f"The issue tracker `{REPO}/issues` answers HTTP 404.",
         ]
+
+    def test_a_check_that_raises_is_a_warning(self, monkeypatch):
+        def boom(*args, **kw):
+            raise RuntimeError("boom")
+
+        monkeypatch.setattr(source, "check_repository", boom)
+        monkeypatch.setattr(source, "check_page", boom)
+        result = crawled()
+        assert len(check_links(result, {})) == 2
+        assert result["vcs"]["status"] is None
+        assert result["issues"]["status"] is None
 
     def test_no_links_and_no_checks(self, answers):
         assert check_links({"vcs": None, "issues": None}, {}) == []

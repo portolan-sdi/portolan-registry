@@ -19,7 +19,8 @@ import re
 # bandit B404: this module runs git without a shell.
 import subprocess  # nosec B404
 import tempfile
-from collections.abc import Mapping
+import time
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass
 from pathlib import Path, PurePosixPath
 from typing import Any
@@ -41,11 +42,13 @@ REACHABLE = "reachable"
 TEMPLATE_ID = "example-catalog"
 TEMPLATE_CONFIG = "catalog.publish.yaml"
 TEMPLATE_TODO = "TODO(setup)"
-TEMPLATE_SENTINELS = (TEMPLATE_TODO, "EXAMPLE-BUCKET", "EXAMPLE-PREFIX", "example.invalid")
+# TEMPLATE_TODO is not in this list. The template also writes it in a comment
+# of the settings file, and that comment can stay after the setup.
+TEMPLATE_SENTINELS = ("EXAMPLE-BUCKET", "EXAMPLE-PREFIX", "example.invalid")
 
-# schema/entry.schema.json holds the same pattern. The first character keeps
-# git from reading the value as an option.
-REF_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9._/+-]*")
+# The characters that git permits in a branch or tag name, less a leading
+# hyphen. schema/entry.schema.json holds the same pattern.
+REF_RE = re.compile(r"[^-\s~^:?*\[\\][^\s~^:?*\[\\]*")
 
 # git asks for a name when the host answers 401. GitHub sends the same answer
 # for a private repository and for one that does not exist.
@@ -56,7 +59,9 @@ NOT_PUBLIC = re.compile(
 )
 NO_SUCH_REF = re.compile(r"Remote branch .* not found")
 
-GIT_TIMEOUT_SECONDS = 60
+# The limit for all git commands of one check. A slow host can otherwise hold
+# the nightly for the limit of each command, once per file.
+CHECK_SECONDS = 90
 GIT_PROTOCOLS = "https:http"
 
 # Each catalog.json that the check reads costs one request. The check reads
@@ -76,7 +81,7 @@ class GitError(Exception):
     """git failed, or did not finish. The message is what it wrote."""
 
 
-def _git(home: str, *args: str) -> bytes:
+def _git(home: str, *args: str, timeout: float) -> bytes:
     """Run git with none of this machine's configuration or credentials.
 
     A maintainer's machine can hold a credential helper, a `.netrc`, or a
@@ -96,7 +101,7 @@ def _git(home: str, *args: str) -> bytes:
     try:
         # bandit B603, B607: no shell, and git comes from PATH by design.
         proc = subprocess.run(  # nosec B603 B607
-            ["git", *args], capture_output=True, env=env, timeout=GIT_TIMEOUT_SECONDS
+            ["git", *args], capture_output=True, env=env, timeout=timeout
         )
     # ValueError is an argument with a null byte, which a catalog can declare.
     except (OSError, ValueError, subprocess.TimeoutExpired) as e:
@@ -112,26 +117,29 @@ class Clone:
     def __init__(self, url: str, ref: str | None, root: Path) -> None:
         self._home = str(root)
         self._dir = str(root / "repo")
+        self._deadline = time.monotonic() + CHECK_SECONDS
         branch = [f"--branch={ref}"] if ref else []
-        _git(
-            self._home,
+        self._git(
             *("clone", "--quiet", "--depth=1", "--filter=blob:none", "--no-checkout"),
             *branch,
             *("--", url, self._dir),
         )
         self.files = self._list()
 
+    def _git(self, *args: str) -> bytes:
+        return _git(self._home, *args, timeout=max(0.0, self._deadline - time.monotonic()))
+
     def _list(self) -> frozenset[str]:
         # An empty repository clones, and has no HEAD commit to list.
         try:
-            _git(self._home, "-C", self._dir, "rev-parse", "--quiet", "--verify", "HEAD")
+            self._git("-C", self._dir, "rev-parse", "--quiet", "--verify", "HEAD")
         except GitError:
             return frozenset()
-        out = _git(self._home, "-C", self._dir, "ls-tree", "-r", "-z", "--name-only", "HEAD")
+        out = self._git("-C", self._dir, "ls-tree", "-r", "-z", "--name-only", "HEAD")
         return frozenset(name for name in out.decode(errors="replace").split("\0") if name)
 
     def read(self, path: str) -> bytes:
-        return _git(self._home, "-C", self._dir, "cat-file", "blob", f"HEAD:{path}")
+        return self._git("-C", self._dir, "cat-file", "blob", f"HEAD:{path}")
 
     def catalog(self, path: str) -> dict[str, Any] | None:
         """The JSON object at `path`, or None when the file holds anything else."""
@@ -247,6 +255,18 @@ def check_page(href: str) -> Answer:
     return Answer(None, f"gave no answer (HTTP {status})" if status else "gave no answer")
 
 
+def _ask(check: Callable[[], Answer]) -> Answer:
+    """The answer of `check`, or no answer when it raises.
+
+    The URLs come from the publishers. One malformed URL must not end a run
+    that covers every catalog.
+    """
+    try:
+        return check()
+    except Exception as e:
+        return Answer(None, f"gave no answer: {code_span(repr(e)[-300:])}")
+
+
 def _settle(link: dict[str, Any], answer: Answer, previous: object) -> None:
     """Set `status`, and keep the last one when this run got no answer.
 
@@ -286,8 +306,9 @@ def check_links(
         vcs.update({k: v for k, v in overrides.items() if isinstance(v, str) and v})
         if "path" in vcs:
             vcs["path"] = _folder(vcs["path"])
-        answer = check_repository(
-            vcs["href"], result.get("catalog_id"), ref=vcs.get("ref"), folder=vcs.get("path")
+        href, ref, folder = vcs["href"], vcs.get("ref"), vcs.get("path")
+        answer = _ask(
+            lambda: check_repository(href, result.get("catalog_id"), ref=ref, folder=folder)
         )
         _settle(vcs, answer, previous_link.get("portolan_registry:vcs"))
         if answer.status != VERIFIED:
@@ -299,7 +320,8 @@ def check_links(
 
     issues = result.get("issues")
     if issues is not None:
-        answer = check_page(issues["href"])
+        page = issues["href"]
+        answer = _ask(lambda: check_page(page))
         _settle(issues, answer, previous_link.get("portolan_registry:issues"))
         if answer.status != REACHABLE:
             warnings.append(f"The issue tracker {code_span(issues['href'])} {answer.detail}.")
