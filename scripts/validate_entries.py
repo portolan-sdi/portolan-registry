@@ -28,7 +28,7 @@ import argparse
 import json
 import re
 import traceback
-from collections.abc import Callable, Mapping
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlsplit
@@ -42,6 +42,7 @@ from registry.fetch import HttpFetcher, NotJson
 from registry.history import Deletion, deletions, entry_at, url_at
 from registry.mirror import MirrorSource
 from registry.report import log
+from registry.source import check_links
 from registry.validators import crawl_and_validate
 
 APPROVAL_HINT = (
@@ -431,8 +432,12 @@ def check_entry(
     state: dict[str, dict[str, Any]],
     source_factory: Callable[[], MirrorSource],
     published: Mapping[str, Mapping[str, Any]] | None = None,
+    warnings: list[str] | None = None,
 ) -> list[str]:
     """Validate one entry. Returns a list of error strings.
+
+    A problem with the repository or issue link goes to `warnings`, and never
+    fails the entry.
 
     `published` holds the previous export's child links by id. Left out, it
     treats every entry as new, so the validators gate it.
@@ -522,6 +527,10 @@ def check_entry(
     if result["spec_version_mixed"]:
         log("  Warning: this catalog declares more than one Portolan version")
     log(f"  Validation: {result['validation']}")
+    for warning in check_links(result, entry, (published or {}).get(path.stem)):
+        log(f"  Warning: {warning}")
+        if warnings is not None:
+            warnings.append(f"{path}: {warning}")
 
     if report.error:
         log(f"  Validators could not run: {report.error}")
@@ -553,8 +562,11 @@ def collect_errors(
     maintainer_approved: bool = False,
     export_path: Path = EXPORT_PATH,
     base_ref: str | None = None,
+    warnings: list[str] | None = None,
 ) -> list[str]:
     """Validate every changed entry. Returns error strings, and never raises.
+
+    `warnings` collects the problems that do not fail the check.
 
     A crash would leave the notifier with no report to read, and the submitter
     with a red check and no explanation. So an unexpected failure becomes an
@@ -611,6 +623,7 @@ def collect_errors(
                     state=state,
                     source_factory=HttpFetcher,
                     published=published,
+                    warnings=warnings,
                 )
             )
         return errors
@@ -619,14 +632,14 @@ def collect_errors(
         return [f"The validation run failed before it could check the entry: {e}"]
 
 
-def write_report(path: Path, errors: list[str]) -> None:
+def write_report(path: Path, errors: list[str], warnings: Sequence[str] = ()) -> None:
     """Record the outcome where the notifier can find it.
 
     The notifier picks its closing line from two flags. An error that a
     maintainer approval clears ends with APPROVAL_HINT, and no other error
     does. `needs_approval` is true when at least one error is of that kind.
     `approval_only` is true when every error is, so a push cannot clear the
-    check and an approval can.
+    check and an approval can. `warnings` never fail the check.
     """
     approvable = [e for e in errors if e.endswith(APPROVAL_HINT)]
     report = {
@@ -634,6 +647,7 @@ def write_report(path: Path, errors: list[str]) -> None:
         "needs_approval": bool(approvable),
         "approval_only": bool(errors) and len(approvable) == len(errors),
         "errors": errors,
+        "warnings": list(warnings),
     }
     path.write_text(json.dumps(report, indent=2) + "\n")
 
@@ -673,6 +687,7 @@ def main(argv: list[str] | None = None) -> int:
     )
     args = parser.parse_args(argv)
 
+    warnings: list[str] = []
     errors = collect_errors(
         changed_file=Path(args.changed_file),
         catalog_dir=Path(args.catalog_dir),
@@ -680,10 +695,11 @@ def main(argv: list[str] | None = None) -> int:
         maintainer_approved=args.maintainer_approved,
         export_path=Path(args.export),
         base_ref=args.base_ref,
+        warnings=warnings,
     )
 
     if args.report:
-        write_report(Path(args.report), errors)
+        write_report(Path(args.report), errors, warnings)
 
     if errors:
         log("\n=== ERRORS ===")

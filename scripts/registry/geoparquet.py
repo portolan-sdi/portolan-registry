@@ -41,6 +41,15 @@ FIELD_TYPES: dict[str, pa.DataType] = {
     PREFIX + "logo": pa.struct(
         [("href", pa.string()), ("type", pa.string()), ("title", pa.string())]
     ),
+    PREFIX + "vcs": pa.struct(
+        [
+            ("href", pa.string()),
+            ("ref", pa.string()),
+            ("path", pa.string()),
+            ("status", pa.string()),
+        ]
+    ),
+    PREFIX + "issues": pa.struct([("href", pa.string()), ("status", pa.string())]),
     PREFIX + "updated": pa.string(),
     PREFIX + "first_registered": pa.string(),
     PREFIX + "kind": pa.string(),

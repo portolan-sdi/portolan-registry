@@ -20,7 +20,7 @@ import validate_entries
 from conftest import FakeFetcher
 from test_validators import TOOLS
 
-from registry import contacts, validators
+from registry import contacts, source, validators
 from registry.fetch import HttpFetcher
 from registry.validators import Finding, ValidatorError
 
@@ -335,6 +335,7 @@ class TestReport:
             "needs_approval": False,
             "approval_only": False,
             "errors": [],
+            "warnings": [],
         }
 
     def test_errors_are_recorded_verbatim(self, tmp_path):
@@ -365,6 +366,7 @@ class TestReport:
             "needs_approval": False,
             "approval_only": False,
             "errors": [],
+            "warnings": [],
         }
 
     def test_main_reports_a_failing_entry_and_exits_nonzero(self, tmp_path):
@@ -1065,3 +1067,27 @@ class TestRegistryIds:
         ]
         assert validate_entries.main(args) == 0
         assert validate_entries.main([*args, "--base-ref", "main"]) == 1
+
+
+def test_a_private_repository_warns_and_does_not_fail(tmp_path, tree, monkeypatch):
+    """Issue #361. soft-commodity-infrastructure links a private repository."""
+    tree.docs[ROOT]["links"].append({"rel": "vcs", "href": "https://github.com/o/r"})
+    monkeypatch.setattr(
+        source,
+        "check_repository",
+        lambda *a, **k: source.Answer("unreachable", "is private or does not exist"),
+    )
+    monkeypatch.setattr(validate_entries, "HttpFetcher", lambda: tree)
+    path = entry_file(tmp_path, "cat.yaml", ENTRY)
+    changed = tmp_path / "changed.txt"
+    changed.write_text(f"{path}\n")
+    report = tmp_path / "report.json"
+    code = validate_entries.main(
+        ["--changed-file", str(changed), "--catalog-dir", str(tmp_path), "--report", str(report)]
+    )
+    assert code == 0
+    written = json.loads(report.read_text())
+    assert written["ok"] is True
+    assert written["warnings"] == [
+        f"{path}: The repository `https://github.com/o/r` is private or does not exist."
+    ]
