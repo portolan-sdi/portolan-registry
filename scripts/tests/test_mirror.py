@@ -50,11 +50,32 @@ class TestPathFor:
             "https://ex.org/a/b/../../../etc/passwd",
             "https://ex.org/a/b",
             "https://ex.org/a/bb/x.json",
+            "https://ex.org/a/b/%2e%2e/%2e%2e/%2e%2e/etc/passwd",
+            "https://ex.org/a/b/..%2f..%2f..%2fetc%2fpasswd",
+            "https://ex.org/a/b/x%00.json",
         ],
     )
     def test_a_url_outside_the_tree_has_no_path(self, tmp_path, url):
         mirror = Mirror("https://ex.org/a/b/catalog.json", tmp_path)
         assert mirror.path_for(url) is None
+
+    @pytest.mark.parametrize("name", ["S%C3%B2l", "S%c3%b2l", "Sòl"])
+    def test_an_encoded_url_maps_to_the_decoded_path(self, tmp_path, name):
+        """rashid decodes an href before it looks for the file."""
+        mirror = Mirror(ROOT, tmp_path)
+        assert mirror.path_for(f"https://ex.org/{name}/collection.json") == (
+            tmp_path / "Sòl" / "collection.json"
+        )
+
+    @pytest.mark.parametrize("root_dir", ["S%C3%B2l", "Sòl"])
+    @pytest.mark.parametrize("child_dir", ["S%C3%B2l", "Sòl"])
+    def test_the_root_url_and_a_child_can_differ_in_encoding(self, tmp_path, root_dir, child_dir):
+        mirror = Mirror(f"https://ex.org/{root_dir}/catalog.json", tmp_path)
+        assert mirror.path_for(f"https://ex.org/{child_dir}/x.json") == tmp_path / "x.json"
+
+    def test_decodes_once(self, tmp_path):
+        mirror = Mirror(ROOT, tmp_path)
+        assert mirror.path_for("https://ex.org/a%2520b.json") == tmp_path / "a%20b.json"
 
 
 class TestMirroringFetcher:
