@@ -118,8 +118,9 @@ The index covers registered catalogs only, so a search with no result doesn't pr
 
 - **Data repositories**: Zenodo, Figshare, Dataverse, Dryad, and Hugging Face.
 - **Cloud data programs**: the Registry of Open Data on AWS, Google Earth Engine, and Microsoft Planetary Computer.
-- **Source Cooperative**: `data.source.coop` products that aren't registered catalogs.
-- **Any other host** that `coverage.hosts` doesn't list, and unregistered data on a host that it does list.
+- **Any other host** that `coverage.hosts` doesn't list.
+
+It also doesn't cover unregistered data on a host that it does list, such as other Source Cooperative products.
 
 The layout is experimental, and the compatibility rules in the next section don't apply to it. Read the catalog JSON when the file is missing.
 
