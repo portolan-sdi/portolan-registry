@@ -55,7 +55,7 @@ jobs:
       - name: Setup uv
         uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
 
-      # The build runs stac-node-validator on each catalogs.json it writes.
+      # The build runs stac-node-validator on each STAC catalog it writes.
       - name: Setup Node.js
         uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:

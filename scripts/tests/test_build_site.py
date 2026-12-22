@@ -16,12 +16,13 @@ from pathlib import Path
 import build_site
 import pyarrow as pa
 import pyarrow.parquet as pq
+import pystac
 import pytest
 import release_contract
 from build_site import BuildError, Tree
 from jsonschema import Draft7Validator
 
-from registry import catalog_index, geoparquet, validators
+from registry import catalog_index, geoparquet, guides, validators
 from registry.contract import SITE_URL
 from registry.export import PREFIX
 
@@ -416,12 +417,128 @@ class TestCatalogIndex:
         assert "the site has no catalog index" in capsys.readouterr().err
 
 
+class SiteIO(pystac.StacIO):
+    """Serve the built site from disk and a stub for each registered catalog."""
+
+    def __init__(self, out):
+        super().__init__()
+        self.out = out
+
+    def read_text(self, source, *_args, **_kwargs):
+        href = os.fspath(source)
+        if href.startswith(f"{SITE_URL}/"):
+            return (self.out / href.removeprefix(f"{SITE_URL}/")).read_text()
+        stub = pystac.Catalog(id=href, description="A registered catalog.")
+        return json.dumps(stub.to_dict(include_self_link=False))
+
+    def write_text(self, *_args, **_kwargs):
+        raise AssertionError("the test only reads")
+
+
+@pytest.mark.parametrize("tree", ["next", "v0.1"])
+class TestEntryPoint:
+    @pytest.fixture
+    def out(self, root):
+        release(root)
+        write_catalog_index(root)
+        return build(root)[0]
+
+    def test_pystac_reaches_every_registered_catalog(self, root, out, tree):
+        url = f"{SITE_URL}/{tree}/catalog.json"
+        registry = pystac.Catalog.from_file(url, stac_io=SiteIO(out))
+        assert registry.get_self_href() == url
+        assert registry.get_root() is registry
+        hrefs = {
+            link["href"]
+            for link in read(root / "exports" / "catalogs.json")["links"]
+            if link["rel"] == "child"
+        }
+        assert {child.get_self_href() for child in registry.get_children()} == hrefs
+
+    def test_pystac_finds_the_index_and_the_guides(self, out, tree):
+        registry = pystac.Catalog.from_file(f"{SITE_URL}/{tree}/catalog.json", stac_io=SiteIO(out))
+        for rel, media_type, name in (
+            ("data", "application/vnd.apache.parquet", "collections.parquet"),
+            ("describedby", "text/markdown", "README.md"),
+            ("agents", "text/markdown", "AGENTS.md"),
+        ):
+            (link,) = registry.get_links(rel, media_type)
+            assert link.get_absolute_href() == f"{SITE_URL}/{tree}/{name}"
+            assert (out / tree / name).is_file()
+
+    def test_catalogs_json_keeps_its_own_address(self, out, tree):
+        old = read(out / tree / "catalogs.json")
+        new = read(out / tree / "catalog.json")
+        assert {link["href"] for link in old["links"] if link["rel"] in ("root", "self")} == {
+            f"{SITE_URL}/{tree}/catalogs.json"
+        }
+        children = [[link for link in doc["links"] if link["rel"] == "child"] for doc in (old, new)]
+        assert children[0] == children[1]
+
+    def test_every_site_url_in_the_guides_resolves(self, out, tree):
+        for name in ("README.md", "AGENTS.md"):
+            urls = re.findall(rf"{re.escape(SITE_URL)}/[\w./-]+", (out / tree / name).read_text())
+            assert urls
+            assert [u for u in urls if not (out / u.removeprefix(f"{SITE_URL}/")).is_file()] == []
+
+    def test_the_example_in_the_agent_guide_runs(self, out, tree, monkeypatch):
+        monkeypatch.setattr(pystac.StacIO, "_default_io", lambda: SiteIO(out))
+        (code,) = re.findall(r"```python\n(.*?)```", (out / tree / "AGENTS.md").read_text(), re.S)
+        scope = {}
+        exec(code, scope)
+        assert isinstance(scope["catalog"], pystac.Catalog)
+        assert scope["catalog"] is not scope["registry"]
+
+    def test_the_guides_list_every_file_of_the_tree(self, out, tree):
+        present = {
+            str(path.relative_to(out / tree))
+            for path in (out / tree).rglob("*")
+            if path.is_file() and path.parent.name != "schemas"
+        }
+        # The index stands for the coverage file of each catalog.
+        present = {p for p in present if not p.startswith("coverage/")} | {"coverage/index.json"}
+        listed = re.findall(r"^- \[`(.+?)`\]", (out / tree / "README.md").read_text(), re.M)
+        assert set(listed) == present
+        repo_readme = (REPO / "README.md").read_text()
+        assert [name for name in present if f"`{name}`" not in repo_readme] == []
+
+
+def test_the_build_refuses_a_guide_that_names_an_unknown_field(root, monkeypatch):
+    monkeypatch.setattr(guides, "_AGENTS", guides._AGENTS + "`portolan_registry:renamed`")
+    with pytest.raises(BuildError, match="next/AGENTS.md: no field portolan_registry:renamed"):
+        build(root)
+
+
+def test_the_build_refuses_a_status_that_the_guides_do_not_explain(root):
+    path = root / "schema" / "extension.json"
+    schema = read(path)
+    schema["definitions"]["link"]["then"]["properties"][PREFIX + "status"]["enum"].append("paused")
+    path.write_text(json.dumps(schema))
+    with pytest.raises(BuildError, match="next: the guides and the schema differ on status paused"):
+        build(root)
+
+
+def test_the_build_refuses_a_guide_that_names_a_missing_file(root, monkeypatch):
+    monkeypatch.setitem(guides.TREE_FILES, "gone.json", "A file that the build does not write.")
+    with pytest.raises(BuildError, match="next/README.md: no file gone.json"):
+        build(root)
+
+
+def test_the_guides_leave_out_a_missing_index(root):
+    out, _ = build(root)
+    for name in ("README.md", "AGENTS.md"):
+        assert "collections.parquet" not in (out / "next" / name).read_text()
+
+
 class TestIndex:
     def test_every_local_link_resolves(self, root):
         release(root)
         out, _ = build(root)
         links = local_links((out / "index.html").read_text())
         assert "style.css" in links and "_brand-vars.css" in links
+        for tree in ("next", "v0.1"):
+            for name in ("catalog.json", "README.md", "AGENTS.md"):
+                assert f"{tree}/{name}" in links
         assert [link for link in links if not (out / link).is_file()] == []
 
     def test_shows_the_count_and_the_store_date(self, root):

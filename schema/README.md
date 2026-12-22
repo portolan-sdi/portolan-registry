@@ -4,7 +4,7 @@ This directory contains four JSON Schemas. The registry contract consists of `ex
 
 | Schema | What it validates | Who uses it | Version |
 |---|---|---|---|
-| [`extension.json`](./extension.json) | The published `catalogs.json`, as an open SpatioTemporal Asset Catalog (STAC) extension. | Tool authors | Contract |
+| [`extension.json`](./extension.json) | The published `catalog.json` and `catalogs.json`, as an open SpatioTemporal Asset Catalog (STAC) extension. | Tool authors | Contract |
 | [`coverage.json`](./coverage.json) | The published coverage files. | Tool authors | Contract |
 | [`entry.schema.json`](./entry.schema.json) | The submission files in `catalogs/`. | Submitters and CI | None |
 | [`export.schema.json`](./export.schema.json) | The registry data in `exports/catalogs.json`, stored in Git. | CI | None |
@@ -46,7 +46,7 @@ The site publishes data for the newest release line and `next/`, along with ever
 
 | Path | Contents |
 |---|---|
-| `vX.Y/` or `vX/` | Data for the newest release line. `catalogs.json` and `catalogs.parquet` have the fields of the line's newest release. |
+| `vX.Y/` or `vX/` | Data for the newest release line. `catalog.json`, `catalogs.json`, and `catalogs.parquet` have the fields of the line's newest release. |
 | `next/` | Data in the format defined by the working schemas on `main`, with no stability promise. |
 | `schemas/v0.1.0/` and later | The schemas for each release, with one directory for each version. A released schema never changes. |
 
