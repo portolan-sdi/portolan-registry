@@ -6,6 +6,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from validate_entries import RERUN_STEP, Actor, EntryError, write_report
 
 UPSTREAM_REPOSITORY_GUARD = "github.repository == 'portolan-sdi/portolan-registry'"
 SYNCED_FROM_OPS = re.compile(r"synced from portolan-sdi/portolan-ops", re.IGNORECASE)
@@ -319,25 +320,21 @@ def _comment(tmp_path, report, conclusion="failure"):
 
 
 def test_the_failure_comment_gives_each_error_its_next_step(tmp_path):
+    # The real report, so the gate and the notifier cannot drift apart.
+    fix = "Fix the catalog."
     errors = [
-        {
-            "message": "a.yaml: rashid R-1 (1 finding): text\n  - `an example`",
-            "actor": "Catalog publisher",
-            "next_step": "Fix the catalog.",
-        },
-        {
-            "message": "a.yaml: rashid exited 2: usage\nbad option $(id)",
-            "actor": "Anyone",
-            "next_step": "Run it again.",
-        },
+        EntryError("a.yaml: rashid R-1 (1 finding): text\n  - `an example`", Actor.PUBLISHER, fix),
+        EntryError("a.yaml: Gone.", Actor.MAINTAINER, "Approve $(id)."),
+        EntryError("a.yaml: rashid R-2: usage\nbad option $(id)", Actor.PUBLISHER, fix),
     ]
-    report = json.dumps({"ok": False, "errors": errors, "warnings": ["a.yaml: private"]})
-    assert _comment(tmp_path, report) == (
+    write_report(tmp_path / "real.json", errors, ["a.yaml: private"])
+    assert _comment(tmp_path, (tmp_path / "real.json").read_text()) == (
         "## Catalog validation failed\n\n"
-        "- a.yaml: rashid R-1 (1 finding): text\n  - `an example`\n\n"
-        "  **Catalog publisher:** Fix the catalog.\n\n"
-        "- a.yaml: rashid exited 2: usage\n  bad option $(id)\n\n"
-        "  **Anyone:** Run it again.\n\n\n"
+        f"**Catalog publisher:** {fix} {RERUN_STEP}\n\n"
+        "- a.yaml: rashid R-1 (1 finding): text\n  - `an example`\n"
+        "- a.yaml: rashid R-2: usage\n  bad option $(id)\n\n"
+        "**Maintainer:** Approve $(id).\n\n"
+        "- a.yaml: Gone.\n\n\n"
         "### Warnings\n\n- a.yaml: private\n\n"
         "Warnings do not block this pull request.\n\n"
         "[Full log](https://example.org/run)\n"

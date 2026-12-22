@@ -64,12 +64,14 @@ jobs:
             echo "## Catalog validation failed" > comment.md
             echo >> comment.md
             # validate_entries.py writes who acts and the next step for each
-            # error. A report from an older run holds plain strings. The gsub
-            # indents each line of an error, so the line stays in its list item.
-            jq -r '.errors[]
-              | if type == "string" then .
-                else "\(.message)\n\n**\(.actor):** \(.next_step)\n" end
-              | "- " + gsub("\n(?=\\S)"; "\n  ")' outcome/report.json > errors.md || true
+            # error. Errors that share a next step share one heading. A report
+            # from an older run holds plain strings. The gsub indents each line
+            # of an error, so the line stays in its list item.
+            jq -r 'def item: "- " + gsub("\n(?=\\S)"; "\n  ");
+              if any(.errors[]; type == "string") then .errors[] | item
+              else .errors | group_by([.actor, .next_step])[]
+                | "**\(.[0].actor):** \(.[0].next_step)\n", (.[].message | item), ""
+              end' outcome/report.json > errors.md || true
             if [ ! -s errors.md ]; then
               echo "- The run ended before it recorded a reason." > errors.md
             fi
