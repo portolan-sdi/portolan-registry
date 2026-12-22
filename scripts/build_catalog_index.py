@@ -9,10 +9,12 @@ The script reads the catalog and collection documents of each registered
 catalog and writes one GeoParquet file, `exports/collections.parquet`. See
 `registry.catalog_index` for the layout.
 
-The script leaves the file untouched when the rows match the previous file,
-so a caller can compare the file before and after the run. The script skips
-a catalog with the status `removed`. A catalog that does not answer keeps
-the rows of the previous file.
+Each row holds the time of the last build that read its document. So the
+script writes the file when it reads one document or more. It leaves the file
+untouched when no catalog answers, so a caller can compare the file before
+and after the run. The script skips a catalog with the status `removed`. A
+catalog that does not answer keeps the rows of the previous file, with their
+times.
 
 With `--summary`, the script adds a report in Markdown to that file. With
 `--annotate`, it prints a GitHub Actions warning for each catalog with a
@@ -57,9 +59,13 @@ BUILD_SECONDS = 15 * 60
 
 
 def walk_entry(
-    path: Path, fetcher_factory: Callable[[], Fetcher], deadline: float | None = None
+    path: Path,
+    fetcher_factory: Callable[[], Fetcher],
+    deadline: float | None = None,
+    *,
+    crawled: datetime,
 ) -> Outcome:
-    """Walk the catalog of one entry file.
+    """Walk the catalog of one entry file. `crawled` is the start of the build.
 
     The outcome has no walk when the entry file is unreadable, when the root
     does not answer, or when the index cannot hold the rows.
@@ -69,7 +75,7 @@ def walk_entry(
         if not url:
             log(f"  {path.stem}: skipping, the entry has no URL")
             return Outcome(path.stem, problem="The entry has no URL.", skipped=True)
-        walk = walk_catalog(path.stem, url, fetcher_factory, deadline=deadline)
+        walk = walk_catalog(path.stem, url, fetcher_factory, crawled=crawled, deadline=deadline)
         check_rows(walk.rows)
     except Exception as e:
         log(f"  {path.stem}: FAILED: {e}")
@@ -128,9 +134,14 @@ def main(
     ]
 
     log(f"=== Reading {len(paths)} catalog(s) ===")
+    crawled = datetime.now(UTC)
     deadline = time.monotonic() + BUILD_SECONDS
     with ThreadPoolExecutor(max_workers=MAX_WORKERS) as pool:
-        outcomes = list(pool.map(lambda path: walk_entry(path, fetcher_factory, deadline), paths))
+        outcomes = list(
+            pool.map(
+                lambda path: walk_entry(path, fetcher_factory, deadline, crawled=crawled), paths
+            )
+        )
 
     rows: list[Row] = []
     for outcome in outcomes:

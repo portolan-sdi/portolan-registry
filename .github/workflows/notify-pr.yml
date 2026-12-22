@@ -83,14 +83,26 @@ jobs:
                 >> comment.md
             fi
           fi
+          # A warning never fails the check. It names a problem with the
+          # repository or issue link of the catalog.
+          if jq -e '(.warnings // []) | length > 0' outcome/report.json > /dev/null 2>&1; then
+            {
+              echo
+              echo "### Warnings"
+              echo
+              jq -r '.warnings[] | "- " + .' outcome/report.json
+              echo
+              echo "Warnings do not block this pull request."
+            } >> comment.md
+          fi
           echo >> comment.md
           echo "[Full log]($RUN_URL)" >> comment.md
           cat comment.md
 
       # One comment per pull request, rewritten on each push. `--edit-last`
       # fails when there is nothing to edit, which is the whole story on a
-      # first run: create it on failure, and stay silent on a success that
-      # never had a failure to retract.
+      # first run: create it on failure or for a warning, and stay silent on a
+      # success that has neither a warning nor a failure to retract.
       - name: Post the comment
         if: steps.pr.outputs.number != ''
         env:
@@ -106,7 +118,7 @@ jobs:
           if post --edit-last; then
             exit 0
           fi
-          if [ "$CONCLUSION" = "success" ]; then
+          if [ "$CONCLUSION" = "success" ] && ! grep -q '^### Warnings$' comment.md; then
             echo "Nothing to retract on this pull request"
             exit 0
           fi

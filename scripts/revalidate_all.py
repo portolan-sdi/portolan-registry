@@ -49,7 +49,7 @@ from registry.export import (
     write_export,
 )
 from registry.fetch import HttpFetcher
-from registry.history import first_registered
+from registry.history import first_registered, last_changed
 from registry.notify import (
     DIGEST_WEEKDAY,
     FailingCatalog,
@@ -57,7 +57,8 @@ from registry.notify import (
     send_validation_failure_notification,
 )
 from registry.report import log
-from registry.status import passes, update_status
+from registry.source import check_and_log
+from registry.status import parse_timestamp, passes, update_status
 from registry.validators import (
     ValidationReport,
     crawl_and_validate,
@@ -65,6 +66,25 @@ from registry.validators import (
     settle_stac_invalid_since,
     settle_stac_valid,
 )
+
+
+def still_removed(path: Path, current_state: dict[str, Any]) -> bool:
+    """Return whether the run skips the catalog of the entry at `path`.
+
+    A removed catalog stays removed until it is re-submitted: a pull request
+    changes its entry file after its last check. The last check of a removed
+    catalog is the run that removed it, because later runs skip it. If Git or
+    the state has no date, the run skips the catalog.
+    """
+    if current_state.get("status") != "removed":
+        return False
+    changed = parse_timestamp(last_changed(path))
+    checked = parse_timestamp(current_state.get("last_validated"))
+    if changed is not None and checked is not None and changed > checked:
+        log("  Re-checking: the entry changed after the catalog was removed")
+        return False
+    log("  Skipping: Already removed")
+    return True
 
 
 def validation_failure(report: ValidationReport) -> str:
@@ -136,10 +156,7 @@ def main(argv: list[str] | None = None) -> int:
             },
         )
 
-        # A removed catalog stays removed until it is re-submitted, which
-        # publish handles.
-        if current_state.get("status") == "removed":
-            log("  Skipping: Already removed")
+        if still_removed(path, current_state):
             continue
 
         previous_status = current_state.get("status", "valid")
@@ -184,6 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                     ),
                 )
             )
+        check_and_log(result, entry, previous_links.get(catalog_id))
         result["id"] = catalog_id
         # A shallow clone cannot see the add commit. Keep the date already
         # published rather than moving the catalog's registration to today.
@@ -279,6 +297,9 @@ def main(argv: list[str] | None = None) -> int:
                 "portolan_registry:producers": [],
                 "portolan_registry:processors": [],
                 "portolan_registry:host": None,
+                # Never crawled, so no root link was read.
+                "portolan_registry:vcs": None,
+                "portolan_registry:issues": None,
             }
         link["portolan_registry:status"] = catalog_state.get("status", "removed")
         link["portolan_registry:last_validated"] = catalog_state.get("last_validated")

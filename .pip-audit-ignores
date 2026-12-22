@@ -9,3 +9,7 @@
 #
 # Entries expire: past the date, the vulnerability fails CI again.
 # Never ignore without an expiry and a reason.
+PYSEC-2026-4403  2027-01-10  orjson: no fixed release (3.13.0 is latest); re-check when orjson ships a fix
+PYSEC-2026-4404  2027-01-10  orjson: no fixed release (3.13.0 is latest); re-check when orjson ships a fix
+PYSEC-2026-4405  2027-01-10  orjson: no fixed release (3.13.0 is latest); re-check when orjson ships a fix
+PYSEC-2026-4406  2027-01-10  orjson: no fixed release (3.13.0 is latest); re-check when orjson ships a fix

@@ -4,7 +4,7 @@ This directory contains four JSON Schemas. The registry contract consists of `ex
 
 | Schema | What it validates | Who uses it | Version |
 |---|---|---|---|
-| [`extension.json`](./extension.json) | The published `catalogs.json`, as an open SpatioTemporal Asset Catalog (STAC) extension. | Tool authors | Contract |
+| [`extension.json`](./extension.json) | The published `catalog.json` and `catalogs.json`, as an open SpatioTemporal Asset Catalog (STAC) extension. | Tool authors | Contract |
 | [`coverage.json`](./coverage.json) | The published coverage files. | Tool authors | Contract |
 | [`entry.schema.json`](./entry.schema.json) | The submission files in `catalogs/`. | Submitters and CI | None |
 | [`export.schema.json`](./export.schema.json) | The registry data in `exports/catalogs.json`, stored in Git. | CI | None |
@@ -46,7 +46,7 @@ The site publishes data for the newest release line and `next/`, along with ever
 
 | Path | Contents |
 |---|---|
-| `vX.Y/` or `vX/` | Data for the newest release line. `catalogs.json` and `catalogs.parquet` have the fields of the line's newest release. |
+| `vX.Y/` or `vX/` | Data for the newest release line. `catalog.json`, `catalogs.json`, and `catalogs.parquet` have the fields of the line's newest release. |
 | `next/` | Data in the format defined by the working schemas on `main`, with no stability promise. |
 | `schemas/v0.1.0/` and later | The schemas for each release, with one directory for each version. A released schema never changes. |
 
@@ -58,7 +58,7 @@ To validate a published file, use the schema URL that the file declares. A tool 
 
 ## Checks on pull requests
 
-Each pull request must pass these contract checks:
+The `Registry Checks` job runs these contract checks on each pull request:
 
 - `Contract Version` runs [`scripts/contract_compat.py`](../scripts/contract_compat.py) to compare the working schemas with the newest release. It fails if the change requires a larger version increase than the version in the top changelog heading allows. It also fails if a breaking change has an `Unreleased` heading or if a released schema changes.
 - `Build Site` runs [`scripts/build_site.py`](../scripts/build_site.py) to build each data directory and validate each file against that directory's schemas. It uploads the site as the run's `registry-site` artifact.
@@ -90,7 +90,7 @@ For a breaking change, release the version in the same pull request. The stored 
 
 3. Commit `schemas/vX.Y.Z/` and `schema/CHANGELOG.md`, then open a pull request.
 4. If the release is breaking, include the schema change, crawler change, and new export in the same pull request.
-5. If the release is breaking, download the `registry-site` artifact from the `Build Site` run so tool authors can test the new line.
+5. If the release is breaking, download the `registry-site` artifact from the `Registry Checks` job so tool authors can test the new line.
 6. If the release is breaking, announce it in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) before you merge.
 7. Merge the pull request. The `Publish Registry Site` workflow deploys the new data directory. The `Tag Contract Release` workflow tags the commit as `export-vX.Y.Z`.
 8. Open `https://registry.portolan-sdi.org/` and check that the page lists the new line.

@@ -15,9 +15,11 @@ dev = [
     "bandit>=1.9.4",
     "deptry>=0.25.1",
     "diff-cover>=10.6.0",
+    "hypothesis>=6.170.26",
     "import-linter>=2.15",
     "mypy>=2.4.0",
     "pip-audit>=2.10.1",
+    "pystac>=1.16",
     "pytest>=8",
     "pytest-cov>=7.1.0",
     "pytest-xdist>=3.8.0",
@@ -35,7 +37,7 @@ dev = [
 # rather than turn existing entries red overnight. Kept out of `dev` because it
 # pulls in rasterio and pyarrow. Install with `--group validators`.
 validators = [
-    "rashid==0.4.0",
+    "rashid==0.5.2",
 ]
 # What scripts/build_site.py needs to build and check the Pages site: the
 # GeoParquet writer and the JSON Schema check of each published file.

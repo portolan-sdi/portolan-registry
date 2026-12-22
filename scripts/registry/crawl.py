@@ -19,6 +19,7 @@ from urllib.parse import urlsplit
 
 from registry.bbox import collection_bbox, union_bboxes
 from registry.fetch import Fetcher, resolve_url
+from registry.links import declared_issues, declared_vcs
 from registry.logo import catalog_logo
 from registry.provenance import catalog_kind, collection_kind, parties
 from registry.report import log
@@ -188,6 +189,11 @@ class CrawlResult(TypedDict, total=False):
     host: dict[str, str] | None
     keywords: list[Any] | None
     logo: dict[str, str] | None
+    # The id that the root itself declares. `id` holds the registry ID.
+    catalog_id: str | None
+    # The root's own `vcs` and `issues` links. registry.source sets `status`.
+    vcs: dict[str, Any] | None
+    issues: dict[str, Any] | None
     bbox: list[float] | None
     licenses: dict[str, int]
     collection_count: int
@@ -241,6 +247,9 @@ def _empty_result(catalog_url: str, catalog: Mapping[str, Any], now: datetime) -
         # Filled in by crawl_catalog, which has the fetcher needed to check the
         # image is really there.
         "logo": None,
+        "catalog_id": catalog.get("id"),
+        "vcs": declared_vcs(catalog),
+        "issues": declared_issues(catalog),
         "bbox": None,
         "licenses": {},
         "collection_count": 0,

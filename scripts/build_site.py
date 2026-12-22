@@ -11,9 +11,16 @@ working schemas, and the tree of the newest release line, such as `v0.1/` or
 fails, so the Pages workflow never deploys a tree that breaks its own
 contract.
 
+Each tree holds the registry twice. `catalog.json` is the entry point for STAC
+clients, and `catalogs.json` stays for the tools that already read it.
+
 Each tree also gets the catalog index, `collections.parquet`, when the file
 is at `exports/collections.parquet`. scripts/build_catalog_index.py writes
-that file, and the workflows fetch the published copy before the build.
+that file, and the workflows fetch the published copy before the build. The
+file `collections.meta.json` next to it holds its date, checksum, and coverage.
+
+The landing page charts the registry's growth from the Git history, so the
+build needs a full clone. The charts and their CSV go under `growth/`.
 """
 
 from __future__ import annotations
@@ -21,17 +28,26 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import shutil
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
-from datetime import datetime
+from datetime import date, datetime
 from pathlib import Path
 from typing import Any
 
 import pyarrow.parquet as pq
 from jsonschema import Draft7Validator
 
-from registry.catalog_index import INDEX_NAME, INDEX_PATH, data_link, read_index
+from registry import charts, growth
+from registry.catalog_index import (
+    INDEX_NAME,
+    INDEX_PATH,
+    SIDECAR_NAME,
+    data_link,
+    read_index,
+    sidecar,
+)
 from registry.contract import (
     COVERAGE,
     EXTENSION,
@@ -42,6 +58,7 @@ from registry.contract import (
     Version,
     child_links,
     declared_fields,
+    entry_point,
     format_version,
     line_name,
     line_of,
@@ -56,6 +73,7 @@ from registry.contract import (
 from registry.coverage import COVERAGE_PATH
 from registry.export import EXPORT_PATH
 from registry.geoparquet import FIELD_TYPES, build_table, write_table
+from registry.guides import INDEX_FILES, STATUS, STATUSES, TREE_FILES, problems, render_guides
 from registry.report import log
 from registry.validators import ValidatorError, run_stac_node_validator
 
@@ -87,6 +105,7 @@ INDEX_HTML = """<!doctype html>
 <link rel="stylesheet" href="{fonts_url}">
 <link rel="stylesheet" href="_brand-vars.css">
 <link rel="stylesheet" href="style.css">
+<script src="growth.js" defer></script>
 </head>
 <body>
 <div class="page">
@@ -103,7 +122,7 @@ To explore the registry, <a href="https://www.portolan-sdi.org/registry">browse 
 <div><dt>Catalogs</dt><dd>{count}</dd></div>
 <div><dt>Last updated</dt><dd><time datetime="{generated}">{updated}</time></dd></div>
 </dl>
-<h2>Registry data</h2>
+{growth}<h2>Registry data</h2>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Path</th><th>Schema version</th><th>Files</th></tr></thead>
@@ -136,7 +155,21 @@ For release history, see the
 </html>
 """
 
-TREE_FILES = ("catalogs.json", "catalogs.parquet", "coverage/index.json")
+GROWTH_DIR = "growth"
+
+# The brand variables that color the charts, from the synced _brand-vars.css.
+BRAND_VARS = {
+    "line": "--palette-primary",
+    "ink": "--palette-ink",
+    "surface": "--palette-surface",
+    "rule": "--palette-rule-soft",
+}
+
+DOWNLOAD_ICON = (
+    '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 14 14" fill="none" '
+    'stroke="currentColor" stroke-width="1.5" stroke-linecap="square">'
+    '<path d="M7 1.5v7M3.75 5.5 7 8.75l3.25-3.25M2 12.25h10"/></svg>'
+)
 
 NO_RELEASE_NOTE = (
     '<p class="note">The registry has not published a release yet. '
@@ -198,11 +231,11 @@ def build_tree(
     out: Path,
     root: Path,
     catalog_index: Path | None = None,
-) -> Path:
+) -> list[Path]:
     """Write one tree and check it against its own schemas.
 
     `catalog_index` is the file to publish in the tree, or None for a tree
-    without one. Returns the path of its catalogs.json.
+    without one. Returns the paths of its STAC catalogs.
     """
     extension = load_schema(EXTENSION, tree.version, root=root)
     coverage_schema = load_schema(COVERAGE, tree.version, root=root)
@@ -218,8 +251,21 @@ def build_tree(
         doc["links"].append(data_link(tree.base_url))
     catalogs_path = directory / "catalogs.json"
     write_json(catalogs_path, doc)
+    # The same catalog at the name that STAC clients expect.
+    entry = entry_point(doc, base_url=tree.base_url)
+    entry_path = directory / "catalog.json"
+    write_json(entry_path, entry)
+    guides = render_guides(
+        tree.base_url,
+        schema_url=schema_url(EXTENSION, tree.version),
+        released=tree.version is not None,
+        index_link=None if catalog_index is None else data_link(tree.base_url),
+    )
+    for name, text in guides.items():
+        (directory / name).write_text(text)
     if catalog_index is not None:
         shutil.copyfile(catalog_index, directory / INDEX_NAME)
+        write_json(directory / SIDECAR_NAME, sidecar(directory / INDEX_NAME))
 
     index, files = split_coverage(
         coverage,
@@ -230,7 +276,7 @@ def build_tree(
     for catalog_id, record in files.items():
         write_json(directory / "coverage" / f"{catalog_id}.json", record)
 
-    _, link_fields = declared_fields(extension)
+    root_fields, link_fields = declared_fields(extension)
     untyped = link_fields - FIELD_TYPES.keys()
     if untyped:
         raise BuildError(
@@ -243,11 +289,26 @@ def build_tree(
     parquet_path = directory / "catalogs.parquet"
     write_table(table, parquet_path)
 
-    errors = _errors(_validator(extension), doc, f"{tree.name}/catalogs.json")
+    extension_validator = _validator(extension)
+    errors = _errors(extension_validator, doc, f"{tree.name}/catalogs.json")
+    errors += _errors(extension_validator, entry, f"{tree.name}/catalog.json")
     coverage_validator = _validator(coverage_schema)
     errors += _errors(coverage_validator, index, f"{tree.name}/coverage/index.json")
     for catalog_id, record in files.items():
         errors += _errors(coverage_validator, record, f"{tree.name}/coverage/{catalog_id}.json")
+
+    # copy_schemas has written the schemas of `next/` into the same directory.
+    present = {str(path.relative_to(directory)) for path in directory.rglob("*") if path.is_file()}
+    for name, text in guides.items():
+        found = problems(
+            text, base_url=tree.base_url, fields=root_fields | link_fields, files=present
+        )
+        errors += [f"{tree.name}/{name}: {problem}" for problem in found]
+
+    declared = set(extension["definitions"]["link"]["then"]["properties"][STATUS]["enum"])
+    if declared != STATUSES.keys():
+        differ = ", ".join(sorted(declared ^ STATUSES.keys()))
+        errors.append(f"{tree.name}: the guides and the schema differ on status {differ}")
 
     children = list(child_links(doc))
     ids = {link["portolan_registry:id"] for link in children}
@@ -262,7 +323,7 @@ def build_tree(
         errors.append(f"{tree.name}/catalogs.parquet: {rows} rows for {len(children)} child links")
     if errors:
         raise BuildError("\n".join(errors))
-    return catalogs_path
+    return [catalogs_path, entry_path]
 
 
 def copy_schemas(out: Path, *, root: Path) -> None:
@@ -299,15 +360,140 @@ def _file_list(base: str, names: Iterable[str]) -> str:
     return f"<ul>{items}</ul>"
 
 
+def brand_palette(root: Path) -> charts.Palette:
+    """The chart colors, read from the synced brand variables."""
+    path = root / ASSETS_DIR / "_brand-vars.css"
+    css = path.read_text()
+    colors = {}
+    for role, name in BRAND_VARS.items():
+        found = re.search(rf"{re.escape(name)}\s*:\s*(#[0-9a-fA-F]{{6}})\b", css)
+        if found is None:
+            raise BuildError(f"{path}: no {name} color for the growth charts")
+        colors[role] = found.group(1)
+    return charts.Palette(**colors)
+
+
+def growth_charts(days: list[growth.Day]) -> list[charts.Chart]:
+    """The charts to draw, without a chart that has no values yet."""
+
+    def series(field: str) -> list[tuple[date, float]]:
+        values = ((day.day, getattr(day, field)) for day in days)
+        return [(day, float(value)) for day, value in values if value is not None]
+
+    specs = [
+        charts.Chart(
+            "catalogs",
+            "Catalogs",
+            "Registered catalogs",
+            "Catalogs in the registry",
+            series("catalogs"),
+        ),
+        charts.Chart(
+            "submitters",
+            "Submitters",
+            "Submitters",
+            "People or teams who registered a catalog",
+            series("submitters"),
+        ),
+        charts.Chart(
+            "producers",
+            "Producers",
+            "Data producers",
+            "Distinct producer names across catalogs",
+            series("producers"),
+        ),
+        charts.Chart(
+            "size",
+            "Size",
+            "Total data size",
+            "Sum of asset file sizes",
+            series("total_size_bytes"),
+            bytes=True,
+        ),
+        charts.Chart(
+            "features",
+            "Features",
+            "Features",
+            "Vector features across catalogs",
+            series("feature_count"),
+        ),
+    ]
+    return [chart for chart in specs if chart.points]
+
+
+def _growth_panel(chart: charts.Chart, wide: str, narrow: str) -> str:
+    name = chart.name
+    return (
+        f'<figure class="growth-panel" id="panel-{name}" data-tab="tab-{name}">\n'
+        f'<details class="chart-download"><summary title="Download" '
+        f'aria-label="Download the {html.escape(chart.title)} chart">{DOWNLOAD_ICON}</summary>\n'
+        f'<ul><li><a href="{GROWTH_DIR}/{name}.svg" download="portolan-registry-{name}.svg">SVG</a></li>'
+        f'<li><a href="{GROWTH_DIR}/{name}.svg" download="portolan-registry-{name}.png" '
+        f"data-png hidden>PNG</a></li></ul></details>\n"
+        f'<div class="chart-wide">{wide}</div>\n<div class="chart-narrow">{narrow}</div>\n'
+        "</figure>\n"
+    )
+
+
+def write_growth(out: Path, *, root: Path) -> str:
+    """Write the growth charts and their CSV. Return the page section.
+
+    Return an empty section when `root` has no Git history.
+    """
+    try:
+        days = growth.history(root)
+    except growth.GrowthError as e:
+        raise BuildError(str(e)) from e
+    chart_list = growth_charts(days)
+    if not chart_list:
+        return ""
+    directory = out / GROWTH_DIR
+    directory.mkdir(parents=True)
+    (directory / "history.csv").write_text(growth.to_csv(days))
+    palette = brand_palette(root)
+    first, last = days[0].day, days[-1].day
+    tabs, panels = [], []
+    for chart in chart_list:
+        wide = charts.render(chart, charts.WIDE, palette, first=first, last=last)
+        narrow = charts.render(chart, charts.NARROW, palette, first=first, last=last)
+        (directory / f"{chart.name}.svg").write_text(wide)
+        tabs.append(
+            f'<button type="button" role="tab" id="tab-{chart.name}" '
+            f'aria-controls="panel-{chart.name}">{html.escape(chart.tab)}</button>'
+        )
+        panels.append(_growth_panel(chart, wide, narrow))
+    sized = next((day.day for day in days if day.total_size_bytes is not None), None)
+    late_start = (
+        f"Size and feature counts start on {sized}, the first export that recorded them.\n"
+        if sized is not None and sized > first
+        else ""
+    )
+    return (
+        '<h2 id="growth">Growth</h2>\n'
+        "<p>Daily totals from the registry's Git history.\n"
+        f"{late_start}"
+        f'<a href="{GROWTH_DIR}/history.csv" download="portolan-registry-growth.csv">'
+        "Download all values as CSV</a>.</p>\n"
+        '<div class="growth">\n'
+        '<div class="growth-tabs" role="tablist" aria-labelledby="growth" hidden>\n'
+        + "\n".join(tabs)
+        + "\n</div>\n"
+        + "".join(panels)
+        + "</div>\n"
+    )
+
+
 def render_index(
     trees: list[Tree],
     releases: list[Version],
     export: Mapping[str, Any],
     files: Iterable[str] = TREE_FILES,
+    growth_section: str = "",
 ) -> str:
     """Render the landing page with data downloads and schema links.
 
-    `files` names the files that each tree holds.
+    `files` names the files that each tree holds. `growth_section` is the
+    HTML of the growth charts, or empty for a page without them.
     """
     files = tuple(files)
     rows = []
@@ -333,6 +519,7 @@ def render_index(
         count=int(export["count"]),
         generated=html.escape(generated),
         updated=html.escape(generated[:10]),
+        growth=growth_section,
         trees="".join(rows),
         release_note="" if releases else NO_RELEASE_NOTE,
         schemas="".join(schemas),
@@ -389,14 +576,14 @@ def usable_index(root: Path) -> Path | None:
 
 
 def stac_validate(catalogs: list[tuple[Tree, Path]], *, root: Path) -> None:
-    """Run stac-node-validator on each catalogs.json, with the local schemas."""
+    """Run stac-node-validator on each published STAC catalog, with the local schemas."""
     findings = []
     for tree, path in catalogs:
         local = {
             schema_url(EXTENSION, tree.version): schema_path(EXTENSION, tree.version, root=root)
         }
         for finding in run_stac_node_validator(path, schema_map=local):
-            findings.append(f"{tree.name}/catalogs.json: {finding.rule_id}: {finding.message}")
+            findings.append(f"{tree.name}/{path.name}: {finding.rule_id}: {finding.message}")
     if findings:
         raise BuildError("\n".join(findings))
 
@@ -426,22 +613,23 @@ def build_site(
     if releases:
         trees.append(Tree(line_name(line_of(releases[-1])), releases[-1]))
     catalog_index = usable_index(root)
-    catalogs = []
+    catalogs: list[tuple[Tree, Path]] = []
     failures = []
     # Build every tree before failing, so one run reports both a `next/`
     # problem and the problem it causes in a released tree.
     for tree in trees:
         try:
-            path = build_tree(
+            paths = build_tree(
                 tree, export, coverage, out=out, root=root, catalog_index=catalog_index
             )
-            catalogs.append((tree, path))
+            catalogs.extend((tree, path) for path in paths)
         except BuildError as e:
             failures.append(str(e))
     if failures:
         raise BuildError("\n".join(failures))
-    files = TREE_FILES if catalog_index is None else (*TREE_FILES, INDEX_NAME)
-    (out / "index.html").write_text(render_index(trees, releases, export, files))
+    files = tuple(TREE_FILES if catalog_index is None else TREE_FILES | INDEX_FILES)
+    section = write_growth(out, root=root)
+    (out / "index.html").write_text(render_index(trees, releases, export, files, section))
 
     check_sizes(out)
     if stac_validator:

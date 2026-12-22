@@ -3,7 +3,8 @@
 Each entry is a YAML file whose name, without `.yaml`, is the registry ID.
 Submitters provide `url` and `submitter_email`. They can also set
 `deprecated: true`, with optional `superseded_by` and `deprecated_reason`
-fields. The registry reads all other metadata from the catalog. See
+fields, and `vcs_ref` and `vcs_path` to say where the catalog's repository
+holds its source. The registry reads all other metadata from the catalog. See
 schema/entry.schema.json.
 """
 

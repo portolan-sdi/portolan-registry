@@ -75,10 +75,13 @@ CARRIED_DEFAULTS: dict[str, object] = {
     # Null is what child_link writes when no collection declares an interval.
     # A link older than the field has no interval the registry has read.
     PREFIX + "temporal_extent": None,
+    # Null is what child_link writes when the root declares no such link.
+    PREFIX + "vcs": None,
+    PREFIX + "issues": None,
 }
 
 
-def _child_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
+def current_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Child links from a loaded export, every registry field current.
 
     Renames, drops, and backfills so a link read here has the field set this
@@ -113,7 +116,7 @@ def load_state(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
 
     state: dict[str, dict[str, Any]] = {}
-    for link in _child_links(existing):
+    for link in current_links(existing):
         if not link.get("portolan_registry:id"):
             continue
         state[link["portolan_registry:id"]] = {
@@ -139,7 +142,7 @@ def load_links(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
     return {
         link["portolan_registry:id"]: link
-        for link in _child_links(existing)
+        for link in current_links(existing)
         if link.get("portolan_registry:id")
     }
 
@@ -180,6 +183,11 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # the href resolved and the image confirmed to exist. Null when
             # the catalog publishes none, which is the common case.
             "portolan_registry:logo": catalog.get("logo"),
+            # The repository and the issue tracker the root links, each with
+            # what the registry found there (registry.source). Null when the
+            # root declares no such link.
+            "portolan_registry:vcs": catalog.get("vcs"),
+            "portolan_registry:issues": catalog.get("issues"),
             "portolan_registry:updated": catalog.get("updated"),
             "portolan_registry:first_registered": catalog.get("first_registered"),
             # "official", "mirror", or null. Derived from the providers of
