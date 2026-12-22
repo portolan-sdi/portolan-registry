@@ -108,9 +108,9 @@ class Mirror:
         # The same for those outside the root catalog's directory. The mirror
         # does not follow their links, and document_counts counts them.
         self.outside_containers: dict[str, dict[str, Any]] = {}
-        # Item URL -> its asset sizes, for registry.crawl.settle_size. The
-        # documents themselves would not fit in memory for a large catalog.
-        self.items: dict[str, dict[str, int | None]] = {}
+        # URL -> asset sizes, for each document that the crawl did not read.
+        # The items themselves would not fit in memory for a large catalog.
+        self.asset_sizes: dict[str, dict[str, int | None]] = {}
         # Every URL whose document is on disk.
         self.written: set[str] = set()
         # Every URL a fetch was started for, whether or not it succeeded.
@@ -196,7 +196,7 @@ class Mirror:
         """True when every document that the catalog links was read."""
         containers = self.containers | self.outside_containers
         return all(
-            target in containers or target in self.items
+            target in containers or target in self.asset_sizes
             for url, doc in containers.items()
             for target in _linked(url, doc)
         )
@@ -325,8 +325,8 @@ def complete_mirror(
                     doc = json.loads(data)
                 except ValueError:
                     continue
+                if isinstance(doc, dict):
+                    mirror.asset_sizes[url] = asset_sizes(url, doc)
                 if _is_container(doc):
                     mirror.containers[url] = doc
                     pending[url] = doc
-                elif isinstance(doc, dict):
-                    mirror.items[url] = asset_sizes(url, doc)

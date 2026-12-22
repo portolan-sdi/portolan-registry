@@ -125,7 +125,9 @@ def asset_sizes(url: str, doc: Mapping[str, Any]) -> dict[str, int | None]:
             href = resolve_url(url, href)
         except ValueError:  # Not a URL, such as "//[x". The size still counts.
             pass
-        sizes[href] = _count(asset.get("file:size"))
+        size = _count(asset.get("file:size"))
+        if size is not None or href not in sizes:
+            sizes[href] = size
     return sizes
 
 
@@ -450,16 +452,17 @@ def _add_subcatalog(
 
 
 def settle_size(
-    result: CrawlResult, items: Iterable[Mapping[str, int | None]], *, complete: bool
+    result: CrawlResult, mirrored: Iterable[Mapping[str, int | None]], *, complete: bool
 ) -> None:
-    """Sum the asset sizes of the collections and `items`, each URL once.
+    """Sum the asset sizes of the collections and `mirrored`, each URL once.
 
-    `items` holds the `asset_sizes` of each item that was read. `complete` is
-    False when the catalog links a document that was not read. The crawl calls
-    this without items, and crawl_and_validate again after the mirror has them.
+    `mirrored` holds the `asset_sizes` of each document that only the mirror
+    read, such as an item. `complete` is False when the catalog links a
+    document that nothing read. The crawl calls this without the mirror, and
+    crawl_and_validate calls it again with the mirror.
     """
     sizes: dict[str, int | None] = {}
-    for document in chain(items, (c.asset_sizes for c in result["collections"])):
+    for document in chain(mirrored, (c.asset_sizes for c in result["collections"])):
         for url, size in document.items():
             if size is not None or url not in sizes:
                 sizes[url] = size

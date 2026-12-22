@@ -389,7 +389,7 @@ def crawl_and_validate(
         mirror = Mirror(url, mirror_dir)
         result = crawl_catalog(url, MirroringFetcher(source_factory(), mirror), now=now)
         complete_mirror(mirror, source_factory)
-        settle_size(result, mirror.items.values(), complete=mirror.complete())
+        settle_size(result, mirror.asset_sizes.values(), complete=mirror.complete())
         if mirror.outside:
             log(f"  Note: {len(mirror.outside)} linked URL(s) outside the tree, not mirrored")
 

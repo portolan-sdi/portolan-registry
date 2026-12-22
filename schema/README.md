@@ -79,6 +79,8 @@ The version check can't detect changes to a unit or meaning. For these changes, 
 
 A breaking change can stay under an `Unreleased` heading until you release it. The site builds `next/` and the current release line from the same stored data, so the build must also convert the new data to the released format. It drops new fields itself. For a field that becomes nullable, add the earlier value to `NULL_BEFORE` in [`scripts/registry/contract.py`](../scripts/registry/contract.py). A test fails when a nullable field has no earlier value. `Build Site` reads the committed export, so it finds any other missing conversion only after the next export.
 
+The build doesn't convert `portolan_registry:total_size_bytes`. The `v0.1/` directory also shows the total that includes item assets, because the earlier total left out most of the data in some catalogs.
+
 ## Release a version
 
 1. Make sure the top heading in `CHANGELOG.md` is `## [X.Y.Z] - Unreleased` and contains the new version.

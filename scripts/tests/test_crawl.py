@@ -322,6 +322,12 @@ class TestAssetSizes:
         doc = {"assets": {"a": {"href": "https://ex.org/x", "file:size": "5"}}}
         assert asset_sizes(self.URL, doc) == {"https://ex.org/x": None}
 
+    @pytest.mark.parametrize("order", [1, -1])
+    def test_a_file_listed_twice_keeps_its_declared_size(self, order):
+        assets = [{"href": "https://ex.org/x", "file:size": 5}, {"href": "https://ex.org/x"}]
+        doc = {"assets": dict(zip("ab", assets[::order], strict=True))}
+        assert asset_sizes(self.URL, doc) == {"https://ex.org/x": 5}
+
     def test_an_asset_url_counts_once_in_a_catalog(self):
         shared = {"assets": {"d": {"href": "https://ex.org/d.tif", "file:size": 5}}}
         f = FakeFetcher(

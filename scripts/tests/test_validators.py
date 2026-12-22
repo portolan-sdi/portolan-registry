@@ -471,6 +471,13 @@ class TestItemSizes:
         got = self.crawl(child, assets=self.OVERVIEW, docs=docs)
         assert got == (7 if partial else 107, partial)
 
+    def test_includes_a_collection_below_the_collection(self):
+        """Only the mirror reads it, because the crawl stops at a collection."""
+        nested = {"type": "Collection", "assets": self.OVERVIEW}
+        child = {"rel": "child", "href": "./b/collection.json"}
+        docs = {"https://ex.org/a/b/collection.json": nested}
+        assert self.crawl(child, docs=docs) == (7, False)
+
     def test_an_item_mirror_without_item_links_makes_the_total_partial(self):
         mirror = {
             "href": "./items.parquet",
