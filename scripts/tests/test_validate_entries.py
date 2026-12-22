@@ -435,6 +435,7 @@ class TestActor:
         errors = check(path, FakeFetcher(docs={ROOT: broken}))
         assert [e.actor for e in errors] == [Actor.PUBLISHER]
         assert "valid JSON" in errors[0].fix
+        assert "Expecting value" in errors[0].message
 
     def test_a_validator_finding_is_for_the_publisher(self, tmp_path, tree, findings):
         findings.append(Finding("rashid", "PTL-CNF-001", "d", "catalog.json", "m"))
@@ -1065,7 +1066,7 @@ class TestRegistryIds:
         assert len(errors) == 1
         assert "belonged to another catalog" in errors[0].message
         assert "Choose a different filename" in errors[0].fix
-        assert errors[0].next_step(web_form=True).startswith("Change the `id`")
+        assert errors[0].next_step(web_form=True).startswith("If you entered this ID")
 
     def test_the_same_catalog_needs_an_approval_to_return(self, repo):
         self.registered_then_removed(repo, "placeholder")

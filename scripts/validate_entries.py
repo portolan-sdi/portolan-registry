@@ -426,7 +426,10 @@ def id_errors(
                     "You cannot reuse an ID for another catalog.",
                     Actor.SUBMITTER,
                     "Choose a different filename.",
-                    web_step=f"Change the `id` in your root catalog. {RESUBMIT_STEP}",
+                    web_step="If you entered this ID on the form, choose another one. Otherwise, "
+                    f"change the `id` in the root catalog. {RESUBMIT_STEP} If you cannot "
+                    "change the `id`, ask a maintainer to rename the file"
+                    " in this pull request.",
                 )
             )
     return errors
