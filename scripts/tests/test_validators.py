@@ -13,6 +13,7 @@ import json
 import shutil
 import subprocess
 import threading
+from importlib import metadata
 
 import pytest
 from conftest import FROZEN, FakeFetcher
@@ -21,6 +22,7 @@ from registry import validators
 from registry.fetch import NotFound
 from registry.mirror import Mirror
 from registry.validators import (
+    SNV_RUNNER,
     Finding,
     RuleGroup,
     ValidatorError,
@@ -30,6 +32,7 @@ from registry.validators import (
     run_stac_node_validator,
     settle_stac_invalid_since,
     settle_stac_valid,
+    validator_versions,
 )
 
 ROOT = "https://ex.org/catalog.json"
@@ -351,22 +354,98 @@ class TestCrawlAndValidate:
         assert report.groups[0].rule_id == "PATCHED"
 
 
+class TestValidationScope:
+    ITEMS = [{"rel": "item", "href": f"./i{n}.json"} for n in range(3)]
+
+    def scope(self, f, findings=()):
+        result, _ = crawl_and_validate(ROOT, lambda: f, now=FROZEN, validate=lambda d: findings)
+        return result["validation"]["validation_scope"]
+
+    def tree(self):
+        """Six linked documents: the root, a collection, three items, and a
+        child outside the root's directory. One item does not exist."""
+        f = catalog_tree()
+        f.docs[ROOT]["links"].append({"rel": "child", "href": "https://other.org/catalog.json"})
+        f.docs["https://other.org/catalog.json"] = {"type": "Catalog", "links": []}
+        f.docs["https://ex.org/a/collection.json"]["links"] = self.ITEMS
+        for n in range(2):
+            f.docs[f"https://ex.org/a/i{n}.json"] = {"type": "Feature", "id": str(n)}
+        f.docs["https://ex.org/README.md"] = "# A sidecar is not a linked document"
+        return f
+
+    @pytest.mark.parametrize("findings", [[], [finding()]])
+    def test_counts_linked_and_checked_documents(self, findings):
+        scope = self.scope(self.tree(), findings)
+        assert (scope["documents_linked"], scope["documents_checked"]) == (6, 4)
+
+    def test_a_document_the_validators_skip_is_not_checked(self):
+        """rashid reads only `.json` files."""
+        f = catalog_tree()
+        f.docs["https://ex.org/a/collection.json"]["links"] = [{"rel": "item", "href": "./i/1"}]
+        f.docs["https://ex.org/a/i/1"] = {"type": "Feature", "id": "1"}
+        scope = self.scope(f)
+        assert (scope["documents_linked"], scope["documents_checked"]) == (3, 2)
+
+    def test_an_unknown_version_leaves_no_answer(self, monkeypatch):
+        """An exception here would mark a reachable catalog stale."""
+        run = stub(stdout="rashid")
+        monkeypatch.setattr(
+            validators, "validator_versions", functools.partial(validator_versions, run=run)
+        )
+        result, report = crawl_and_validate(
+            ROOT, catalog_tree, now=FROZEN, validate=lambda d: [finding()]
+        )
+        assert report.error == "rashid reported no version"
+        assert result["validation"]["stac_valid"] is None
+        assert result["validation"]["validation_scope"] is None
+
+    def test_items_of_an_outside_collection_are_linked_and_not_fetched(self):
+        f = catalog_tree()
+        outside = "https://other.org/b/collection.json"
+        f.docs[ROOT]["links"].append({"rel": "child", "href": outside})
+        f.docs[outside] = {"type": "Collection", "links": self.ITEMS}
+        scope = self.scope(f)
+        assert (scope["documents_linked"], scope["documents_checked"]) == (6, 2)
+        assert not [c for c in f.calls if "other.org/b/i" in c]
+
+    def test_a_missing_document_with_a_long_name_keeps_the_answer(self):
+        """No file system holds a 300-character name, and a probe for one raises."""
+        f = catalog_tree()
+        f.docs["https://ex.org/a/collection.json"]["links"] = [
+            {"rel": "item", "href": f"./{'x' * 300}.json"}
+        ]
+        scope = self.scope(f)
+        assert (scope["documents_linked"], scope["documents_checked"]) == (3, 2)
+
+    def test_no_verdict_has_no_scope(self):
+        f = self.tree()
+        f.docs["https://ex.org/a/i2.json"] = TimeoutError("timed out")
+        assert self.scope(f) is None
+
+
 def answered(value):
-    return {"validation": {"stac_valid": value}}
+    return {"validation": {"stac_valid": value, "validation_scope": None}}
 
 
 class TestSettleStacValid:
-    LINK = {"href": ROOT, "portolan_registry:stac_valid": True}
+    SCOPE = {"documents_linked": 2, "documents_checked": 2, "validators": []}
+    LINK = {
+        "href": ROOT,
+        "portolan_registry:stac_valid": True,
+        "portolan_registry:validation_scope": SCOPE,
+    }
 
     def test_no_answer_keeps_the_published_one(self):
         result = answered(None)
         settle_stac_valid(result, ROOT, self.LINK)
         assert result["validation"]["stac_valid"] is True
+        assert result["validation"]["validation_scope"] == self.SCOPE
 
     def test_an_answer_replaces_the_published_one(self):
         result = answered(False)
         settle_stac_valid(result, ROOT, self.LINK)
         assert result["validation"]["stac_valid"] is False
+        assert result["validation"]["validation_scope"] is None
 
     def test_a_new_url_does_not_inherit_the_old_answer(self):
         result = answered(None)
@@ -445,6 +524,16 @@ class TestRealTools:
         assert report.passed is False
         assert "rashid" in {g.tool for g in report.groups}
         assert "stac-node-validator" in {g.tool for g in report.groups}
+
+    def test_the_versions_are_the_ones_that_run(self):
+        installed = SNV_RUNNER.parent / "node_modules/stac-node-validator/package.json"
+        assert validator_versions() == [
+            {"name": "rashid", "version": metadata.version("rashid")},
+            {
+                "name": "stac-node-validator",
+                "version": json.loads(installed.read_text())["version"],
+            },
+        ]
 
     def test_percent_encoded_links_resolve_in_the_mirror(self):
         """The mirror kept `%C3%B2` in a file name, and rashid looks for `ò`."""

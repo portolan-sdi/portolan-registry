@@ -128,6 +128,26 @@ def _links_to_markdown_file(obj: Mapping[str, Any], rel: str, filename: str) -> 
     return False
 
 
+def _mirrored_items(collection: Mapping[str, Any]) -> tuple[bool, int | None]:
+    """Whether a collection publishes an item mirror, and the row count it declares.
+
+    An item mirror is a Parquet copy of the items with one row per item
+    (portolan-spec formats.md, Item mirror). Its `table:row_count` is a total
+    the crawler can use without a read of the file. The count is None when no
+    mirror declares one.
+    """
+    mirrors = [
+        asset
+        for asset in (collection.get("assets") or {}).values()
+        if isinstance(asset, dict) and "collection-mirror" in (asset.get("roles") or [])
+    ]
+    for asset in mirrors:
+        rows = asset.get("table:row_count")
+        if isinstance(rows, int) and rows >= 0:
+            return True, rows
+    return bool(mirrors), None
+
+
 @dataclass
 class CollectionSummary:
     """One collection's contribution to its catalog's totals.
@@ -153,9 +173,9 @@ class CollectionSummary:
     # assets and no sizes, and the registry has to tell that apart from a
     # collection whose assets really do sum to zero bytes.
     sized_asset_count: int = 0
-    # A STAC API that lists its items behind `rel="items"` instead of linking
-    # them one by one. The crawler does not page, so this collection's items
-    # cannot be counted without a request per page.
+    # The collection has items that nothing in its own document counts. It
+    # links none of them, and it points at a `rel="items"` endpoint, which the
+    # crawler does not page, or at an item mirror that declares no row count.
     items_unenumerable: bool = False
     # The collection's own `providers`, unmodified. The spec asks every
     # Collection for them and asks nothing of a Catalog, so this is where
@@ -198,14 +218,17 @@ class CrawlResult(TypedDict, total=False):
     licenses: dict[str, int]
     collection_count: int
     feature_count: int
-    # None when no item was countable: every collection that has items hides
-    # them behind a `rel="items"` endpoint. Zero means the catalog was fully
-    # enumerable and holds no items.
+    # None when no item was countable: no collection that has items links them
+    # or declares a row count. Zero means the catalog was fully enumerable and
+    # holds no items.
     item_count: int | None
     asset_count: int
     # None when nothing in the catalog declared `file:size`. Zero would read as
     # a measurement of an empty catalog; this is the absence of a measurement.
     total_size_bytes: int | None
+    # How many of `asset_count` declared no `file:size`, so the sum above
+    # leaves them out.
+    assets_without_size: int
     # True when a count below is a floor rather than a total: a child failed to
     # fetch, or a collection's items could not be enumerated.
     counts_partial: bool
@@ -257,6 +280,7 @@ def _empty_result(catalog_url: str, catalog: Mapping[str, Any], now: datetime) -
         "item_count": 0,
         "asset_count": 0,
         "total_size_bytes": 0,
+        "assets_without_size": 0,
         "counts_partial": False,
         "fetch_failures": [],
         "temporal_extent": None,
@@ -301,7 +325,10 @@ def _summarize_collection(url: str, collection: Mapping[str, Any]) -> Collection
             summary.item_count += 1
         elif rel == "items":
             has_items_endpoint = True
-    summary.items_unenumerable = has_items_endpoint and summary.item_count == 0
+    if summary.item_count == 0:
+        has_mirror, rows = _mirrored_items(collection)
+        summary.item_count = rows or 0
+        summary.items_unenumerable = rows is None and (has_items_endpoint or has_mirror)
 
     return summary
 
@@ -405,6 +432,9 @@ def _settle_totals(
     # unmeasurable branch turning the whole tree null.
     if not any(c.sized_asset_count for c in result["collections"]):
         result["total_size_bytes"] = None
+    result["assets_without_size"] = sum(
+        c.asset_count - c.sized_asset_count for c in result["collections"]
+    )
     if result["item_count"] == 0 and any(c.items_unenumerable for c in result["collections"]):
         result["item_count"] = None
 

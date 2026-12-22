@@ -87,7 +87,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -162,7 +164,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -245,7 +249,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -307,7 +313,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -426,7 +434,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -496,7 +506,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -665,7 +677,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -734,7 +748,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -795,7 +811,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -871,7 +889,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -950,7 +970,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1030,7 +1052,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1138,7 +1162,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1195,7 +1221,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1261,7 +1289,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1323,7 +1353,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1389,7 +1421,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1454,7 +1488,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1529,7 +1565,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1604,7 +1642,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1675,7 +1715,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1739,7 +1781,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1837,7 +1881,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1933,7 +1979,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -1992,7 +2040,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2054,7 +2104,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2118,7 +2170,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2183,7 +2237,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2243,7 +2299,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2302,7 +2360,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2367,7 +2427,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2436,7 +2498,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2550,7 +2614,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2625,7 +2691,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2700,7 +2768,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2772,7 +2842,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -2852,7 +2924,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3544,7 +3618,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3610,7 +3686,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3676,7 +3754,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3779,7 +3859,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3854,7 +3936,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3923,7 +4007,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -3994,7 +4080,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4065,7 +4153,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4560,7 +4650,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4626,7 +4718,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4701,7 +4795,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4767,7 +4863,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4846,7 +4944,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -4953,7 +5053,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5024,7 +5126,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5142,7 +5246,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5213,7 +5319,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5311,7 +5419,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5734,7 +5844,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5807,7 +5919,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5884,7 +5998,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -5940,7 +6056,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6006,7 +6124,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6084,7 +6204,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6149,7 +6271,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6198,7 +6322,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6255,7 +6381,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6322,7 +6450,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6441,7 +6571,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6516,7 +6648,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6582,7 +6716,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6648,7 +6784,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6718,7 +6856,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -6927,7 +7067,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7006,7 +7148,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7081,7 +7225,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7151,7 +7297,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7261,7 +7409,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7331,7 +7481,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7417,7 +7569,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7487,7 +7641,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7562,7 +7718,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7637,7 +7795,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7716,7 +7876,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7781,7 +7943,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7869,7 +8033,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -7972,7 +8138,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8076,7 +8244,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8155,7 +8325,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8234,7 +8406,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8307,7 +8481,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8388,7 +8564,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8457,7 +8635,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8532,7 +8712,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8611,7 +8793,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8677,7 +8861,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8822,7 +9008,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8896,7 +9084,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -8976,7 +9166,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9045,7 +9237,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9107,7 +9301,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9216,7 +9412,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9298,7 +9496,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9377,7 +9577,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9443,7 +9645,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9509,7 +9713,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9588,7 +9794,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9679,7 +9887,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9751,7 +9961,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -9826,7 +10038,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10028,7 +10242,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10090,7 +10306,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10160,7 +10378,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10230,7 +10450,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10300,7 +10522,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10369,7 +10593,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10442,7 +10668,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10513,7 +10741,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10596,7 +10826,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10723,7 +10955,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10798,7 +11032,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10877,7 +11113,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -10949,7 +11187,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11024,7 +11264,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11099,7 +11341,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11175,7 +11419,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11265,7 +11511,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11355,7 +11603,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11430,7 +11680,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11501,7 +11753,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11591,7 +11845,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11666,7 +11922,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11735,7 +11993,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     },
     {
       "rel": "child",
@@ -11868,7 +12128,9 @@
       "portolan_registry:deprecated": false,
       "portolan_registry:deprecated_since": null,
       "portolan_registry:deprecated_reason": null,
-      "portolan_registry:superseded_by": null
+      "portolan_registry:superseded_by": null,
+      "portolan_registry:assets_without_size": null,
+      "portolan_registry:validation_scope": null
     }
   ]
 }

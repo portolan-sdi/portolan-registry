@@ -104,6 +104,8 @@
           "portolan_registry:temporal_extent",
           "portolan_registry:vcs",
           "portolan_registry:issues",
+          "portolan_registry:assets_without_size",
+          "portolan_registry:validation_scope",
           "portolan_registry:coverage"
         ],
         "properties": {
@@ -332,15 +334,17 @@
             ]
           },
           "portolan_registry:collection_count": {
+            "description": "STAC Collections beneath this catalog that the crawler fetched, at any depth. Each Collection counts once.",
             "type": "integer",
             "minimum": 0
           },
           "portolan_registry:feature_count": {
+            "description": "Sum of `table:row_count` over the collections beneath this catalog. A collection that declares none adds zero, so a low number can mean that the counts are missing.",
             "type": "integer",
             "minimum": 0
           },
           "portolan_registry:item_count": {
-            "description": "STAC Items beneath this catalog, counted from the rel=\"item\" links its collections publish. The crawler counts those links and never fetches them. Null when no item was countable because every collection holding items lists them behind a rel=\"items\" endpoint, which the crawler does not page. Zero means the catalog was fully enumerable and holds no items. Read portolan_registry:counts_partial before treating a number here as a total.",
+            "description": "STAC Items beneath this catalog. For each collection, the count is the number of `rel: \"item\"` links. A collection with no such link can publish an item mirror, which is a Parquet asset with the role `collection-mirror`. Its count is then the `table:row_count` that the asset declares. The crawler reads neither the items nor the item mirror for this number. Null when no item was countable, because no collection with items links them or declares a row count. Zero means that the catalog was fully enumerable and holds no items. Read portolan_registry:counts_partial before treating a number here as a total.",
             "type": [
               "integer",
               "null"
@@ -348,11 +352,20 @@
             "minimum": 0
           },
           "portolan_registry:asset_count": {
+            "description": "Collection-level assets beneath this catalog. Assets of STAC Items are not included.",
             "type": "integer",
             "minimum": 0
           },
           "portolan_registry:total_size_bytes": {
-            "description": "Sum of file:size over the collection-level assets beneath this catalog. Null when nothing declared file:size, which is common: most publishers omit it. Null is the absence of a measurement, where zero would claim the catalog holds no bytes.",
+            "description": "Sum of file:size over the collection-level assets beneath this catalog. Assets that declare no file:size are left out, and portolan_registry:assets_without_size counts them. Assets of STAC Items are not included. Null when nothing declared file:size. Null is the absence of a measurement, where zero would claim the catalog holds no bytes.",
+            "type": [
+              "integer",
+              "null"
+            ],
+            "minimum": 0
+          },
+          "portolan_registry:assets_without_size": {
+            "description": "How many of the assets in portolan_registry:asset_count declare no `file:size`. When this number is above zero, portolan_registry:total_size_bytes is a floor. Null when the registry has not measured it.",
             "type": [
               "integer",
               "null"
@@ -360,7 +373,7 @@
             "minimum": 0
           },
           "portolan_registry:counts_partial": {
-            "description": "True when the counts above are a floor rather than a total, because a child failed to fetch or a collection's items could not be enumerated. Absent on entries carried forward from an export published before this field existed; treat absent as false.",
+            "description": "True when the counts above are a floor rather than a total, because a child failed to fetch or a collection's items could not be enumerated. Assets that declare no `file:size` do not set this flag. Absent on entries carried forward from an export published before this field existed; treat absent as false.",
             "type": "boolean"
           },
           "portolan_registry:temporal_extent": {
@@ -404,11 +417,56 @@
             ]
           },
           "portolan_registry:stac_valid": {
-            "description": "True when `rashid` and `stac-node-validator` report no errors and the registry fetches every linked catalog, collection, and item. These validators check metadata, not data assets. False when either validator reports an error or the registry cannot fetch a document. Null when no validation result is available. A run with no result preserves the previously published value. Validation failures affect `portolan_registry:status` only for deprecated catalogs.",
+            "description": "True when `rashid` and `stac-node-validator` report no errors and the registry fetches every linked catalog, collection, and item in the root catalog's directory. `portolan_registry:validation_scope` counts these documents. These validators check metadata, not data assets. False when either validator reports an error or the registry cannot fetch a document. Null when no validation result is available. A run with no result preserves the previously published value. Validation failures affect `portolan_registry:status` only for deprecated catalogs.",
             "type": [
               "boolean",
               "null"
             ]
+          },
+          "portolan_registry:validation_scope": {
+            "description": "What the result in `portolan_registry:stac_valid` covers. Null when there is no result, or when the result is older than this field. A run with no result preserves the previously published value.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "required": [
+              "documents_linked",
+              "documents_checked",
+              "validators"
+            ],
+            "properties": {
+              "documents_linked": {
+                "description": "The number of catalogs, collections, and items that the registry found by following `child` and `item` links, including the root catalog.",
+                "type": "integer",
+                "minimum": 1
+              },
+              "documents_checked": {
+                "description": "How many of the linked documents the registry fetched and gave to the validators as a `.json` file. This number leaves out a document that is outside the root catalog's directory, that the registry cannot fetch, or that has no `.json` suffix.",
+                "type": "integer",
+                "minimum": 0
+              },
+              "validators": {
+                "description": "The validators that gave the result. The version determines the set of rules.",
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": [
+                    "name",
+                    "version"
+                  ],
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "version": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
           },
           "portolan_registry:stac_invalid_since": {
             "description": "RFC 3339 timestamp of the first registry run that detected the current validation failure. For failures that predate this field, the timestamp identifies the first run that detects the failure after the field was introduced. Null when no failure timestamp is available or a later check passed. A run with no validation result preserves the previously published timestamp.",
@@ -418,9 +476,11 @@
             ]
           },
           "portolan_registry:has_agents_md": {
+            "description": "True when the root catalog links an `AGENTS.md` file with `rel: \"agents\"` and `type: \"text/markdown\"`. The registry reads this from the root only. It says nothing about the catalogs and collections beneath the root.",
             "type": "boolean"
           },
           "portolan_registry:has_readme": {
+            "description": "True when the root catalog links a `README.md` file with `rel: \"describedby\"` and `type: \"text/markdown\"`. The registry reads this from the root only. It says nothing about the catalogs and collections beneath the root.",
             "type": "boolean"
           },
           "portolan_registry:deprecated": {
