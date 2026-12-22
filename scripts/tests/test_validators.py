@@ -446,6 +446,64 @@ class TestRealTools:
         assert "rashid" in {g.tool for g in report.groups}
         assert "stac-node-validator" in {g.tool for g in report.groups}
 
+    def test_percent_encoded_links_resolve_in_the_mirror(self):
+        """The mirror kept `%C3%B2` in a file name, and rashid looks for `ò`."""
+
+        def link(rel, href):
+            return {"rel": rel, "href": href, "type": "application/json"}
+
+        land = "https://ex.org/S%C3%B2l"
+        f = FakeFetcher(
+            docs={
+                ROOT: {
+                    "type": "Catalog",
+                    "stac_version": "1.1.0",
+                    "id": "root",
+                    "description": "A catalog with one collection.",
+                    "links": [
+                        link("root", "./catalog.json"),
+                        link("child", "./S%C3%B2l/collection.json"),
+                    ],
+                },
+                f"{land}/collection.json": {
+                    "type": "Collection",
+                    "stac_version": "1.1.0",
+                    "id": "land",
+                    "description": "Land use.",
+                    "license": "CC0-1.0",
+                    "extent": {
+                        "spatial": {"bbox": [[1.0, 41.0, 2.0, 42.0]]},
+                        "temporal": {"interval": [["2020-01-01T00:00:00Z", None]]},
+                    },
+                    "links": [
+                        link("root", "../catalog.json"),
+                        link("parent", "../catalog.json"),
+                        link("item", "./Parcel%C2%B7lari%202020.json"),
+                    ],
+                },
+                f"{land}/Parcel%C2%B7lari%202020.json": {
+                    "type": "Feature",
+                    "stac_version": "1.1.0",
+                    "id": "parcels",
+                    "collection": "land",
+                    "geometry": None,
+                    "properties": {"datetime": "2020-01-01T00:00:00Z"},
+                    "links": [
+                        link("root", "../catalog.json"),
+                        link("parent", "./collection.json"),
+                        link("collection", "./collection.json"),
+                    ],
+                    "assets": {},
+                },
+            }
+        )
+        _, report = crawl_and_validate(ROOT, lambda: f, now=FROZEN)
+        assert report.error is None
+        rules = {g.rule_id for g in report.groups}
+        # The fixture has no conformance declaration, so this proves rashid ran.
+        assert "PTL-CNF-001" in rules
+        assert not rules & {"PTL-LNK-002", "PTL-LNK-006"}
+
     def test_plain_stac_without_the_profile_fails_on_conformance(self):
         f = FakeFetcher(
             docs={
