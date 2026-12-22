@@ -15,7 +15,7 @@ from hypothesis import strategies as st
 from registry.catalog_index import INDEX_NAME, data_link
 from registry.contract import EXTENSION, SITE_URL, declared_fields, load_schema, schema_url
 from registry.export import PREFIX
-from registry.guides import AGENTS_NAME, TREE_FILES, problems, render_guides
+from registry.guides import AGENTS_NAME, README_NAME, TREE_FILES, problems, render_guides
 
 REPO = Path(__file__).resolve().parents[2]
 SCHEMA = load_schema(EXTENSION, None, root=REPO)
@@ -114,6 +114,12 @@ def test_the_example_opens_a_valid_catalog_past_offline_hosts(statuses):
         if len(statuses) > 1:
             with pytest.raises(pystac.STACError, match="does not resolve"):
                 list(scope["registry"].get_children())
+
+
+def test_the_readme_has_the_section_that_the_guide_links_to():
+    _, texts, _ = render(("next", None), False)
+    assert "portolan-registry#consuming-catalog-metadata" in texts[README_NAME]
+    assert "\n## Consuming catalog metadata\n" in (REPO / "README.md").read_text()
 
 
 def test_the_license_in_the_guide_is_the_license_of_the_repository():

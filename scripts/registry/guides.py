@@ -15,6 +15,7 @@ import re
 from collections.abc import Collection, Mapping
 
 from registry.export import PREFIX
+from registry.status import STALE_THRESHOLD_DAYS
 
 README_NAME = "README.md"
 AGENTS_NAME = "AGENTS.md"
@@ -29,6 +30,15 @@ TREE_FILES = {
     AGENTS_NAME: "A guide for AI agents.",
 }
 
+# The schema lists these values without a description. The build compares the
+# keys with the schema of each tree.
+STATUS = PREFIX + "status"
+STATUSES = {
+    "valid": "The last check reached the catalog. It can still have validation errors, which `portolan_registry:stac_valid` records.",
+    "stale": "The last check failed. The catalog can be offline.",
+    "removed": f"The checks failed for {STALE_THRESHOLD_DAYS} days, and the registry stopped its checks. Skip this catalog.",
+}
+
 _INDEX_DESCRIPTION = (
     "An experimental GeoParquet index with one row for each catalog and collection."
 )
@@ -37,7 +47,7 @@ _REPO_URL = "https://github.com/portolan-sdi/portolan-registry"
 
 _README = """# Portolan registry
 
-A STAC catalog of the catalogs in the Portolan registry. Each child link in [`catalog.json`]({base_url}catalog.json) points to a catalog that its publisher hosts.{unreleased}
+A STAC catalog of the catalogs in the Portolan registry. Each child link in [`catalog.json`]({base_url}catalog.json) points to one registered catalog.{unreleased}
 
 ## Files
 
@@ -55,11 +65,14 @@ The registry uses the [Apache License 2.0]({repo_url}/blob/main/LICENSE). Regist
 
 _AGENTS = """# Use the Portolan registry
 
-`{base_url}catalog.json` is a STAC Catalog. Each `rel: "child"` link is one registered catalog on its publisher's own host.{unreleased}
+`{base_url}catalog.json` is a STAC Catalog. Each `rel: "child"` link is one registered catalog, hosted outside this registry.{unreleased}
 
 ## Choose a catalog before you follow links
 
-The `portolan_registry:*` fields on each child link describe the catalog, so you can filter without a request to every host. Examples are `portolan_registry:status`, `portolan_registry:kind`, `portolan_registry:licenses`, and `portolan_registry:coverage`. Read the [schema]({schema_url}) for the meaning of each field before you filter on it.
+The `portolan_registry:*` fields on each child link describe the catalog, so you can filter without a request to every host. `portolan_registry:status` has one of these values:
+
+{statuses}
+See the [schema]({schema_url}) for the other fields.
 
 ```python
 import pystac
@@ -81,7 +94,7 @@ Don't call `registry.walk()` or `registry.get_children()` to search. They reques
 {index_section}
 ## Read a registered catalog
 
-Read the `AGENTS.md` that the catalog links to with `rel: "agents"`. Its publisher documents the data there.
+If the catalog has a link with `rel: "agents"`, read that `AGENTS.md` first. It documents the data.
 """
 
 _AGENTS_INDEX = """
@@ -130,6 +143,7 @@ def render_guides(
         "files": "".join(
             f"- [`{name}`]({base_url}{name}): {text}\n" for name, text in files.items()
         ),
+        "statuses": "".join(f"- `{value}`: {text}\n" for value, text in STATUSES.items()),
         "index_section": "" if index_link is None else _AGENTS_INDEX.format_map(index_link),
     }
     return {

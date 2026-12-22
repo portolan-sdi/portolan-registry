@@ -65,7 +65,7 @@ from registry.contract import (
 from registry.coverage import COVERAGE_PATH
 from registry.export import EXPORT_PATH
 from registry.geoparquet import FIELD_TYPES, build_table, write_table
-from registry.guides import TREE_FILES, problems, render_guides
+from registry.guides import STATUS, STATUSES, TREE_FILES, problems, render_guides
 from registry.report import log
 from registry.validators import ValidatorError, run_stac_node_validator
 
@@ -295,6 +295,11 @@ def build_tree(
             text, base_url=tree.base_url, fields=root_fields | link_fields, files=present
         )
         errors += [f"{tree.name}/{name}: {problem}" for problem in found]
+
+    declared = set(extension["definitions"]["link"]["then"]["properties"][STATUS]["enum"])
+    if declared != STATUSES.keys():
+        differ = ", ".join(sorted(declared ^ STATUSES.keys()))
+        errors.append(f"{tree.name}: the guides and the schema differ on status {differ}")
 
     children = list(child_links(doc))
     ids = {link["portolan_registry:id"] for link in children}

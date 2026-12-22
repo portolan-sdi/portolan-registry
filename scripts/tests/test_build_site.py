@@ -488,6 +488,15 @@ def test_the_build_refuses_a_guide_that_names_an_unknown_field(root, monkeypatch
         build(root)
 
 
+def test_the_build_refuses_a_status_that_the_guides_do_not_explain(root):
+    path = root / "schema" / "extension.json"
+    schema = read(path)
+    schema["definitions"]["link"]["then"]["properties"][PREFIX + "status"]["enum"].append("paused")
+    path.write_text(json.dumps(schema))
+    with pytest.raises(BuildError, match="next: the guides and the schema differ on status paused"):
+        build(root)
+
+
 def test_the_build_refuses_a_guide_that_names_a_missing_file(root, monkeypatch):
     monkeypatch.setitem(guides.TREE_FILES, "gone.json", "A file that the build does not write.")
     with pytest.raises(BuildError, match="next/README.md: no file gone.json"):
