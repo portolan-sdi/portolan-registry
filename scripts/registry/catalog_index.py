@@ -8,24 +8,36 @@ The registry file is a federated index. It holds the tree of each registered
 catalog. The row of a registered catalog has an empty `parents` list. Each
 `href` is absolute, because the trees have different hosts.
 
-The file adds one column to the layout, `portolan_registry:id`. It holds the
-registry ID of the registered catalog that the row belongs to, so a client
-can join a row to `catalogs.parquet`. A collection `id` is unique only in its
-own catalog.
+The file adds these columns to the layout:
+
+- `doi`, `publication_dois`, and `producers` copy identifiers out of the
+  document, so a client can look for an existing mirror without JSON.
+- `portolan_registry:id` holds the registry ID of the registered catalog that
+  the row belongs to, so a client can join a row to `catalogs.parquet`. A
+  collection `id` is unique only in its own catalog.
+- `portolan_registry:last_crawled` holds the start of the build that last read
+  the document. A row that a later build carries forward keeps its old time.
+
+The site build publishes a JSON file next to the index, with the checksum of
+the index and the hosts that it covers.
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
+import re
 import threading
 import time
+from collections import Counter
 from collections.abc import Callable, Mapping, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
 from typing import Any
+from urllib.parse import urlsplit
 
 import pyarrow as pa
 import pyarrow.compute as pc
@@ -37,6 +49,7 @@ from registry.crawl import temporal_interval
 from registry.export import PREFIX
 from registry.fetch import Fetcher, NotFound, resolve_url
 from registry.geoparquet import GEOMETRY, GEOPARQUET_VERSION, bbox_geometry
+from registry.provenance import producer_names
 from registry.report import log
 from registry.status import parse_timestamp
 
@@ -47,6 +60,9 @@ INDEX_PATH = Path("exports/collections.parquet")
 # The file name on the site and on INDEX_BRANCH.
 INDEX_NAME = "collections.parquet"
 
+# The file on the site that describes the index.
+SIDECAR_NAME = "collections.meta.json"
+
 # One commit, replaced by each update. The file is about 9 MB and most of
 # its bytes change with each update, so a history on main would add that
 # size to every clone for each night with a change.
@@ -55,6 +71,7 @@ INDEX_BRANCH = "bot/catalog-index"
 MEDIA_TYPE = "application/vnd.apache.parquet"
 
 REGISTRY_ID = PREFIX + "id"
+LAST_CRAWLED = PREFIX + "last_crawled"
 
 CONTAINER_TYPES = ("Catalog", "Collection")
 
@@ -87,7 +104,7 @@ _BBOX = pa.struct(
     [("xmin", pa.float64()), ("ymin", pa.float64()), ("xmax", pa.float64()), ("ymax", pa.float64())]
 )
 
-# The columns in the order of the specification table, then the registry column.
+# The columns in the order of the specification table, then the registry columns.
 SCHEMA = pa.schema(
     [
         ("type", pa.string()),
@@ -105,9 +122,20 @@ SCHEMA = pa.schema(
         ("original", pa.json_(pa.string())),
         ("title", pa.string()),
         ("keywords", pa.list_(pa.string())),
+        ("doi", pa.string()),
+        ("publication_dois", pa.list_(pa.string())),
+        ("producers", pa.list_(pa.string())),
         (REGISTRY_ID, pa.string()),
+        (LAST_CRAWLED, pa.timestamp("us", tz="UTC")),
     ]
 )
+
+# The columns that the first layout did not have. read_index adds them to an
+# index of that layout.
+_ADDED_COLUMNS = ("doi", "publication_dois", "producers", LAST_CRAWLED)
+_FIRST_SCHEMA = pa.schema([column for column in SCHEMA if column.name not in _ADDED_COLUMNS])
+
+_DOI = re.compile(r"(?:https?://(?:dx\.)?doi\.org/|doi:)?\s*(10\.\d{4,9}/\S+)", re.IGNORECASE)
 
 Row = dict[str, Any]
 
@@ -228,8 +256,44 @@ def _original(doc: Mapping[str, Any]) -> str:
         return json.dumps(_finite(doc), ensure_ascii=False, separators=(",", ":"), allow_nan=False)
 
 
-def build_row(catalog_id: str, url: str, doc: Mapping[str, Any], parents: Sequence[Row]) -> Row:
-    """The row of one catalog or collection document."""
+def _doi(value: Any) -> str | None:
+    """A DOI in lower case and without a URL or `doi:` prefix. None for any other value.
+
+    A DOI has no case, and catalogs write it with and without a prefix. One
+    form lets a client search with `=`.
+    """
+    match = _DOI.fullmatch(value.strip()) if isinstance(value, str) else None
+    return match.group(1).lower() if match else None
+
+
+def _identifier_columns(doc: Mapping[str, Any]) -> Row:
+    """The DOI and producer columns. A column with no value is null.
+
+    `sci:doi` identifies the data. `sci:publications` lists works about the
+    data, so its DOIs have a column of their own.
+    """
+    publications = doc.get("sci:publications")
+    dois = [
+        _doi(publication.get("doi"))
+        for publication in (publications if isinstance(publications, list) else [])
+        if isinstance(publication, dict)
+    ]
+    return {
+        "doi": _doi(doc.get("sci:doi")),
+        "publication_dois": list(dict.fromkeys(doi for doi in dois if doi)) or None,
+        "producers": producer_names(doc.get("providers")) or None,
+    }
+
+
+def build_row(
+    catalog_id: str,
+    url: str,
+    doc: Mapping[str, Any],
+    parents: Sequence[Row],
+    *,
+    crawled: datetime,
+) -> Row:
+    """The row of one catalog or collection document, read by the build of `crawled`."""
     is_collection = doc["type"] == "Collection"
     keywords = doc.get("keywords")
     row: Row = {
@@ -247,7 +311,9 @@ def build_row(catalog_id: str, url: str, doc: Mapping[str, Any], parents: Sequen
         "original": _original(doc),
         "title": _text(doc.get("title")),
         "keywords": None,
+        **_identifier_columns(doc),
         REGISTRY_ID: catalog_id,
+        LAST_CRAWLED: crawled,
     }
     if is_collection:
         row.update(_extent_columns(doc))
@@ -302,6 +368,7 @@ def walk_catalog(
     url: str,
     fetcher_factory: Callable[[], Fetcher],
     *,
+    crawled: datetime,
     workers: int = WALK_WORKERS,
     max_documents: int = MAX_DOCUMENTS,
     max_chars: int = MAX_WALK_CHARS,
@@ -315,6 +382,8 @@ def walk_catalog(
 
     `fetcher_factory` builds one fetcher for each worker thread, because
     HttpFetcher makes no thread-safety promise for a shared session.
+
+    `crawled` is the start of the build. Each row holds it.
 
     `deadline` is a time.monotonic() value. After it, the walk starts no
     fetch, so a slow host cannot hold the build until the job times out.
@@ -353,7 +422,7 @@ def walk_catalog(
     with ThreadPoolExecutor(max_workers=workers) as pool:
         while True:
             for doc_url, doc, parents in found:
-                row = build_row(catalog_id, doc_url, doc, parents)
+                row = build_row(catalog_id, doc_url, doc, parents, crawled=crawled)
                 chars += len(row["original"])
                 if chars > max_chars:
                     limit = f"has more than {max_chars} characters of documents"
@@ -416,6 +485,8 @@ def settle_rows(catalog_id: str, walk: Walk | None, previous: pa.Table | None) -
     also keeps the previous rows of that document and of the documents below
     it. So a child that fails each night does not stop the other rows of
     the catalog from changing.
+
+    A row that this function keeps also keeps its last-crawled time.
     """
     if walk is not None and walk.complete:
         return walk.rows
@@ -476,11 +547,27 @@ def build_table(rows: Sequence[Row], *, generated: datetime) -> pa.Table:
     return table.replace_schema_metadata(metadata)
 
 
+def _add_columns(table: pa.Table) -> pa.Table:
+    """An index of the first layout with the columns of this build.
+
+    The time of the last crawl stays null, because the first layout does not
+    say which rows an earlier build carried forward.
+    """
+    found = [_identifier_columns(json.loads(text)) for text in table.column("original").to_pylist()]
+    columns = {name: table.column(name) for name in table.column_names}
+    for name in _ADDED_COLUMNS:
+        values = [row.get(name) for row in found]
+        columns[name] = pa.array(values, type=SCHEMA.field(name).type)
+    arrays = [columns[name] for name in SCHEMA.names]
+    return pa.table(arrays, schema=SCHEMA.with_metadata(table.schema.metadata))
+
+
 def read_index(path: Path) -> pa.Table | None:
     """The index at `path`. None when it is missing, unreadable, or in another layout.
 
-    The layout is experimental. A file that an older build wrote can have
-    other columns, and no code here can carry rows out of it.
+    The layout is experimental. An index of the first layout gets the
+    columns that it does not have, so the first build after the change can
+    still carry rows out of it. No code here can read any other layout.
     """
     if not path.is_file():
         return None
@@ -489,6 +576,8 @@ def read_index(path: Path) -> pa.Table | None:
     except (pa.ArrowException, OSError) as e:
         log(f"  Warning: cannot read {path}: {e}")
         return None
+    if table.schema.equals(_FIRST_SCHEMA, check_metadata=False):
+        return _add_columns(table)
     if not table.schema.equals(SCHEMA, check_metadata=False):
         log(f"  Warning: {path} does not have the columns of this build")
         return None
@@ -496,7 +585,12 @@ def read_index(path: Path) -> pa.Table | None:
 
 
 def same_rows(table: pa.Table, previous: pa.Table | None) -> bool:
-    """True when both tables hold the same rows. The `generated` time does not count."""
+    """True when both tables hold the same rows. The `generated` time does not count.
+
+    The last-crawled time counts, so a build that reads one document or more
+    is a change. Without this, the index would show an old time for a
+    catalog that each build reads and that never changes.
+    """
     return previous is not None and table.equals(previous, check_metadata=False)
 
 
@@ -504,6 +598,34 @@ def write_index(table: pa.Table, path: Path) -> None:
     """Write the index as one row group, as the specification asks."""
     path.parent.mkdir(parents=True, exist_ok=True)
     pq.write_table(table, path, compression="zstd", row_group_size=max(table.num_rows, 1))
+
+
+def sidecar(path: Path) -> dict[str, Any]:
+    """The description of the index at `path`: its date, checksum, and coverage.
+
+    `hosts` counts the registered catalogs on each host. The index covers
+    those catalogs only, and not the other data on the same host.
+    """
+    table = pq.read_table(path, columns=["href", "parents"])
+    written = json.loads((table.schema.metadata or {})[b"portolan_registry"])
+    # Only the row of a registered catalog has no parent.
+    roots = table.filter(pc.equal(pc.list_value_length(table.column("parents")), 0))
+    hosts = Counter(urlsplit(href).netloc for href in roots.column("href").to_pylist())
+    with open(path, "rb") as f:
+        digest = hashlib.file_digest(f, "sha256").hexdigest()
+    return {
+        "file": INDEX_NAME,
+        "generated_at": written["generated"],
+        "sha256": digest,
+        "size": path.stat().st_size,
+        "rows": table.num_rows,
+        "coverage": {
+            "description": "Only the catalogs in the Portolan registry. "
+            "The index does not cover other data on the listed hosts, or any other host.",
+            "catalogs": roots.num_rows,
+            "hosts": dict(sorted(hosts.items())),
+        },
+    }
 
 
 def data_link(base_url: str) -> dict[str, str]:

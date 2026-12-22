@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import math
 from datetime import UTC, datetime
@@ -16,6 +17,7 @@ from conftest import FROZEN, FakeFetcher
 from registry import catalog_index
 from registry.catalog_index import (
     INDEX_NAME,
+    LAST_CRAWLED,
     MEDIA_TYPE,
     REGISTRY_ID,
     SCHEMA,
@@ -28,6 +30,7 @@ from registry.catalog_index import (
     read_index,
     same_rows,
     settle_rows,
+    sidecar,
     walk_catalog,
     write_index,
 )
@@ -36,6 +39,7 @@ ROOT = "https://ex.org/catalog.json"
 
 
 def walk(fetcher, catalog_id="example", **kwargs):
+    kwargs.setdefault("crawled", FROZEN)
     return walk_catalog(catalog_id, ROOT, lambda: fetcher, **kwargs)
 
 
@@ -53,7 +57,7 @@ def catalog(*children, catalog_id="root"):
 
 
 def row_of(doc, url="https://ex.org/c/collection.json"):
-    return build_row("example", url, doc, [])
+    return build_row("example", url, doc, [], crawled=FROZEN)
 
 
 def extent(bbox=None, interval=None):
@@ -300,6 +304,60 @@ class TestRow:
         assert (row["title"], row["license"], row["description"]) == (None, None, None)
 
 
+class TestIdentifiers:
+    @pytest.mark.parametrize(
+        ("value", "expected"),
+        [
+            ("10.2905/JRC.354CG88", "10.2905/jrc.354cg88"),
+            ("https://doi.org/10.5281/zenodo.1", "10.5281/zenodo.1"),
+            ("http://dx.doi.org/10.5281/zenodo.1", "10.5281/zenodo.1"),
+            (" DOI: 10.5281/zenodo.1 ", "10.5281/zenodo.1"),
+            ("https://example.org/10.5281/zenodo.1", None),
+            ("unknown", None),
+            (10.5281, None),
+            (None, None),
+        ],
+    )
+    def test_a_doi_has_one_form(self, value, expected):
+        assert row_of(collection(**{"sci:doi": value}))["doi"] == expected
+
+    def test_publication_dois_are_not_the_doi_of_the_data(self):
+        publications = [
+            {"doi": "10.1126/Science.1", "citation": "c"},
+            {"doi": "https://doi.org/10.1126/science.1"},
+            {"citation": "no DOI"},
+            "text",
+        ]
+        row = row_of(collection(**{"sci:publications": publications}))
+        assert row["doi"] is None
+        assert row["publication_dois"] == ["10.1126/science.1"]
+
+    @pytest.mark.parametrize("bad", [None, [], "10.1126/science.1", {"doi": "10.1126/science.1"}])
+    def test_no_usable_publication_is_null(self, bad):
+        assert row_of(collection(**{"sci:publications": bad}))["publication_dois"] is None
+
+    def test_producers_are_the_names_with_the_producer_role(self):
+        providers = [
+            {"name": "City", "roles": ["producer", "licensor"]},
+            {"name": "CITY ", "roles": ["producer"]},
+            {"name": "Mirror", "roles": ["host"]},
+            {"roles": ["producer"]},
+            {"name": "State", "roles": ["producer"]},
+        ]
+        assert row_of(collection(providers=providers))["producers"] == ["City", "State"]
+        assert row_of(collection(providers=providers[2:4]))["producers"] is None
+
+    def test_a_filter_finds_a_doi_without_the_document(self, tmp_path):
+        rows = [
+            row_of(collection("a", **{"sci:doi": "10.5281/Zenodo.1"}), "https://ex.org/a"),
+            row_of(collection("b"), "https://ex.org/b"),
+        ]
+        path = tmp_path / INDEX_NAME
+        write_index(build_table(rows, generated=FROZEN), path)
+        found = pq.read_table(path, columns=["id"], filters=[("doi", "=", "10.5281/zenodo.1")])
+        assert found.column("id").to_pylist() == ["a"]
+
+
 def table_of(tree, **kwargs):
     return build_table(walk(tree, **kwargs).rows, generated=FROZEN)
 
@@ -309,7 +367,7 @@ class TestTable:
         table = table_of(tree)
         assert table.schema.equals(SCHEMA, check_metadata=False)
         assert table.column_names[:5] == ["type", "id", "href", "links", "parents"]
-        assert table.column_names[-1] == "portolan_registry:id"
+        assert table.column_names[-2:] == ["portolan_registry:id", "portolan_registry:last_crawled"]
 
     def test_writes_geoparquet_metadata_with_the_bbox_covering(self, tree):
         geo = json.loads(table_of(tree).schema.metadata[b"geo"])
@@ -347,7 +405,7 @@ class TestTable:
     def test_near_collections_sort_together(self):
         def at(collection_id, lon, lat):
             doc = collection(collection_id, extent=extent([lon, lat, lon + 1, lat + 1]))
-            return build_row("example", f"https://ex.org/{collection_id}", doc, [])
+            return build_row("example", f"https://ex.org/{collection_id}", doc, [], crawled=FROZEN)
 
         rows = [
             at("oslo", 10, 59),
@@ -388,6 +446,39 @@ class TestFile:
         path = tmp_path / INDEX_NAME
         pq.write_table(pa.table({"id": ["a"]}), path)
         assert read_index(path) is None
+
+    def test_an_index_of_the_first_layout_gets_the_new_columns(self, tree, tmp_path):
+        """The first build after the change must still carry rows forward."""
+        doc = tree.docs["https://ex.org/coastal/collection.json"]
+        doc["sci:doi"] = "10.5281/zenodo.1"
+        table = table_of(tree)
+        old = table.drop_columns(["doi", "publication_dois", "producers", LAST_CRAWLED])
+        path = tmp_path / INDEX_NAME
+        write_index(old, path)
+        read = read_index(path)
+        assert read.schema.equals(SCHEMA, check_metadata=False)
+        assert read.drop_columns([LAST_CRAWLED]).equals(table.drop_columns([LAST_CRAWLED]))
+        assert read.column(LAST_CRAWLED).null_count == read.num_rows
+        assert len(settle_rows("example", None, read)) == 5
+
+    def test_a_later_crawl_is_a_change(self, tree):
+        later = table_of(tree, crawled=datetime(2027, 1, 1, tzinfo=UTC))
+        assert not same_rows(later, table_of(tree))
+
+    def test_the_sidecar_describes_the_file(self, tree, tmp_path):
+        path = tmp_path / INDEX_NAME
+        write_index(table_of(tree), path)
+        described = sidecar(path)
+        coverage = described.pop("coverage")
+        assert described == {
+            "file": INDEX_NAME,
+            "generated_at": FROZEN.isoformat(),
+            "sha256": hashlib.sha256(path.read_bytes()).hexdigest(),
+            "size": path.stat().st_size,
+            "rows": 5,
+        }
+        assert coverage["catalogs"] == 1
+        assert coverage["hosts"] == {"ex.org": 1}
 
     def test_the_generated_time_is_not_a_change(self, tree):
         later = build_table(walk(tree).rows, generated=datetime(2027, 1, 1, tzinfo=UTC))
@@ -432,6 +523,18 @@ class TestCarriedRows:
         assert set(settled) == {"example", "sub", "coastal", "inland", "alpine"}
         assert settled["example"]["title"] == "New title"
         assert settled["inland"] == by_id(previous_rows(previous, "example"))["inland"]
+
+    def test_only_the_rows_below_a_hole_keep_their_crawl_time(self, tree, previous):
+        tree.docs["https://ex.org/sub/catalog.json"] = requests.ConnectionError("reset")
+        later = datetime(2026, 1, 20, tzinfo=UTC)
+        settled = by_id(settle_rows("example", walk(tree, crawled=later), previous))
+        assert {row_id: row[LAST_CRAWLED] for row_id, row in settled.items()} == {
+            "example": later,
+            "coastal": later,
+            "sub": FROZEN,
+            "inland": FROZEN,
+            "alpine": FROZEN,
+        }
 
     def test_a_hole_does_not_keep_a_collection_that_left_the_catalog(self, tree, previous):
         tree.docs["https://ex.org/sub/catalog.json"] = requests.ConnectionError("reset")
