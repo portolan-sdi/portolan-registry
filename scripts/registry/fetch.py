@@ -195,6 +195,15 @@ class HttpFetcher:
             return False
         return resp.status_code == 200
 
+    def status(self, url: str, timeout: float = 15) -> int | None:
+        """The HTTP status of a GET, or None on a transport error."""
+        try:
+            # Streamed and closed, so the body stays unread.
+            with self._session.get(url, timeout=timeout, stream=True) as resp:
+                return resp.status_code
+        except requests.RequestException:
+            return None
+
     def head(self, url: str, timeout: float = 5) -> Mapping[str, str] | None:
         try:
             resp = self._session.head(url, timeout=timeout, allow_redirects=True)

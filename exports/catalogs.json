@@ -36,6 +36,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/francbartoli/agea-it-aerial-ortho",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/francbartoli/agea-it-aerial-ortho/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-24T22:27:23Z",
       "portolan_registry:first_registered": "2026-11-26T22:46:47+01:00",
       "portolan_registry:kind": "mirror",
@@ -99,6 +107,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/anncsu-open/anncsu-viewer",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/anncsu-open/anncsu-viewer/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-15T22:37:14Z",
       "portolan_registry:first_registered": "2026-09-19T15:58:57+00:00",
       "portolan_registry:kind": "mirror",
@@ -170,6 +186,8 @@
         "type": "image/svg+xml",
         "title": "Landesamt f\u00fcr Geoinformation und Landentwicklung Baden-W\u00fcrttemberg"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -247,6 +265,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -311,6 +331,8 @@
         "type": "image/png",
         "title": "Open Data Basel-Stadt"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -428,6 +450,8 @@
         "type": "image/svg+xml",
         "title": "Landesamt f\u00fcr Digitalisierung, Breitband und Vermessung (LDBV)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -492,6 +516,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T15:07:59Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -663,6 +689,8 @@
         "type": "image/png",
         "title": "Open Data Comune di Bologna"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -726,6 +754,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-21T13:12:57+02:00",
       "portolan_registry:kind": "official",
@@ -789,6 +819,8 @@
         "type": "image/png",
         "title": "Paradigm (Centre d'Informatique pour la R\u00e9gion Bruxelloise)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T01:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -859,6 +891,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/wri/rural-land",
+        "status": "unreachable"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/wri/rural-land/issues",
+        "status": "unreachable"
+      },
       "portolan_registry:updated": "2026-08-02T14:20:14Z",
       "portolan_registry:first_registered": "2026-08-20T12:39:43+00:00",
       "portolan_registry:kind": "mirror",
@@ -934,6 +974,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-20T15:53:22Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -1002,6 +1050,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/CartoDB/carto-do-portolan-catalog",
+        "status": "unreachable"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/CartoDB/carto-do-portolan-catalog/issues",
+        "status": "unreachable"
+      },
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-30T22:19:59+02:00",
       "portolan_registry:kind": "mirror",
@@ -1102,6 +1158,8 @@
       "portolan_registry:spec_version_mixed": true,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-21T10:29:53+00:00",
       "portolan_registry:kind": "official",
@@ -1161,6 +1219,8 @@
         "type": "image/png",
         "title": "Logotipo del Instituto Geogr\u00e1fico Nacional de Argentina"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-08-25T16:10:53Z",
       "portolan_registry:first_registered": "2026-06-11T18:39:07+00:00",
       "portolan_registry:kind": "mirror",
@@ -1221,6 +1281,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-24T14:38:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -1285,6 +1347,8 @@
         "type": "image/svg+xml",
         "title": "St\u00e1tn\u00ed spr\u00e1va zem\u011bm\u011b\u0159ictv\u00ed a katastru \u2013 \u010cesk\u00fd \u00fa\u0159ad zem\u011bm\u011b\u0159ick\u00fd a katastr\u00e1ln\u00ed"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T00:20:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -1345,6 +1409,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-17T00:00:00Z",
       "portolan_registry:first_registered": "2026-09-18T20:54:11+00:00",
       "portolan_registry:kind": "mirror",
@@ -1408,6 +1474,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/copernicus-dem",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/copernicus-dem/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-25T09:06:17Z",
       "portolan_registry:first_registered": "2026-11-25T09:58:19+01:00",
       "portolan_registry:kind": "mirror",
@@ -1479,6 +1553,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2020-05-13T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-12T17:55:03+00:00",
       "portolan_registry:kind": "mirror",
@@ -1546,6 +1628,8 @@
         "type": "image/svg+xml",
         "title": "Klimadatastyrelsen"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -1615,6 +1699,8 @@
         "type": "image/png",
         "title": "DRE Atlas"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-12-18T14:27:10Z",
       "portolan_registry:first_registered": "2026-12-18T17:57:39+01:00",
       "portolan_registry:kind": "official",
@@ -1677,6 +1763,8 @@
         "type": "image/png",
         "title": "dynamical.org"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-12-19T22:11:37Z",
       "portolan_registry:first_registered": "2026-12-04T02:01:36+00:00",
       "portolan_registry:kind": "mirror",
@@ -1773,6 +1861,14 @@
         "type": "image/png",
         "title": "Town of East Hampton, NY GIS Layers"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/east-hampton-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/east-hampton-catalog/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-15T10:19:03Z",
       "portolan_registry:first_registered": "2026-10-22T13:07:39+02:00",
       "portolan_registry:kind": "mirror",
@@ -1857,6 +1953,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-10-21T21:57:17.076Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -1914,6 +2012,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-06-16T17:22:03Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -1974,6 +2074,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-06-18T12:18:21Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -2036,6 +2138,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-12-17T11:03:19Z",
       "portolan_registry:first_registered": "2026-12-10T14:31:33+00:00",
       "portolan_registry:kind": "mirror",
@@ -2099,6 +2203,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-10-08T10:44:03Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -2157,6 +2263,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-07-13T14:54:48Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -2214,6 +2322,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-06-24T20:04:20Z",
       "portolan_registry:first_registered": "2026-10-12T06:45:07-06:00",
       "portolan_registry:kind": "mirror",
@@ -2281,6 +2391,8 @@
         "type": "image/svg+xml",
         "title": "Maa- ja Ruumiamet \u2013 Estonian Land and Spatial Development Board"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T00:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -2348,6 +2460,8 @@
         "type": "image/svg+xml",
         "title": "Eusko Jaurlaritza / Gobierno Vasco \u2013 geoEuskadi"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T09:14:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -2460,6 +2574,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2025-12-18T00:00:00Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -2526,6 +2648,14 @@
         "href": "https://parquetry.geomermaids.com/nfhl/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-21T13:34:36Z",
       "portolan_registry:first_registered": "2026-10-01T12:19:08+00:00",
@@ -2594,6 +2724,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-07T20:13:56Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -2658,6 +2796,8 @@
         "type": "image/png",
         "title": "FieldMaps logo"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-10-07T01:41:23Z",
       "portolan_registry:first_registered": "2026-11-17T23:02:27+01:00",
       "portolan_registry:kind": "official",
@@ -2732,6 +2872,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-11-14T16:33:22Z",
       "portolan_registry:first_registered": "2026-12-10T19:47:32+01:00",
       "portolan_registry:kind": "mirror",
@@ -3426,6 +3568,8 @@
         "type": "image/svg+xml",
         "title": "National Land Survey of Finland"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-09T13:53:39Z",
       "portolan_registry:first_registered": "2026-09-01T10:09:50+00:00",
       "portolan_registry:kind": "mirror",
@@ -3490,6 +3634,8 @@
         "type": "image/svg+xml",
         "title": "National Land Survey of Finland"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-01T11:45:02Z",
       "portolan_registry:first_registered": "2026-09-01T10:09:50+00:00",
       "portolan_registry:kind": "mirror",
@@ -3553,6 +3699,14 @@
         "href": "https://data.source.coop/ftw/global-data-2e/ftw-logo.svg",
         "type": "image/svg+xml",
         "title": "Fields of the World"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/fieldsoftheworld/ftw-global-data-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/fieldsoftheworld/ftw-global-data-catalog/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-10-03T08:06:17-05:00",
@@ -3649,6 +3803,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2025-07-17T00:00:00Z",
       "portolan_registry:first_registered": "2026-09-27T18:09:55+00:00",
       "portolan_registry:kind": "mirror",
@@ -3716,6 +3878,8 @@
         "type": "image/png",
         "title": "Internet of Water Coalition"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-10-20T11:18:02-04:00",
       "portolan_registry:kind": "official",
@@ -3779,6 +3943,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/ghsl",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/ghsl/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-08-18T06:57:31Z",
       "portolan_registry:first_registered": "2026-08-18T08:10:52+00:00",
       "portolan_registry:kind": "mirror",
@@ -3842,6 +4014,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/glc-fcs30d",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/glc-fcs30d/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T17:05:25Z",
       "portolan_registry:first_registered": "2026-11-20T21:13:24+01:00",
       "portolan_registry:kind": "mirror",
@@ -3908,6 +4088,14 @@
         "href": "https://data.source.coop/ftw/global-data/_assets/ftw-logo.svg",
         "type": "image/svg+xml",
         "title": "Fields of the World"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/fieldsoftheworld/ftw-data-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/fieldsoftheworld/ftw-data-catalog/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-11T17:41:15+00:00",
@@ -4392,6 +4580,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/global-drought-hazard",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/global-drought-hazard/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T12:50:43Z",
       "portolan_registry:first_registered": "2026-11-20T14:39:11+01:00",
       "portolan_registry:kind": "mirror",
@@ -4453,6 +4649,14 @@
         "href": "https://data.source.coop/portolan-mirrors/global-energy-monitor-catalog/_assets/icons/catalog.png",
         "type": "image/png",
         "title": "Global Energy Monitor trackers catalog icon"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/global-energy-monitor-catalog/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-03T16:26:22Z",
       "portolan_registry:first_registered": "2026-12-02T20:45:30+01:00",
@@ -4517,6 +4721,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/global-mangrove-watch",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/global-mangrove-watch/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T11:29:32Z",
       "portolan_registry:first_registered": "2026-11-20T14:50:16+01:00",
       "portolan_registry:kind": "mirror",
@@ -4578,6 +4790,14 @@
         "href": "https://data.source.coop/portolan-mirrors/global-surface-water/_assets/logo.png",
         "type": "image/png",
         "title": "European Commission Joint Research Centre"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/global-surface-water",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/global-surface-water/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-11-24T10:55:48Z",
       "portolan_registry:first_registered": "2026-11-24T12:04:05+01:00",
@@ -4649,6 +4869,14 @@
         "href": "https://parquetry.geomermaids.com/gmwid/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-03T12:46:06Z",
       "portolan_registry:first_registered": "2026-09-27T18:07:05+00:00",
@@ -4745,6 +4973,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/mmidzik/goes-fdc-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/mmidzik/goes-fdc-catalog/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-10-06T22:35:10Z",
       "portolan_registry:first_registered": "2026-10-30T11:15:14+00:00",
       "portolan_registry:kind": "mirror",
@@ -4812,6 +5048,8 @@
         "type": "image/svg+xml",
         "title": "M\u00e9tropole de Lyon"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T00:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -4924,6 +5162,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/gwl-fcs30d",
+        "status": "template"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/gwl-fcs30d/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T11:42:50Z",
       "portolan_registry:first_registered": "2026-11-20T15:32:19+01:00",
       "portolan_registry:kind": "mirror",
@@ -4991,6 +5237,8 @@
         "type": "image/png",
         "title": "hamburg.de \u2013 Freie und Hansestadt Hamburg"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T20:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -5086,6 +5334,14 @@
         "href": "https://data.source.coop/ftw/harmonized-field-data/_assets/ftw-logo.svg",
         "type": "image/svg+xml",
         "title": "Fields of the World"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/fieldsoftheworld/harmonized-field-data-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/fieldsoftheworld/harmonized-field-data-catalog/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-13T00:03:19Z",
       "portolan_registry:first_registered": "2026-10-06T18:13:12+00:00",
@@ -5502,6 +5758,8 @@
         "type": "image/png",
         "title": "Helsingin kaupunki"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T18:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -5573,6 +5831,8 @@
         "type": "image/svg+xml",
         "title": "Humanitarian Data Exchange (HDX)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-23T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -5644,6 +5904,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-10-09T16:51:24Z",
       "portolan_registry:first_registered": "2026-10-21T17:59:47+00:00",
       "portolan_registry:kind": "mirror",
@@ -5702,6 +5964,8 @@
         "type": "image/png",
         "title": "Infrabel \u2013 Open Data"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T14:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -5766,6 +6030,8 @@
         "type": "image/png",
         "title": "Tailte \u00c9ireann"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T16:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -5838,6 +6104,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-11-20T07:39:05Z",
       "portolan_registry:first_registered": "2026-11-10T07:47:56+00:00",
       "portolan_registry:kind": "mirror",
@@ -5901,6 +6169,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-06-17T10:12:23+00:00",
       "portolan_registry:kind": null,
@@ -5948,6 +6218,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-09-10T06:20:30+00:00",
       "portolan_registry:kind": "official",
@@ -6007,6 +6279,8 @@
         "type": "image/png",
         "title": "K\u00f8benhavns Kommune"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -6072,6 +6346,8 @@
         "type": "image/svg+xml",
         "title": "Offene Daten K\u00f6ln \u2013 Stadt K\u00f6ln"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T01:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -6189,6 +6465,14 @@
         "type": "image/png",
         "title": "Aalto University"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/kummu-gdp-pc",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/kummu-gdp-pc/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T11:51:41Z",
       "portolan_registry:first_registered": "2026-11-20T12:37:18+01:00",
       "portolan_registry:kind": "mirror",
@@ -6256,6 +6540,8 @@
         "type": "image/svg+xml",
         "title": "C\u00e2mara Municipal de Lisboa"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T00:40:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -6320,6 +6606,8 @@
         "type": "image/png",
         "title": "Regione Lombardia"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -6384,6 +6672,8 @@
         "type": "image/svg+xml",
         "title": "Le Gouvernement du Grand-Duch\u00e9 de Luxembourg \u2013 Administration du cadastre et de la topographie"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T01:03:47Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -6452,6 +6742,8 @@
         "type": "image/png",
         "title": "Logotipo del Ayuntamiento de Madrid"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-11-30T11:00:00Z",
       "portolan_registry:first_registered": "2026-09-01T10:09:50+00:00",
       "portolan_registry:kind": "mirror",
@@ -6659,6 +6951,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-17T16:50:45Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -6730,6 +7030,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-16T19:46:16Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -6793,6 +7101,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/microsoft-ml-road-detections",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/microsoft-ml-road-detections/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-08-14T00:00:00Z",
       "portolan_registry:first_registered": "2026-08-14T15:00:50+00:00",
       "portolan_registry:kind": "mirror",
@@ -6855,6 +7171,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/abenrob/opendata-grenoble-alpes",
+        "status": "unreachable"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/abenrob/opendata-grenoble-alpes/issues",
+        "status": "unreachable"
+      },
       "portolan_registry:updated": "2026-12-06T09:35:16Z",
       "portolan_registry:first_registered": "2026-12-03T09:47:49+00:00",
       "portolan_registry:kind": "mirror",
@@ -6961,6 +7285,14 @@
         "type": "image/png",
         "title": "Infrastructura Na\u021bional\u0103 de Date Spa\u021biale (INDS)"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/moldova-geodata",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/moldova-geodata/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-08-16T00:00:00Z",
       "portolan_registry:first_registered": "2026-08-17T11:42:58+00:00",
       "portolan_registry:kind": "mirror",
@@ -7023,6 +7355,8 @@
         "type": "image/png",
         "title": "GeoPortal M\u00fcnchen \u2013 Landeshauptstadt M\u00fcnchen"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T07:15:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -7107,6 +7441,14 @@
         "type": "image/png",
         "title": "Catalog logo"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/firms-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/firms-catalog/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-22T01:36:01Z",
       "portolan_registry:first_registered": "2026-11-03T09:35:48+00:00",
       "portolan_registry:kind": "mirror",
@@ -7168,6 +7510,14 @@
         "href": "https://parquetry.geomermaids.com/natural-earth/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2022-05-13T00:00:00Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -7236,6 +7586,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-08T22:25:45Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -7302,6 +7660,14 @@
         "href": "https://parquetry.geomermaids.com/nh/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-11-14T05:20:18Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -7370,6 +7736,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-23T14:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -7437,6 +7805,8 @@
         "type": "image/svg+xml",
         "title": "Kartverket (Geonorge)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -7523,6 +7893,8 @@
         "type": "image/svg+xml",
         "title": "Bezirksregierung K\u00f6ln \u2013 Geobasis NRW"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -7620,6 +7992,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nthh/data-publications",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nthh/data-publications/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-18T00:00:00Z",
       "portolan_registry:first_registered": "2026-11-13T04:23:39-07:00",
       "portolan_registry:kind": "mirror",
@@ -7720,6 +8100,14 @@
         "type": "image/svg+xml",
         "title": "BetaNYC"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/BetaNYC/nyc-land-cover-2017",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/BetaNYC/nyc-land-cover-2017/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-10-30T16:13:00Z",
       "portolan_registry:first_registered": "2026-11-13T06:12:41-05:00",
       "portolan_registry:kind": "mirror",
@@ -7791,6 +8179,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-19T18:09:45Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -7858,6 +8254,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/geospatial-jeff/oam-portolan",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/geospatial-jeff/oam-portolan/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-10-06T17:48:03Z",
       "portolan_registry:first_registered": "2026-10-06T22:54:29+00:00",
       "portolan_registry:kind": "mirror",
@@ -7927,6 +8331,8 @@
         "type": "image/svg+xml",
         "title": "Humanitarian Data Exchange (HDX)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-23T14:35:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -8006,6 +8412,8 @@
         "type": "image/png",
         "title": "Bundesamt f\u00fcr Eich- und Vermessungswesen (BEV)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -8072,6 +8480,14 @@
         "href": "https://parquetry.geomermaids.com/or/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-16T05:21:45Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -8140,6 +8556,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-20T11:06:30Z",
       "portolan_registry:first_registered": "2026-09-22T17:28:55-04:00",
       "portolan_registry:kind": "mirror",
@@ -8207,6 +8631,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/overture-portolan",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/overture-portolan/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-18T00:00:00Z",
       "portolan_registry:first_registered": "2026-08-27T19:10:37+02:00",
       "portolan_registry:kind": "mirror",
@@ -8265,6 +8697,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/pergamino-ide-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/pergamino-ide-catalog/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-30T19:53:05Z",
       "portolan_registry:first_registered": "2026-06-09T10:27:10+00:00",
       "portolan_registry:kind": "mirror",
@@ -8406,6 +8846,14 @@
         "type": "image/png",
         "title": "Philadelphia Housing and Land Use logo"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/phl-housing-demo",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/phl-housing-demo/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-12T22:55:39Z",
       "portolan_registry:first_registered": "2026-08-27T06:08:48+00:00",
       "portolan_registry:kind": "mirror",
@@ -8471,6 +8919,14 @@
         "href": "https://parquetry.geomermaids.com/gazetteer/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-21T16:17:58Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -8544,6 +9000,8 @@
         "type": "image/png",
         "title": "Planet logo"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-20T11:53:52+02:00",
       "portolan_registry:kind": "mirror",
@@ -8607,6 +9065,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -8670,6 +9130,14 @@
         "href": "https://data.source.coop/cholmes/portolan-nl/rijksoverheid.png",
         "type": "image/png",
         "title": "Rijksoverheid logo"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/cholmes/portolan-nl-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/cholmes/portolan-nl-catalog/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-08-01T20:56:42Z",
       "portolan_registry:first_registered": "2026-06-09T10:55:36+02:00",
@@ -8772,6 +9240,8 @@
         "type": "image/svg+xml",
         "title": "Geoport\u00e1l Praha \u2013 Institut pl\u00e1nov\u00e1n\u00ed a rozvoje hlavn\u00edho m\u011bsta Prahy (IPR Praha)"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T15:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -8848,6 +9318,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/taylor-geospatial/s2-stac-geoparquet",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/taylor-geospatial/s2-stac-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-21T05:17:07Z",
       "portolan_registry:first_registered": "2026-11-26T21:44:24+00:00",
       "portolan_registry:kind": "mirror",
@@ -8923,6 +9401,8 @@
         "type": "image/png",
         "title": "Studio Bereikbaar"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-08-20T12:05:00Z",
       "portolan_registry:first_registered": "2026-08-20T12:06:35+02:00",
       "portolan_registry:kind": "mirror",
@@ -8983,6 +9463,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T15:40:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -9047,6 +9529,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/taylor-geospatial/sentinel-2-quarterly-mosaics",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/taylor-geospatial/sentinel-2-quarterly-mosaics/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-09-28T10:31:47Z",
       "portolan_registry:first_registered": "2026-11-26T21:15:17+00:00",
       "portolan_registry:kind": "mirror",
@@ -9118,6 +9608,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/wri/rural-land",
+        "status": "unreachable"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/wri/rural-land/issues",
+        "status": "unreachable"
+      },
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-08-20T12:40:16+00:00",
       "portolan_registry:kind": "official",
@@ -9205,6 +9703,14 @@
         "type": "image/png",
         "title": "Autonome Provinz Bozen \u2013 S\u00fcdtirol / Provincia Autonoma di Bolzano \u2013 Alto Adige"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/cayetanobv/south-tyrol-geodata-portolan-mirror",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/cayetanobv/south-tyrol-geodata-portolan-mirror/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-09-03T15:44:10Z",
       "portolan_registry:first_registered": "2026-09-05T03:26:16+02:00",
       "portolan_registry:kind": "mirror",
@@ -9265,6 +9771,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/taylor-geospatial/portolan-catalog-stlouis-county/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-09T12:35:24Z",
       "portolan_registry:first_registered": "2026-12-21T12:22:46+01:00",
       "portolan_registry:kind": "mirror",
@@ -9332,6 +9846,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/taylor-geospatial/portolan-catalog-stlouis",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/taylor-geospatial/portolan-catalog-stlouis/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-16T13:02:55+00:00",
       "portolan_registry:first_registered": "2026-08-11T15:36:02+00:00",
       "portolan_registry:kind": "mirror",
@@ -9526,6 +10048,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-10-06T20:29:15Z",
       "portolan_registry:first_registered": "2026-10-09T23:26:45-06:00",
       "portolan_registry:kind": "mirror",
@@ -9590,6 +10114,8 @@
         "type": "image/png",
         "title": "Naturv\u00e5rdsverket"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -9654,6 +10180,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/wri/rural-land",
+        "status": "unreachable"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/wri/rural-land/issues",
+        "status": "unreachable"
+      },
       "portolan_registry:updated": null,
       "portolan_registry:first_registered": "2026-09-14T17:30:21+00:00",
       "portolan_registry:kind": "official",
@@ -9720,6 +10254,14 @@
         "type": "image/png",
         "title": "TriMet"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/cholmes/portolan-catalog-trimet",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/cholmes/portolan-catalog-trimet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-20T13:52:28Z",
       "portolan_registry:first_registered": "2026-08-03T02:36:57+00:00",
       "portolan_registry:kind": "mirror",
@@ -9778,6 +10320,8 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-23T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -9849,6 +10393,14 @@
         "type": "image/png",
         "title": "UNOSAT (UNITAR)"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/unosat",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/unosat/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-22T09:39:08Z",
       "portolan_registry:first_registered": "2026-11-22T18:14:39+01:00",
       "portolan_registry:kind": "mirror",
@@ -9910,6 +10462,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/us-census-catalog",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/us-census-catalog/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-12T00:00:00Z",
       "portolan_registry:first_registered": "2026-11-20T11:21:36+01:00",
       "portolan_registry:kind": "mirror",
@@ -9976,6 +10536,14 @@
         "href": "https://parquetry.geomermaids.com/census/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-11-09T16:30:18Z",
       "portolan_registry:first_registered": "2026-10-12T16:29:46+00:00",
@@ -10051,6 +10619,14 @@
         "href": "https://data.source.coop/portolan-mirrors/us-federal-data/_assets/logo.svg",
         "type": "image/svg+xml",
         "title": "US Federal Data logo"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/us-federal-data",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/us-federal-data/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-13T22:08:10Z",
       "portolan_registry:first_registered": "2026-12-10T15:37:09+01:00",
@@ -10171,6 +10747,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-07T01:44:49Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -10237,6 +10821,14 @@
         "href": "https://parquetry.geomermaids.com/fire/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-21T20:39:00Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -10309,6 +10901,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-09T00:14:01Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -10372,6 +10972,14 @@
         "href": "https://parquetry.geomermaids.com/usgs-rasters/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-18T19:03:53Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -10440,6 +11048,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-07T03:10:31Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -10506,6 +11122,14 @@
         "href": "https://parquetry.geomermaids.com/vt/catalog/logo.png",
         "type": "image/png",
         "title": "Geomermaids"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
       },
       "portolan_registry:updated": "2026-12-16T20:12:09Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
@@ -10575,6 +11199,8 @@
         "type": "image/svg+xml",
         "title": "Vlaamse overheid"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-20T12:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -10663,6 +11289,8 @@
         "type": "image/svg+xml",
         "title": "DataMapWales"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-21T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -10751,6 +11379,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-12-21T20:02:24Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -10814,6 +11450,14 @@
       "portolan_registry:spec_version_mixed": false,
       "portolan_registry:stac_version": "1.1.0",
       "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/nlebovits/wb-fwi",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/nlebovits/wb-fwi/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-10-12T00:00:00Z",
       "portolan_registry:first_registered": "2026-10-12T15:26:20+02:00",
       "portolan_registry:kind": "mirror",
@@ -10881,6 +11525,8 @@
         "type": "image/png",
         "title": "Digitales Wien \u2013 Stadt Wien"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T14:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -10969,6 +11615,14 @@
         "type": "image/png",
         "title": "Geomermaids"
       },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/gsueur/osm-geoparquet",
+        "status": "unmatched"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/gsueur/osm-geoparquet/issues",
+        "status": "reachable"
+      },
       "portolan_registry:updated": "2026-11-08T00:33:39Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
@@ -11036,6 +11690,8 @@
         "type": "image/png",
         "title": "WorldPop, University of Southampton"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-23T14:40:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",
@@ -11103,6 +11759,8 @@
         "type": "image/svg+xml",
         "title": "Stadt Z\u00fcrich"
       },
+      "portolan_registry:vcs": null,
+      "portolan_registry:issues": null,
       "portolan_registry:updated": "2026-09-19T15:30:00Z",
       "portolan_registry:first_registered": "2026-10-02T11:45:13+03:00",
       "portolan_registry:kind": "mirror",

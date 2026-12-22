@@ -75,6 +75,9 @@ CARRIED_DEFAULTS: dict[str, object] = {
     # Null is what child_link writes when no collection declares an interval.
     # A link older than the field has no interval the registry has read.
     PREFIX + "temporal_extent": None,
+    # Null is what child_link writes when the root declares no such link.
+    PREFIX + "vcs": None,
+    PREFIX + "issues": None,
 }
 
 
@@ -180,6 +183,11 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # the href resolved and the image confirmed to exist. Null when
             # the catalog publishes none, which is the common case.
             "portolan_registry:logo": catalog.get("logo"),
+            # The repository and the issue tracker the root links, each with
+            # what the registry found there (registry.source). Null when the
+            # root declares no such link.
+            "portolan_registry:vcs": catalog.get("vcs"),
+            "portolan_registry:issues": catalog.get("issues"),
             "portolan_registry:updated": catalog.get("updated"),
             "portolan_registry:first_registered": catalog.get("first_registered"),
             # "official", "mirror", or null. Derived from the providers of

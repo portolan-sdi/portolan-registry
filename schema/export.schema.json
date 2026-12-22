@@ -75,7 +75,9 @@
               "portolan_registry:processors",
               "portolan_registry:host",
               "portolan_registry:stac_invalid_since",
-              "portolan_registry:temporal_extent"
+              "portolan_registry:temporal_extent",
+              "portolan_registry:vcs",
+              "portolan_registry:issues"
             ],
             "description": "Closed on purpose. The export is the registry's published contract and its sole store of validation state, so a field the crawler stopped writing, or one a carried-forward link never gained, has to fail this check rather than ride along unnoticed. An allOf branch reads its own properties only, so the STAC link fields are declared again here.",
             "additionalProperties": false,
@@ -130,6 +132,52 @@
                     "description": "The catalog author's own label for the image, suitable as alt text. Absent when the catalog gives none.",
                     "type": "string",
                     "minLength": 1
+                  }
+                }
+              },
+              "portolan_registry:vcs": {
+                "description": "The repository that holds the catalog's source, read from the root's own `vcs` link. Null when the root declares no `vcs` link with an http(s) URL.",
+                "type": ["object", "null"],
+                "required": ["href", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "href": {
+                    "description": "The URL as the catalog declares it.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "ref": {
+                    "description": "The branch or tag that holds the source, from `vcs_ref` in the entry file or from the URL. Absent when neither names one. The source is then on the default branch.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "path": {
+                    "description": "The folder that holds the root `catalog.json`, from `vcs_path` in the entry file or from the URL. `.` is the repository root. Absent when neither names one.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "description": "What the registry found in the repository. `verified`: it is public and holds this catalog's metadata. `unreachable`: it is private or does not exist. `template`: it is an unedited copy of the Portolan catalog template. `unmatched`: it is public, but the registry did not find this catalog in it. Null when no check got an answer. A run with no answer keeps the previous value.",
+                    "type": ["string", "null"],
+                    "enum": ["verified", "unreachable", "template", "unmatched", null]
+                  }
+                }
+              },
+              "portolan_registry:issues": {
+                "description": "Where a reader reports a problem to the publisher, read from the root's own `issues` link. Null when the root declares no `issues` link with an http(s) URL.",
+                "type": ["object", "null"],
+                "required": ["href", "status"],
+                "additionalProperties": false,
+                "properties": {
+                  "href": {
+                    "description": "The URL as the catalog declares it.",
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "status": {
+                    "description": "`reachable` when the page answers a reader who is not signed in. `unreachable` when it is private or does not exist. Null when no check got an answer. A run with no answer keeps the previous value.",
+                    "type": ["string", "null"],
+                    "enum": ["reachable", "unreachable", null]
                   }
                 }
               },

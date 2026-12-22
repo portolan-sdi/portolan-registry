@@ -57,6 +57,7 @@ from registry.notify import (
     send_validation_failure_notification,
 )
 from registry.report import log
+from registry.source import check_and_log
 from registry.status import parse_timestamp, passes, update_status
 from registry.validators import (
     ValidationReport,
@@ -200,6 +201,7 @@ def main(argv: list[str] | None = None) -> int:
                     ),
                 )
             )
+        check_and_log(result, entry, previous_links.get(catalog_id))
         result["id"] = catalog_id
         # A shallow clone cannot see the add commit. Keep the date already
         # published rather than moving the catalog's registration to today.
@@ -295,6 +297,9 @@ def main(argv: list[str] | None = None) -> int:
                 "portolan_registry:producers": [],
                 "portolan_registry:processors": [],
                 "portolan_registry:host": None,
+                # Never crawled, so no root link was read.
+                "portolan_registry:vcs": None,
+                "portolan_registry:issues": None,
             }
         link["portolan_registry:status"] = catalog_state.get("status", "removed")
         link["portolan_registry:last_validated"] = catalog_state.get("last_validated")
