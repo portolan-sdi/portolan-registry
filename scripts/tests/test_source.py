@@ -104,6 +104,16 @@ class TestRepository:
         monkeypatch.setattr(source, "CHECK_SECONDS", 0)
         assert check_repository(REPO, "a").status is None
 
+    def test_a_timeout_after_the_clone_is_no_answer(self, repo, monkeypatch):
+        repo({"catalog.json": catalog("a")})
+        real = source._git
+
+        def slow(home, *args, timeout):
+            return real(home, *args, timeout=0 if "rev-parse" in args else timeout)
+
+        monkeypatch.setattr(source, "_git", slow)
+        assert check_repository(REPO, "a").status is None
+
     def test_a_template_in_another_folder_does_not_count(self, repo):
         repo(
             {

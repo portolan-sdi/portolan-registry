@@ -103,12 +103,18 @@ def _git(home: str, *args: str, timeout: float) -> bytes:
         proc = subprocess.run(  # nosec B603 B607
             ["git", *args], capture_output=True, env=env, timeout=timeout
         )
+    except subprocess.TimeoutExpired as e:
+        raise GitTimeout(str(e)) from e
     # ValueError is an argument with a null byte, which a catalog can declare.
-    except (OSError, ValueError, subprocess.TimeoutExpired) as e:
+    except (OSError, ValueError) as e:
         raise GitError(str(e)) from e
     if proc.returncode != 0:
         raise GitError(proc.stderr.decode(errors="replace").strip())
     return proc.stdout
+
+
+class GitTimeout(GitError):
+    """The check ran out of time, which says nothing about the repository."""
 
 
 class Clone:
@@ -133,6 +139,8 @@ class Clone:
         # An empty repository clones, and has no HEAD commit to list.
         try:
             self._git("-C", self._dir, "rev-parse", "--quiet", "--verify", "HEAD")
+        except GitTimeout:
+            raise
         except GitError:
             return frozenset()
         out = self._git("-C", self._dir, "ls-tree", "-r", "-z", "--name-only", "HEAD")
