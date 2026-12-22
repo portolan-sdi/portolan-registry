@@ -440,3 +440,98 @@ def test_the_index_workflow_publishes_only_a_changed_index():
     # The deploy needs a manual trigger on the Pages workflow.
     pages = yaml.safe_load(Path(".github/workflows/pages.yml").read_text())
     assert "workflow_dispatch" in pages[True]
+
+
+def test_the_feedback_workflow_runs_trusted_code_with_a_narrow_token():
+    workflow = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())
+    assert workflow["permissions"] == {"contents": "read"}
+    find, evaluate = workflow["jobs"]["find"], workflow["jobs"]["evaluate"]
+    assert find["permissions"] == {"pull-requests": "read"}
+    assert evaluate["permissions"] == {
+        "contents": "read",
+        "pull-requests": "read",
+        "statuses": "write",
+    }
+    # The token can write, so the job must never check out the pull request.
+    assert evaluate["steps"][0]["with"] == {
+        "ref": "${{ github.event.repository.default_branch }}",
+        "persist-credentials": False,
+    }
+    # A fork names its own branch, so event values reach the shell through env.
+    steps = find["steps"] + evaluate["steps"]
+    assert all("${{" not in step.get("run", "") for step in steps)
+
+
+def test_the_feedback_workflow_reports_on_every_pull_request():
+    """A required status that a filter skips blocks the pull request forever."""
+    # PyYAML reads the `on` key as True.
+    triggers = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())[True]
+    assert triggers == {
+        "workflow_run": {"workflows": ["Validate Catalogs"], "types": ["requested", "completed"]},
+        "issue_comment": {"types": ["created", "edited"]},
+    }
+    # The gate stands in for the push, so it must run on each one.
+    gate = yaml.safe_load(Path(".github/workflows/validate.yml").read_text())
+    assert gate["name"] == "Validate Catalogs"
+    assert gate[True]["pull_request"] is None
+
+
+def test_no_workflow_uses_the_trigger_that_github_blocks():
+    """`pull_request_target` fails at startup under the default policy."""
+    for path in Path(".github/workflows").glob("*.y*ml"):
+        assert "pull_request_target" not in yaml.safe_load(path.read_text())[True], path.name
+
+
+def test_no_job_takes_the_name_of_the_feedback_status():
+    """A job reports a check run under its name, and would pass while the status waits."""
+    from check_catalog_feedback import CONTEXT
+
+    for path in Path(".github/workflows").glob("*.y*ml"):
+        for key, job in yaml.safe_load(path.read_text())["jobs"].items():
+            assert CONTEXT not in (key, job.get("name")), path.name
+
+
+def test_the_feedback_workflow_and_script_name_one_grader():
+    from check_catalog_feedback import GRADER_ID
+
+    jobs = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())["jobs"]
+    assert f"github.event.comment.user.id == {GRADER_ID}" in jobs["find"]["if"]
+    # Both events share one group for each pull request. An older evaluation
+    # could otherwise write its status last.
+    assert jobs["evaluate"]["concurrency"] == {
+        "group": "catalog-feedback-${{ needs.find.outputs.number }}",
+        "cancel-in-progress": False,
+    }
+
+
+@pytest.mark.parametrize(
+    ("env", "expected"),
+    [
+        ({"COMMENTED": "7"}, "7"),
+        ({"HEAD_SHA": "new", "HEAD_REPO": "fork/r"}, "8"),
+        # The branch moved on, or the repository is another fork.
+        ({"HEAD_SHA": "old", "HEAD_REPO": "fork/r"}, ""),
+        ({"HEAD_SHA": "new", "HEAD_REPO": "other/r"}, ""),
+        # GitHub sends no head repository when the fork is deleted.
+        ({"HEAD_SHA": "gone", "HEAD_REPO": ""}, ""),
+    ],
+)
+def test_the_feedback_workflow_finds_the_pull_request(tmp_path, env, expected):
+    pulls = [
+        {"number": 8, "head": {"sha": "new", "repo": {"full_name": "fork/r"}}},
+        {"number": 9, "head": {"sha": "gone", "repo": None}},
+    ]
+    (tmp_path / "pulls.json").write_text(json.dumps(pulls))
+    # The real filter runs, on a list from a file.
+    stub = 'gh() { jq -r "${@: -1}" pulls.json; }\n'
+    env = {"COMMENTED": "", "HEAD_SHA": "", "HEAD_REPO": ""} | env
+    env |= {"REPO": "o/r", "BASE": "main", "HEAD_OWNER": "fork", "HEAD_BRANCH": "add"}
+    script = next(s for s in _steps("catalog-feedback.yml", "find") if s.get("id") == "pr")["run"]
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-e", "-c", stub + script],
+        cwd=tmp_path,
+        env={"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(output), **env},
+        check=True,
+    )
+    assert output.read_text() == f"number={expected}\n"
