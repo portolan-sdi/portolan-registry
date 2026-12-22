@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-20T00:44:03.846185+00:00",
+  "generated": "2026-12-22T03:14:25.231138+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-20T00:44:03.846185+00:00",
+  "registry_generated": "2026-12-22T03:14:25.231138+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -6547,10 +6547,10 @@
           "id": "climate_vulnerability_coastal_flood",
           "title": "Caltrans Climate Vulnerability and Risk Assessment: Coastal Flood",
           "bbox": [
-            -124.3502,
-            32.4441,
-            -113.6741,
-            41.9937
+            -124.3334,
+            32.4483,
+            -113.6755,
+            41.978
           ]
         },
         {
@@ -7579,8 +7579,8 @@
           "bbox": [
             -122.4921,
             33.6134,
-            -117.638,
-            39.9313
+            -117.5727,
+            39.93
           ]
         },
         {
@@ -7778,7 +7778,7 @@
           "title": "Setting",
           "bbox": [
             -124.1987,
-            33.5807,
+            33.5806,
             -117.3947,
             40.6787
           ]
@@ -85281,8 +85281,98 @@
     },
     {
       "id": "planet-disasterdata",
-      "collection_count": 85,
+      "collection_count": 108,
       "collections": [
+        {
+          "id": "post-event-pelican-2026-12-16",
+          "title": "Tabata, Vingunguti and Kiwalani on the peak day, 16 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            39.2056,
+            -6.873,
+            39.2797,
+            -6.8011
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-18",
+          "title": "Jangwani after the floods, 18 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            39.2478,
+            -6.8698,
+            39.2797,
+            -6.8059
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-18",
+          "title": "Bunju, Tegeta and the Msimbazi valley, 18 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            39.1563,
+            -6.873,
+            39.2477,
+            -6.6243
+          ]
+        },
+        {
+          "id": "pre-event-pelican-2026-12-07",
+          "title": "Jangwani and Mabibo, 7 Dec (Pelican) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.2246,
+            -6.8546,
+            39.2797,
+            -6.7966
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-12-07",
+          "title": "Dar es Salaam city-wide baseline, 7 Dec (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.1563,
+            -6.873,
+            39.2797,
+            -6.6243
+          ]
+        },
+        {
+          "id": "pre-event-skysat-2026-11-18",
+          "title": "Msimbazi valley baseline, 18 Nov (SkySat) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.2056,
+            -6.873,
+            39.2306,
+            -6.8
+          ]
+        },
+        {
+          "id": "pre-event-skysat-2026-11-21",
+          "title": "Msimbazi valley baseline, 21 Nov (SkySat) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.2056,
+            -6.873,
+            39.2387,
+            -6.7962
+          ]
+        },
+        {
+          "id": "pre-event-skysat-2026-12-06",
+          "title": "Jangwani dry-weather baseline, 6 Dec (SkySat) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.2621,
+            -6.8226,
+            39.2797,
+            -6.8059
+          ]
+        },
+        {
+          "id": "pre-event-skysat-2026-12-14",
+          "title": "Jangwani, the day before the floods, 14 Dec (SkySat) \u2014 Pre-event Imagery",
+          "bbox": [
+            39.2628,
+            -6.8226,
+            39.2797,
+            -6.8059
+          ]
+        },
         {
           "id": "post-event-pelican-2026-12-13",
           "title": "Eastern rim of Kolhumadulu (Thaa), 13 Dec (Pelican) \u2014 Post-event Imagery",
@@ -85444,6 +85534,66 @@
           ]
         },
         {
+          "id": "post-event-pelican-2026-12-14",
+          "title": "Asunci\u00f3n riverfront and the Ba\u00f1ados, 14 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -57.7251,
+            -25.3353,
+            -57.5778,
+            -25.2141
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-14",
+          "title": "Paraguay River at Asunci\u00f3n, 14 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            -57.8413,
+            -25.5372,
+            -57.389,
+            -25.0214
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-13",
+          "title": "Asunci\u00f3n and the Paraguay River, 13 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            -57.8095,
+            -25.6128,
+            -57.1081,
+            -25.0391
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-07",
+          "title": "Siloam Springs, 7 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            -94.9115,
+            35.9792,
+            -94.4823,
+            36.3461
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-09",
+          "title": "Siloam Springs, 9 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -94.6101,
+            36.1116,
+            -94.4853,
+            36.2134
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-12-01",
+          "title": "Siloam Springs, 1 Dec (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            -94.7553,
+            35.9611,
+            -94.2659,
+            36.3698
+          ]
+        },
+        {
           "id": "post-event-pelican-2026-12-10",
           "title": "Guayaquil and Zarumilla\u2013Huaquillas, 10 Dec (Pelican) \u2014 Post-event Imagery",
           "bbox": [
@@ -85581,6 +85731,86 @@
             -3.6864,
             -80.3859,
             -3.458
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-19",
+          "title": "Day of ignition, 19 Nov (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            20.3,
+            -34.53,
+            20.6875,
+            -34.27
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-21",
+          "title": "Fire at its height, 21 Nov (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            20.3,
+            -34.53,
+            20.6523,
+            -34.27
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-26",
+          "title": "Full burn scar, 26 Nov (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            20.3,
+            -34.53,
+            20.9,
+            -34.27
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-11-27",
+          "title": "Potberg, eastern lobe and western edge, 27 Nov (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            20.3026,
+            -34.4526,
+            20.6873,
+            -34.3323
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-11-30",
+          "title": "Ignition area, 30 Nov (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            20.4276,
+            -34.4477,
+            20.4949,
+            -34.3693
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-04",
+          "title": "Eastern fire front near the Breede River, 4 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            20.6621,
+            -34.4276,
+            20.7923,
+            -34.3824
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-05",
+          "title": "South coast fynbos, 5 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            20.4419,
+            -34.4776,
+            20.5723,
+            -34.4221
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-18",
+          "title": "Fire area baseline, 18 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            20.3,
+            -34.53,
+            20.9,
+            -34.27
           ]
         },
         {
@@ -87905,6 +88135,142 @@
             46.3372,
             12.3805,
             47.0457
+          ]
+        }
+      ]
+    },
+    {
+      "id": "st-louis-county-open-data-mirror",
+      "collection_count": 13,
+      "collections": [
+        {
+          "id": "county-services/council-districts",
+          "title": "County Council Districts (2022 Plan)",
+          "bbox": [
+            -90.7365,
+            38.3883,
+            -90.1177,
+            38.8912
+          ]
+        },
+        {
+          "id": "county-services/tax-code-boundaries",
+          "title": "Tax Code Boundaries",
+          "bbox": [
+            -90.7362,
+            38.3878,
+            -90.1177,
+            38.8918
+          ]
+        },
+        {
+          "id": "county-services/zip-codes",
+          "title": "ZIP Codes",
+          "bbox": [
+            -90.7362,
+            38.3878,
+            -90.1177,
+            38.8917
+          ]
+        },
+        {
+          "id": "emergency-communications/esn-boundaries",
+          "title": "Emergency Service Number (ESN) Boundaries",
+          "bbox": [
+            -90.7356,
+            38.3878,
+            -90.1177,
+            38.8917
+          ]
+        },
+        {
+          "id": "emergency-communications/fire-districts",
+          "title": "Fire Districts",
+          "bbox": [
+            -90.7362,
+            38.3878,
+            -90.1177,
+            38.8917
+          ]
+        },
+        {
+          "id": "natural-disaster-and-environmental/flood-hazard",
+          "title": "FEMA Flood Hazard Areas",
+          "bbox": [
+            -90.7362,
+            38.3867,
+            -90.1177,
+            38.8912
+          ]
+        },
+        {
+          "id": "parks/county-parks",
+          "title": "County Park Boundaries",
+          "bbox": [
+            -90.6944,
+            38.4028,
+            -90.1777,
+            38.8635
+          ]
+        },
+        {
+          "id": "police/police-departments",
+          "title": "Police Departments",
+          "bbox": [
+            -90.801,
+            38.3878,
+            -90.1177,
+            38.8917
+          ]
+        },
+        {
+          "id": "police/patrol-areas",
+          "title": "County Police Patrol Areas",
+          "bbox": [
+            -90.7356,
+            38.3878,
+            -90.1177,
+            38.8917
+          ]
+        },
+        {
+          "id": "transportation/streets",
+          "title": "Street Centerlines",
+          "bbox": [
+            -90.7492,
+            38.3937,
+            -90.1239,
+            38.8819
+          ]
+        },
+        {
+          "id": "urban-planning/county-boundary",
+          "title": "County Boundary",
+          "bbox": [
+            -90.7362,
+            38.3878,
+            -90.1177,
+            38.8918
+          ]
+        },
+        {
+          "id": "urban-planning/municipal-boundaries",
+          "title": "Municipal Boundaries",
+          "bbox": [
+            -90.7362,
+            38.3878,
+            -90.1177,
+            38.8918
+          ]
+        },
+        {
+          "id": "urban-planning/zoning",
+          "title": "Zoning in Unincorporated Areas",
+          "bbox": [
+            -90.7356,
+            38.3878,
+            -90.1177,
+            38.8918
           ]
         }
       ]
@@ -99944,7 +100310,7 @@
           "title": "Active fire perimeters",
           "bbox": [
             -123.0383,
-            29.9616,
+            33.8765,
             -71.0217,
             46.9776
           ]
@@ -106395,8 +106761,8 @@
           "id": "fans",
           "title": "Fans",
           "bbox": [
-            -123.3065,
-            45.5377,
+            -124.5213,
+            45.5052,
             -118.8265,
             49.0164
           ]
@@ -106436,7 +106802,7 @@
           "title": "Landslide Compilation",
           "bbox": [
             -124.7949,
-            45.5432,
+            45.6305,
             -116.7793,
             48.9699
           ]
@@ -106445,8 +106811,8 @@
           "id": "landslide_deposit",
           "title": "Landslide Deposit",
           "bbox": [
-            -123.3058,
-            45.545,
+            -124.5272,
+            45.5123,
             -120.8699,
             49.0224
           ]
@@ -106475,8 +106841,8 @@
           "id": "rock_fall_deposits",
           "title": "Rock Fall Deposits",
           "bbox": [
-            -123.1101,
-            45.5474,
+            -123.9621,
+            45.5266,
             -120.8668,
             48.3081
           ]
@@ -106485,8 +106851,8 @@
           "id": "rock_fall_scarps",
           "title": "Rock Fall Scarps",
           "bbox": [
-            -123.1102,
-            45.5479,
+            -123.9618,
+            45.5271,
             -120.8673,
             48.3081
           ]
@@ -106495,8 +106861,8 @@
           "id": "scarps",
           "title": "Scarps",
           "bbox": [
-            -123.3057,
-            45.546,
+            -124.527,
+            45.5133,
             -120.8763,
             49.0225
           ]
@@ -106505,8 +106871,8 @@
           "id": "scarps_and_flanks",
           "title": "Scarps and Flanks",
           "bbox": [
-            -123.3057,
-            45.5458,
+            -124.5271,
+            45.513,
             -120.8737,
             49.0225
           ]
