@@ -13,7 +13,8 @@ contract.
 
 Each tree also gets the catalog index, `collections.parquet`, when the file
 is at `exports/collections.parquet`. scripts/build_catalog_index.py writes
-that file, and the workflows fetch the published copy before the build.
+that file, and the workflows fetch the published copy before the build. The
+file `collections.meta.json` next to it holds its date, checksum, and coverage.
 
 The landing page charts the registry's growth from the Git history, so the
 build needs a full clone. The charts and their CSV go under `growth/`.
@@ -36,7 +37,14 @@ import pyarrow.parquet as pq
 from jsonschema import Draft7Validator
 
 from registry import charts, growth
-from registry.catalog_index import INDEX_NAME, INDEX_PATH, data_link, read_index
+from registry.catalog_index import (
+    INDEX_NAME,
+    INDEX_PATH,
+    SIDECAR_NAME,
+    data_link,
+    read_index,
+    sidecar,
+)
 from registry.contract import (
     COVERAGE,
     EXTENSION,
@@ -242,6 +250,7 @@ def build_tree(
     write_json(catalogs_path, doc)
     if catalog_index is not None:
         shutil.copyfile(catalog_index, directory / INDEX_NAME)
+        write_json(directory / SIDECAR_NAME, sidecar(directory / INDEX_NAME))
 
     index, files = split_coverage(
         coverage,
@@ -588,7 +597,7 @@ def build_site(
             failures.append(str(e))
     if failures:
         raise BuildError("\n".join(failures))
-    files = TREE_FILES if catalog_index is None else (*TREE_FILES, INDEX_NAME)
+    files = TREE_FILES if catalog_index is None else (*TREE_FILES, INDEX_NAME, SIDECAR_NAME)
     section = write_growth(out, root=root)
     (out / "index.html").write_text(render_index(trees, releases, export, files, section))
 

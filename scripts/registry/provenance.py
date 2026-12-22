@@ -53,6 +53,16 @@ def _entries(providers: object) -> list[dict[str, Any]]:
     return [p for p in providers if isinstance(p, dict)]
 
 
+def producer_names(providers: object) -> list[str]:
+    """The name of each producer in a `providers` value, once, in document order."""
+    names: dict[str, str] = {}
+    for provider in _entries(providers):
+        name = _name(provider)
+        if name is not None and PRODUCER in _roles_of(provider):
+            names.setdefault(name.casefold(), name)
+    return list(names.values())
+
+
 def collection_kind(providers: object) -> str | None:
     """ "official", "mirror", or None when the providers do not say.
 
