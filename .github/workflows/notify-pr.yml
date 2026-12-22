@@ -63,25 +63,17 @@ jobs:
           else
             echo "## Catalog validation failed" > comment.md
             echo >> comment.md
-            if [ -f outcome/report.json ]; then
-              jq -r '.errors[] | "- " + .' outcome/report.json >> comment.md
-            else
-              echo "- The run ended before it recorded a reason." >> comment.md
+            # validate_entries.py writes who acts and the next step for each
+            # error. A report from an older run holds plain strings. The gsub
+            # indents each line of an error, so the line stays in its list item.
+            jq -r '.errors[]
+              | if type == "string" then .
+                else "\(.message)\n\n**\(.actor):** \(.next_step)\n" end
+              | "- " + gsub("\n(?=\\S)"; "\n  ")' outcome/report.json > errors.md || true
+            if [ ! -s errors.md ]; then
+              echo "- The run ended before it recorded a reason." > errors.md
             fi
-            echo >> comment.md
-            # A deletion or an edit of a current entry waits for a maintainer.
-            # A push cannot clear it, so say who acts. validate_entries.py
-            # sets both flags in write_report.
-            if jq -e '.approval_only' outcome/report.json > /dev/null 2>&1; then
-              echo "A maintainer approval of the head commit clears this check." \
-                "A new push needs a new approval." >> comment.md
-            elif jq -e '.needs_approval' outcome/report.json > /dev/null 2>&1; then
-              echo "Fix the other errors and push again." \
-                "Then a maintainer must approve the new head commit." >> comment.md
-            else
-              echo "Fix the entry and push again. This check runs on every push." \
-                >> comment.md
-            fi
+            cat errors.md >> comment.md
           fi
           # A warning never fails the check. It names a problem with the
           # repository or issue link of the catalog.
