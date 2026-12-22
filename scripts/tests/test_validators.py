@@ -466,3 +466,57 @@ class TestRealTools:
         assert "PTL-CNF-001" in rules
         # Valid STAC: stac-node-validator has nothing to say about it.
         assert not [g for g in report.groups if g.tool == "stac-node-validator"]
+
+    @pytest.mark.parametrize(
+        ("filename", "rejected"),
+        [
+            ("Usos_Sòl.parquet", False),
+            ("Parcel·lari.pmtiles", False),
+            # The control. RFC 3987 does not allow a space, so the rule still
+            # reports this href. It proves that the rule ran.
+            ("Usos Sol.parquet", True),
+        ],
+    )
+    def test_a_non_ascii_asset_href_is_valid(self, filename, rejected):
+        """Issue #381: rashid 0.4.0 reported PTL-LNK-006 for an RFC 3987 href."""
+        collection = "https://ex.org/land/collection.json"
+        f = FakeFetcher(
+            docs={
+                ROOT: {
+                    "type": "Catalog",
+                    "stac_version": "1.1.0",
+                    "id": "root",
+                    "description": "A catalog with one collection.",
+                    "links": [
+                        {"rel": "root", "href": "./catalog.json", "type": "application/json"},
+                        {
+                            "rel": "child",
+                            "href": "./land/collection.json",
+                            "type": "application/json",
+                        },
+                    ],
+                },
+                collection: {
+                    "type": "Collection",
+                    "stac_version": "1.1.0",
+                    "id": "land",
+                    "description": "Land use.",
+                    "license": "CC0-1.0",
+                    "extent": {
+                        "spatial": {"bbox": [[1.0, 41.0, 2.0, 42.0]]},
+                        "temporal": {"interval": [["2020-01-01T00:00:00Z", None]]},
+                    },
+                    "links": [
+                        {"rel": "root", "href": "../catalog.json", "type": "application/json"},
+                        {"rel": "parent", "href": "../catalog.json", "type": "application/json"},
+                    ],
+                    "assets": {"data": {"href": f"./{filename}", "roles": ["data"]}},
+                },
+            }
+        )
+        _, report = crawl_and_validate(ROOT, lambda: f, now=FROZEN)
+        assert report.error is None
+        findings = [g for g in report.groups if g.rule_id == "PTL-LNK-006"]
+        assert bool(findings) is rejected
+        if rejected:
+            assert filename in findings[0].examples[0]
