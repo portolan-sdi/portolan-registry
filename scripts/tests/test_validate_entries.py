@@ -180,7 +180,7 @@ class TestCatalogUrl:
             ROOT,
             body="<!doctype html><html></html>",
             status=200,
-            content_type="text/html; charset=utf-8",
+            content_type="Text/HTML; charset=utf-8",
         )
         path = entry_file(tmp_path, "cat.yaml", ENTRY)
         errors = check(path, HttpFetcher())
@@ -1166,7 +1166,8 @@ class TestRegistryIds:
             ("https://ex.org/K%C3%B8benhavn/catalog.json", {"title": "K\u00f8benhavn"}, None),
             ("https://pub-1e760dc850cb4a5aa5f8afb77713f8cd.r2.dev/catalog.json", {}, None),
             ("https://data.ex.org/catalog.json", {}, None),
-            (PR_131_URL, {}, None),
+            # A STAC Browser link is a web page, so its path says nothing.
+            ("https://ex.org/stac-browser/#/external/x.org/catalog.json", {}, None),
         ],
     )
     def test_a_generic_id_fails_and_proposes_a_clearer_one(
@@ -1187,7 +1188,11 @@ class TestRegistryIds:
             assert f"such as '{clearer}'." in fix
             assert ("names the publisher" in fix) is (proposal is None)
 
-    def test_a_generic_id_on_a_registered_url_is_only_a_duplicate(self, repo):
+    @pytest.mark.parametrize("retired", [False, True])
+    def test_a_generic_id_on_a_registered_url_is_only_a_duplicate(self, repo, retired):
+        if retired:
+            self.registered_then_removed(repo, "main", url="https://gone.org/catalog.json")
+            self.open_pull_request(repo)
         self.write(repo, "original")
         new = self.write(repo, "main")
         assert self.run(repo, [new], [new]) == []

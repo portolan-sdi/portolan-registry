@@ -161,7 +161,7 @@ class HttpFetcher:
                     response=resp,
                 )
             resp.raise_for_status()
-            content_type = resp.headers.get("Content-Type", "").split(";")[0].strip()
+            content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
             body = bytearray()
             for chunk in resp.iter_content(chunk_size=1024 * 1024):
                 body.extend(chunk)

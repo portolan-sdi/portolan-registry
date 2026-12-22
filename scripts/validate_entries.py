@@ -415,8 +415,10 @@ def id_errors(
                     f"to {owner.stem}.yaml.",
                 )
             )
-        # A duplicate URL needs no second entry, so it needs no clearer ID.
-        elif path.stem in GENERIC_IDS and not holders.get(url or "", set()) - {path.name}:
+        elif url and holders.get(url, set()) - {path.name}:
+            # The duplicate URL check reports this entry. It needs no other ID.
+            continue
+        elif path.stem in GENERIC_IDS:
             errors.append(generic_id_error(path, taken))
         elif gone is not None:
             errors.append(
