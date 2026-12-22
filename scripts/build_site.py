@@ -65,7 +65,7 @@ from registry.contract import (
 from registry.coverage import COVERAGE_PATH
 from registry.export import EXPORT_PATH
 from registry.geoparquet import FIELD_TYPES, build_table, write_table
-from registry.guides import render_guides
+from registry.guides import AGENTS_NAME, README_NAME, render_guides
 from registry.report import log
 from registry.validators import ValidatorError, run_stac_node_validator
 
@@ -147,7 +147,14 @@ For release history, see the
 </html>
 """
 
-TREE_FILES = ("catalog.json", "catalogs.json", "catalogs.parquet", "coverage/index.json")
+TREE_FILES = (
+    "catalog.json",
+    "catalogs.json",
+    "catalogs.parquet",
+    "coverage/index.json",
+    README_NAME,
+    AGENTS_NAME,
+)
 
 GROWTH_DIR = "growth"
 

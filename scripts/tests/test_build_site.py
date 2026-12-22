@@ -481,6 +481,9 @@ class TestIndex:
         out, _ = build(root)
         links = local_links((out / "index.html").read_text())
         assert "style.css" in links and "_brand-vars.css" in links
+        for tree in ("next", "v0.1"):
+            for name in ("catalog.json", "README.md", "AGENTS.md"):
+                assert f"{tree}/{name}" in links
         assert [link for link in links if not (out / link).is_file()] == []
 
     def test_shows_the_count_and_the_store_date(self, root):
