@@ -350,7 +350,7 @@ def test_the_failure_comment_reads_an_older_report(tmp_path):
 @pytest.mark.parametrize("report", [None, "", "{", "[]", '{"errors": null}', '{"errors": [1]}'])
 def test_the_failure_comment_survives_a_missing_or_malformed_report(tmp_path, report):
     comment = _comment(tmp_path, report)
-    assert "\n- The run ended before it recorded a reason.\n\n[Full log]" in comment
+    assert "\n- The run ended before it recorded a reason. Ask a maintainer" in comment
 
 
 def test_the_success_comment_lists_no_error(tmp_path):

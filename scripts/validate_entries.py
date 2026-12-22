@@ -81,7 +81,7 @@ class Actor(StrEnum):
 
     PUBLISHER = "Catalog publisher"
     SUBMITTER = "Submitter"
-    ANYONE = "Anyone"
+    EITHER = "Submitter or maintainer"
     MAINTAINER = "Maintainer"
 
 
@@ -90,23 +90,25 @@ class EntryError:
     """One problem that fails the check, who acts on it, and what they do.
 
     `fix` says how to clear the problem. `next_step` adds how to run the check
-    again. Set `web_fix` when a web-form submitter needs a different fix. They
+    again. `web_step` replaces the whole step for a web-form submitter, who
     cannot rename the entry file.
     """
 
     message: str
     actor: Actor
     fix: str
-    web_fix: str | None = None
+    web_step: str | None = None
 
     def next_step(self, *, web_form: bool = False) -> str:
         if self.actor is Actor.MAINTAINER:
             return self.fix
+        if web_form and self.web_step:
+            return self.web_step
         if web_form:
-            step = f"{self.web_fix or self.fix} {RESUBMIT_STEP}"
+            step = f"{self.fix} {RESUBMIT_STEP}"
         else:
             step = f"{self.fix} {PUSH_STEP if self.actor is Actor.SUBMITTER else RERUN_STEP}"
-        if self.actor is Actor.ANYONE:
+        if self.actor is Actor.EITHER:
             step += " If the same error returns, ask a maintainer in this pull request."
         return step
 
@@ -131,6 +133,9 @@ GENERIC_IDS = frozenset(
     prod production public root stac stac-catalog staging test untitled v1 v2 v3
     """.split()
 )
+
+# A proposal made only of these words and generic IDs is no clearer.
+WEAK_WORDS = GENERIC_IDS | {"assets", "files", "heads", "my", "open", "portolan", "refs", "the"}
 
 # A longer candidate is a sentence, not a clear ID.
 PROPOSAL_MAX = 50
@@ -186,9 +191,10 @@ def deleted_entries(changed_file: Path) -> list[EntryError]:
     return [
         EntryError(
             f"{p}: This pull request deletes an entry, which removes the catalog "
-            "from the registry. You cannot reuse its ID for another catalog.",
+            "from the registry. You cannot reuse its ID for another catalog. "
+            f"If there is no removal request yet, open one: {REMOVAL_FORM}",
             Actor.MAINTAINER,
-            f"The deletion needs a catalog removal request: {REMOVAL_FORM} {APPROVAL_STEP}",
+            APPROVAL_STEP,
         )
         for p in read_paths(changed_file)
         if not p.exists()
@@ -235,9 +241,8 @@ def _url_of(path: Path) -> str | None:
 def propose_id(url: str, taken: Set[str]) -> str | None:
     """Return a clear registry ID for the catalog at `url`, or `None`.
 
-    The candidates are the root's `id` and `title`, the directories of the URL
-    from last to first, and the first label of the host. `taken` holds the IDs
-    that the registry has or had.
+    The candidates are the root's `id` and `title`, then the directories of the
+    URL from last to first. `taken` holds the IDs that the registry has or had.
     """
     try:
         root = HttpFetcher().get_json(url)
@@ -247,22 +252,20 @@ def propose_id(url: str, taken: Set[str]) -> str | None:
         root = None
     if not isinstance(root, dict):
         root = {}
-    parts = urlsplit(url)
-    directories = unquote(parts.path).split("/")[:-1]
-    host = (parts.hostname or "").removeprefix("www.").split(".")[0]
-    for text in (root.get("id"), root.get("title"), *reversed(directories), host):
+    directories = unquote(urlsplit(url).path).split("/")[:-1]
+    for text in (root.get("id"), root.get("title"), *reversed(directories)):
         # A URL in a title makes no clear ID. Neither does a word that loses
         # its non-ASCII letters.
         if not isinstance(text, str) or "://" in text or not text.isascii():
             continue
         candidate = re.sub(r"[^a-z0-9]+", "-", text.lower()).strip("-")
         # Three letters in a row rule out a version, a date, and `s3`. A long
-        # hexadecimal run is a hash, such as in a pub-<hash>.r2.dev host.
+        # hexadecimal run is a hash or a UUID.
         if (
             len(candidate) <= PROPOSAL_MAX
             and re.search(r"[a-z]{3}", candidate)
-            and not re.search(r"[0-9a-f]{16}", candidate)
-            and candidate not in GENERIC_IDS
+            and not re.search(r"[0-9a-f]{16}", candidate.replace("-", ""))
+            and not set(candidate.split("-")) <= WEAK_WORDS
             and candidate not in taken
         ):
             return candidate
@@ -284,7 +287,7 @@ def generic_id_error(path: Path, taken: Set[str]) -> EntryError:
         "You cannot change the ID after the pull request merges.",
         Actor.SUBMITTER,
         f"Rename the file to a clearer ID, {clearer}.",
-        web_fix=f"Choose a clearer ID for the form, {clearer}.",
+        web_step=f"Choose a clearer ID for the form, {clearer}. {RESUBMIT_STEP}",
     )
 
 
@@ -344,8 +347,6 @@ def id_errors(
                 by_url.setdefault(normalize_url(deletion.url), deletion)
 
     taken = {p.stem for p in entry_paths(catalog_dir)} | by_stem.keys()
-    # A web-form submitter gets the entry's ID from the root catalog's `id`.
-    ask = "Ask a maintainer in this pull request for help, or change the `id` in your root catalog"
     errors = []
     for path in added:
         if not STEM_RE.match(path.stem):
@@ -357,7 +358,6 @@ def id_errors(
                     "You cannot change the ID after the pull request merges.",
                     Actor.SUBMITTER,
                     "Rename the file to a valid ID.",
-                    web_fix=f"{ask} to a valid ID.",
                 )
             )
             continue
@@ -410,10 +410,13 @@ def id_errors(
                     f"commit {owner.commit[:12]} removed. Registry IDs cannot change.",
                     Actor.SUBMITTER,
                     f"To register this catalog again, name the file {owner.stem}.yaml.",
-                    web_fix=f"{ask} to '{owner.stem}'.",
+                    # The form refuses a generic ID, and the old one can be generic.
+                    web_step="Ask a maintainer in this pull request to rename the file "
+                    f"to {owner.stem}.yaml.",
                 )
             )
-        elif path.stem in GENERIC_IDS:
+        # A duplicate URL needs no second entry, so it needs no clearer ID.
+        elif path.stem in GENERIC_IDS and not holders.get(url or "", set()) - {path.name}:
             errors.append(generic_id_error(path, taken))
         elif gone is not None:
             errors.append(
@@ -423,7 +426,7 @@ def id_errors(
                     "You cannot reuse an ID for another catalog.",
                     Actor.SUBMITTER,
                     "Choose a different filename.",
-                    web_fix=f"{ask} to a different ID.",
+                    web_step=f"Change the `id` in your root catalog. {RESUBMIT_STEP}",
                 )
             )
     return errors
@@ -679,7 +682,7 @@ def check_entry(
         return [
             EntryError(
                 f"{path}: Failed to fetch catalog: {e}",
-                Actor.ANYONE,
+                Actor.EITHER,
                 "The URL can be wrong, or the host can have a fault or an outage. "
                 "Open the URL without signing in. If it does not return the catalog, "
                 "correct the URL or the host.",
@@ -692,11 +695,9 @@ def check_entry(
                 f"  Could not read the catalog ({e}). Its registered URL has not changed, so this does not block the pull request."
             )
             return []
-        if "json" in e.content_type:
+        if "html" not in e.content_type:
             return [
-                EntryError(
-                    f"{path}: {e}.", Actor.PUBLISHER, "Fix the JSON in the hosted catalog file."
-                )
+                EntryError(f"{path}: {e}.", Actor.PUBLISHER, "Make the hosted file valid JSON.")
             ]
         return [
             EntryError(
@@ -714,7 +715,7 @@ def check_entry(
         return [
             EntryError(
                 f"{path}: Error processing catalog: {e}",
-                Actor.ANYONE,
+                Actor.EITHER,
                 "The cause is not known. Check that the URL returns a valid STAC catalog.",
             )
         ]
@@ -764,26 +765,25 @@ def check_entry(
         errors.append(
             EntryError(
                 f"{path}: The validators could not run: {report.error}",
-                Actor.ANYONE,
-                "This error says nothing about the catalog. Try again.",
+                Actor.EITHER,
+                "The validators gave no answer. If the error names a document or a limit, "
+                "ask a maintainer in this pull request. Otherwise, try again.",
             )
         )
     for group in report.groups:
-        message = f"{path}: {group.render()}"
+        actor = Actor.PUBLISHER
+        fix = (
+            "Fix this problem in the hosted catalog. If a schema was not found but "
+            "its URL opens, the catalog needs no change for it."
+        )
         if group.tool == FETCH_TOOL:
-            errors.append(
-                EntryError(
-                    message,
-                    Actor.ANYONE,
-                    "A link can be wrong, or the host can have a fault or an outage. "
-                    "Open the listed URLs. If one does not return its document, "
-                    "correct the link or the host.",
-                )
+            actor = Actor.EITHER
+            fix = (
+                "A link can be wrong, or the host can have a fault or an outage. "
+                "Open the listed URLs. If one does not return its document, "
+                "correct the link or the host."
             )
-        else:
-            errors.append(
-                EntryError(message, Actor.PUBLISHER, "Fix this problem in the hosted catalog.")
-            )
+        errors.append(EntryError(f"{path}: {group.render()}", actor, fix))
     return errors
 
 
@@ -865,9 +865,8 @@ def collect_errors(
         return [
             EntryError(
                 f"The validation run failed before it could check the entry: {e}",
-                Actor.ANYONE,
+                Actor.EITHER,
                 "The cause is not known. If an entry file is not valid YAML, correct it.",
-                web_fix="The cause is not known. Try again.",
             )
         ]
 

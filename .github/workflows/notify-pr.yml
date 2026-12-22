@@ -73,7 +73,8 @@ jobs:
                 | "**\(.[0].actor):** \(.[0].next_step)\n", (.[].message | item), ""
               end' outcome/report.json > errors.md || true
             if [ ! -s errors.md ]; then
-              echo "- The run ended before it recorded a reason." > errors.md
+              echo "- The run ended before it recorded a reason." \
+                "Ask a maintainer in this pull request to run the check again." > errors.md
             fi
             cat errors.md >> comment.md
           fi
