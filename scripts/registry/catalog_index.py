@@ -610,7 +610,7 @@ def sidecar(path: Path) -> dict[str, Any]:
     written = json.loads((table.schema.metadata or {})[b"portolan_registry"])
     # Only the row of a registered catalog has no parent.
     roots = table.filter(pc.equal(pc.list_value_length(table.column("parents")), 0))
-    hosts = Counter(urlsplit(href).netloc for href in roots.column("href").to_pylist())
+    hosts = Counter(urlsplit(href).hostname or "" for href in roots.column("href").to_pylist())
     with open(path, "rb") as f:
         digest = hashlib.file_digest(f, "sha256").hexdigest()
     return {

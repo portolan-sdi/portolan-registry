@@ -480,6 +480,12 @@ class TestFile:
         assert coverage["catalogs"] == 1
         assert coverage["hosts"] == {"ex.org": 1}
 
+    def test_the_sidecar_counts_a_host_once_for_each_spelling(self, tmp_path):
+        urls = ["https://ex.org/a.json", "https://EX.org:443/b.json"]
+        path = tmp_path / INDEX_NAME
+        write_index(build_table([row_of(catalog(), url) for url in urls], generated=FROZEN), path)
+        assert sidecar(path)["coverage"]["hosts"] == {"ex.org": 2}
+
     def test_the_generated_time_is_not_a_change(self, tree):
         later = build_table(walk(tree).rows, generated=datetime(2027, 1, 1, tzinfo=UTC))
         assert same_rows(later, table_of(tree))
