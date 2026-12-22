@@ -12,7 +12,7 @@ import pytest
 from hypothesis import given
 from hypothesis import strategies as st
 
-from registry.catalog_index import INDEX_NAME, data_link
+from registry.catalog_index import INDEX_NAME, SIDECAR_NAME, data_link
 from registry.contract import EXTENSION, SITE_URL, declared_fields, load_schema, schema_url
 from registry.export import PREFIX
 from registry.guides import AGENTS_NAME, README_NAME, TREE_FILES, problems, render_guides
@@ -34,7 +34,7 @@ def render(tree, has_index):
         released=version is not None,
         index_link=data_link(base_url) if has_index else None,
     )
-    files = {*TREE_FILES, *([INDEX_NAME] if has_index else [])}
+    files = {*TREE_FILES, *([INDEX_NAME, SIDECAR_NAME] if has_index else [])}
     if version is None:
         files.add(f"schemas/{EXTENSION}")
     return base_url, texts, files

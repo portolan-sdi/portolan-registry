@@ -39,9 +39,13 @@ STATUSES = {
     "removed": f"The checks failed for {STALE_THRESHOLD_DAYS} days, and the registry stopped its checks. Skip this catalog.",
 }
 
-_INDEX_DESCRIPTION = (
-    "An experimental GeoParquet index with one row for each catalog and collection."
-)
+# The files of a tree that has a catalog index. registry.catalog_index imports
+# this module through registry.contract, so the names are literals here. The
+# build stops when it does not write one of them.
+INDEX_FILES = {
+    "collections.parquet": "An experimental GeoParquet index with one row for each catalog and collection.",
+    "collections.meta.json": "The date, checksum, and covered hosts of the index.",
+}
 
 _REPO_URL = "https://github.com/portolan-sdi/portolan-registry"
 
@@ -132,9 +136,7 @@ def render_guides(
     `index_link` is the link to the catalog index, or None for a tree without
     one, so that no guide points to a missing file.
     """
-    files = dict(TREE_FILES)
-    if index_link is not None:
-        files[index_link["href"].removeprefix(base_url)] = _INDEX_DESCRIPTION
+    files = TREE_FILES if index_link is None else TREE_FILES | INDEX_FILES
     values = {
         "base_url": base_url,
         "schema_url": schema_url,
