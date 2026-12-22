@@ -60,7 +60,7 @@ To validate a published file, use the schema URL that the file declares. A tool 
 
 The `Registry Checks` job runs these contract checks on each pull request:
 
-- `Contract Version` runs [`scripts/contract_compat.py`](../scripts/contract_compat.py) to compare the working schemas with the newest release. It fails if the change requires a larger version increase than the version in the top changelog heading allows. It also fails if a breaking change has an `Unreleased` heading or if a released schema changes.
+- `Contract Version` runs [`scripts/contract_compat.py`](../scripts/contract_compat.py) to compare the working schemas with the newest release. It fails if the change requires a larger version increase than the version in the top changelog heading allows, or if a released schema changes.
 - `Build Site` runs [`scripts/build_site.py`](../scripts/build_site.py) to build each data directory and validate each file against that directory's schemas. It uploads the site as the run's `registry-site` artifact.
 
 The version check can't detect changes to a unit or meaning. For these changes, choose the breaking version yourself.
@@ -77,7 +77,7 @@ The version check can't detect changes to a unit or meaning. For these changes, 
 5. Describe the change under that heading. Use [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) sections, such as `### Added`.
 6. Open a pull request. After it merges, `next/` includes the change.
 
-For a breaking change, release the version in the same pull request. The stored data has one format, so merging a breaking change under an `Unreleased` heading would break the current release line's data. Follow the release instructions in the next section.
+A breaking change can stay under an `Unreleased` heading until you release it. The site builds `next/` and the current release line from the same stored data, so the build must also convert the new data to the released format. It drops new fields itself. For a field that becomes nullable, add the earlier value to `NULL_BEFORE` in [`scripts/registry/contract.py`](../scripts/registry/contract.py). A test fails when a nullable field has no earlier value. `Build Site` reads the committed export, so it finds any other missing conversion only after the next export.
 
 ## Release a version
 
@@ -89,8 +89,7 @@ For a breaking change, release the version in the same pull request. The stored 
    ```
 
 3. Commit `schemas/vX.Y.Z/` and `schema/CHANGELOG.md`, then open a pull request.
-4. If the release is breaking, include the schema change, crawler change, and new export in the same pull request.
-5. If the release is breaking, download the `registry-site` artifact from the `Registry Checks` job so tool authors can test the new line.
-6. If the release is breaking, announce it in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) before you merge.
-7. Merge the pull request. The `Publish Registry Site` workflow deploys the new data directory. The `Tag Contract Release` workflow tags the commit as `export-vX.Y.Z`.
-8. Open `https://registry.portolan-sdi.org/` and check that the page lists the new line.
+4. If the release is breaking, download the `registry-site` artifact from the `Registry Checks` job so tool authors can test the new line.
+5. If the release is breaking, announce it in the [Portolan Google Group](https://groups.google.com/g/portolan) and the [Portolan channel](https://cloudnativegeo.slack.com/archives/C0A1JBH9529) before you merge.
+6. Merge the pull request. The `Publish Registry Site` workflow deploys the new data directory. The `Tag Contract Release` workflow tags the commit as `export-vX.Y.Z`.
+7. Open `https://registry.portolan-sdi.org/` and check that the page lists the new line.

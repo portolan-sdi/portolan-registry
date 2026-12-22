@@ -423,6 +423,64 @@ class TestValidationScope:
         assert self.scope(f) is None
 
 
+class TestItemSizes:
+    ITEM = "https://ex.org/a/1.json"
+    TILE = {"type": "Feature", "assets": {"data": {"href": "./1.tif", "file:size": 100}}}
+    OVERVIEW = {"o": {"href": "./o.tif", "file:size": 7}}
+    LINK = {"rel": "item", "href": "./1.json"}
+
+    def crawl(self, *links, assets=None, docs=None):
+        f = catalog_tree()
+        f.docs["https://ex.org/a/collection.json"] = {
+            "type": "Collection",
+            "assets": assets or {},
+            "links": list(links),
+        }
+        f.docs |= docs or {self.ITEM: self.TILE}
+        result, _ = crawl_and_validate(ROOT, lambda: f, now=FROZEN, validate=lambda d: [])
+        assert result["counts_partial"] is False
+        return result["total_size_bytes"], result["total_size_partial"]
+
+    def test_the_total_includes_item_assets(self):
+        assert self.crawl(self.LINK, assets=self.OVERVIEW) == (107, False)
+
+    @pytest.mark.parametrize("size", [{"file:size": 100}, {}])
+    def test_an_asset_of_the_collection_and_the_item_counts_once(self, size):
+        """One declared size is enough when both list the file."""
+        shared = {"t": {"href": "./1.tif", **size}}
+        assert self.crawl(self.LINK, assets=shared) == (100, False)
+
+    def test_an_item_asset_without_a_size_makes_the_total_partial(self):
+        item = {"type": "Feature", "assets": {"data": {"href": "./1.tif"}}}
+        assert self.crawl(self.LINK, docs={self.ITEM: item}) == (None, True)
+
+    @pytest.mark.parametrize("item", [TimeoutError("slow"), NotFound("404"), "not JSON"])
+    def test_an_item_that_was_not_read_makes_the_total_partial(self, item):
+        got = self.crawl(self.LINK, assets=self.OVERVIEW, docs={self.ITEM: item})
+        assert got == (7, True)
+
+    def test_an_item_outside_the_tree_makes_the_total_partial(self):
+        outside = {"rel": "item", "href": "https://other.org/2.json"}
+        assert self.crawl(self.LINK, outside) == (100, True)
+
+    @pytest.mark.parametrize(("item", "partial"), [(TILE, False), (NotFound("404"), True)])
+    def test_reads_items_that_a_catalog_below_the_collection_groups(self, item, partial):
+        year = {"type": "Catalog", "links": [{"rel": "item", "href": "../1.json"}]}
+        docs = {"https://ex.org/a/2024/catalog.json": year, self.ITEM: item}
+        child = {"rel": "child", "href": "./2024/catalog.json"}
+        got = self.crawl(child, assets=self.OVERVIEW, docs=docs)
+        assert got == (7 if partial else 107, partial)
+
+    def test_an_item_mirror_without_item_links_makes_the_total_partial(self):
+        mirror = {
+            "href": "./items.parquet",
+            "roles": ["collection-mirror"],
+            "table:row_count": 9,
+            "file:size": 5,
+        }
+        assert self.crawl(assets={"items": mirror}) == (5, True)
+
+
 def answered(value):
     return {"validation": {"stac_valid": value, "validation_scope": None}}
 

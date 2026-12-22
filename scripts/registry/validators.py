@@ -34,7 +34,7 @@ from datetime import datetime
 from pathlib import Path
 from typing import Any
 
-from registry.crawl import CrawlResult, crawl_catalog
+from registry.crawl import CrawlResult, crawl_catalog, settle_size
 from registry.entries import normalize_url
 from registry.fetch import HttpFetcher
 from registry.mirror import Mirror, MirroringFetcher, MirrorSource, complete_mirror
@@ -371,6 +371,8 @@ def crawl_and_validate(
 ) -> tuple[CrawlResult, ValidationReport]:
     """Crawl `url`, mirror its metadata, and validate the mirror.
 
+    The mirror reads every item, so the total size gains the item assets here.
+
     Raises as crawl_catalog does when the root cannot be fetched. A validator
     that cannot run does not raise. It sets `report.error`, and `stac_valid`
     becomes None. A mirror that is not a complete copy does the same, and the
@@ -387,6 +389,7 @@ def crawl_and_validate(
         mirror = Mirror(url, mirror_dir)
         result = crawl_catalog(url, MirroringFetcher(source_factory(), mirror), now=now)
         complete_mirror(mirror, source_factory)
+        settle_size(result, mirror.items.values(), complete=mirror.complete())
         if mirror.outside:
             log(f"  Note: {len(mirror.outside)} linked URL(s) outside the tree, not mirrored")
 

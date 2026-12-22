@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 from conftest import FROZEN, FakeFetcher
 
-from registry.crawl import _running, crawl_catalog
+from registry.crawl import _running, asset_sizes, crawl_catalog
 from registry.fetch import NotFound
 
 ROOT = "https://ex.org/catalog.json"
@@ -270,6 +270,70 @@ class TestUnmeasuredSize:
         r = crawl_catalog(ROOT, tree, now=FROZEN)
         assert r["total_size_bytes"] == 6144
         assert r["assets_without_size"] == 1
+
+
+class TestFeatureCount:
+    def crawl(self, *row_counts):
+        """Crawl one collection for each count. None declares no count."""
+        docs = {ROOT: catalog(*(f"./{i}/collection.json" for i in range(len(row_counts))))}
+        for i, rows in enumerate(row_counts):
+            declared = {} if rows is None else {"table:row_count": rows}
+            docs[f"https://ex.org/{i}/collection.json"] = collection(**declared)
+        r = crawl_catalog(ROOT, FakeFetcher(docs=docs), now=FROZEN)
+        return r["feature_count"], r["feature_count_collections"]
+
+    def test_null_when_no_collection_declares_one(self):
+        assert self.crawl(None, None) == (None, 0)
+
+    def test_a_declared_zero_stays_zero(self):
+        assert self.crawl(0) == (0, 1)
+
+    def test_a_partial_sum_says_how_many_collections_it_covers(self):
+        assert self.crawl(5, None, 7) == (12, 2)
+
+    @pytest.mark.parametrize("bad", ["12", -1, True, 1.5])
+    def test_a_value_that_is_not_a_count_is_not_declared(self, bad):
+        assert self.crawl(bad, 3) == (3, 1)
+
+
+class TestAssetSizes:
+    URL = "https://ex.org/c/item.json"
+
+    def test_resolves_each_href(self):
+        doc = {"assets": {"a": {"href": "../d.tif", "file:size": 5}, "b": {"href": "e.tif"}}}
+        assert asset_sizes(self.URL, doc) == {
+            "https://ex.org/d.tif": 5,
+            "https://ex.org/c/e.tif": None,
+        }
+
+    @pytest.mark.parametrize(
+        "assets",
+        [None, [], {"a": None}, {"a": {"file:size": 5}}],
+    )
+    def test_skips_a_malformed_asset(self, assets):
+        assert asset_sizes(self.URL, {"assets": assets}) == {}
+
+    @pytest.mark.parametrize("href", ["//[x/y.tif", "s3://[x]/y.tif"])
+    def test_an_href_that_is_no_url_does_not_raise(self, href):
+        doc = {"assets": {"a": {"href": href, "file:size": 5}}}
+        assert asset_sizes(self.URL, doc) == {href: 5}
+
+    def test_a_size_that_is_not_a_count_is_not_declared(self):
+        doc = {"assets": {"a": {"href": "https://ex.org/x", "file:size": "5"}}}
+        assert asset_sizes(self.URL, doc) == {"https://ex.org/x": None}
+
+    def test_an_asset_url_counts_once_in_a_catalog(self):
+        shared = {"assets": {"d": {"href": "https://ex.org/d.tif", "file:size": 5}}}
+        f = FakeFetcher(
+            docs={
+                ROOT: catalog("./a/collection.json", "./b/collection.json"),
+                "https://ex.org/a/collection.json": collection(**shared),
+                "https://ex.org/b/collection.json": collection(**shared),
+            }
+        )
+        r = crawl_catalog(ROOT, f, now=FROZEN)
+        assert r["total_size_bytes"] == 5
+        assert r["asset_count"] == 2
 
 
 class TestRunningTotal:

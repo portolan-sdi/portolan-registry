@@ -13,6 +13,7 @@ from jsonschema import Draft7Validator
 from registry.contract import (
     COVERAGE,
     EXTENSION,
+    NULL_BEFORE,
     SITE_URL,
     changelog_head,
     declared_fields,
@@ -184,6 +185,20 @@ class TestPublish:
         assert original == kept
 
 
+def test_each_newly_nullable_field_has_an_earlier_value():
+    """Without one, the next export breaks the tree of the released line."""
+
+    def nullable(version):
+        properties = load_schema(EXTENSION, version, root=REPO)["definitions"]["link"]["then"][
+            "properties"
+        ]
+        return {k: '"null"' in json.dumps(v) for k, v in properties.items()}
+
+    working, released = nullable(None), nullable(released_versions(REPO / "schemas")[-1])
+    became_nullable = {k for k, v in released.items() if not v and working.get(k)}
+    assert became_nullable <= NULL_BEFORE.keys()
+
+
 class TestProject:
     EXTENSION = {
         "definitions": {
@@ -191,6 +206,23 @@ class TestProject:
             "link": {"then": {"properties": {"bbox": {}, PREFIX + "id": {}}}},
         }
     }
+
+    @pytest.mark.parametrize(
+        ("declared", "count", "published"),
+        [
+            ("integer", None, 0),
+            ("integer", 7, 7),
+            (["integer", "null"], None, None),
+            (["integer", "null"], 0, 0),
+        ],
+    )
+    def test_a_release_without_null_gets_the_earlier_value(self, declared, count, published):
+        """`next/` shows the null. The current release line keeps its 0."""
+        name = PREFIX + "feature_count"
+        extension = copy.deepcopy(self.EXTENSION)
+        extension["definitions"]["link"]["then"]["properties"][name] = {"type": declared}
+        doc = publish(store(**{name: count}), base_url=BASE, extension_url="x")
+        assert child(project(doc, extension))[name] == published
 
     def test_reads_the_declared_fields(self):
         assert declared_fields(self.EXTENSION) == ({PREFIX + "count"}, {PREFIX + "id"})

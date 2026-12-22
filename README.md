@@ -103,6 +103,8 @@ These fields on each child link show how much of a catalog the registry read:
 - **`portolan_registry:validation_scope`**: The number of catalogs, collections, and items that the catalog links, how many of them the registry checked, and the version of each validator. `rashid` applies the [Portolan rules](https://github.com/portolan-sdi/rashid/blob/main/docs/rules.md), and `stac-node-validator` applies the STAC core and extension schemas. The registry doesn't check a document outside the root catalog's directory.
 - **`portolan_registry:has_readme`** and **`portolan_registry:has_agents_md`**: Whether the root catalog links these files. The registry doesn't report the files of nested catalogs and collections here.
 - **`portolan_registry:item_count`**: The `item` links of each collection. If a collection has none, the registry uses the row count that its item mirror declares.
+- **`portolan_registry:feature_count_collections`**: How many collections declare a row count. `portolan_registry:feature_count` is the sum over these collections. It is null when no collection declares a row count.
+- **`portolan_registry:total_size_partial`**: Whether `portolan_registry:total_size_bytes` is too low because the registry couldn't read every item or some assets declare no size.
 - **`portolan_registry:assets_without_size`**: How many collection assets declare no size. `portolan_registry:total_size_bytes` leaves them out.
 
 The [extension schema](./schema/extension.json) defines every field.
