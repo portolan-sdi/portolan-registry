@@ -219,18 +219,57 @@ class TestItemCount:
         assert r["counts_partial"] is True
 
 
+class TestItemMirror:
+    """A collection can publish its items as one Parquet file and link none.
+
+    In December 2026, 354 registered collections did this, and the export
+    said that they held zero items.
+    """
+
+    @staticmethod
+    def crawl(asset, links=()):
+        mirror = {"href": "./items.parquet", "roles": ["collection-mirror"], **asset}
+        doc = {**collection(links=list(links)), "assets": {"items": mirror}}
+        docs = {ROOT: catalog("./c/collection.json"), "https://ex.org/c/collection.json": doc}
+        return crawl_catalog(ROOT, FakeFetcher(docs=docs), now=FROZEN)
+
+    def test_uses_the_declared_row_count(self):
+        r = self.crawl({"table:row_count": 624030})
+        assert (r["item_count"], r["counts_partial"]) == (624030, False)
+
+    def test_an_empty_mirror_is_a_measured_zero(self):
+        r = self.crawl({"table:row_count": 0})
+        assert (r["item_count"], r["counts_partial"]) == (0, False)
+
+    @pytest.mark.parametrize("asset", [{}, {"table:row_count": None}, {"table:row_count": -1}])
+    def test_a_mirror_with_no_usable_row_count_is_not_measured(self, asset):
+        r = self.crawl(asset)
+        assert (r["item_count"], r["counts_partial"]) == (None, True)
+
+    def test_item_links_come_first(self):
+        """The spec makes the item JSON normative and the mirror a copy."""
+        r = self.crawl({"table:row_count": 9}, links=[{"rel": "item", "href": "./1.json"}])
+        assert (r["item_count"], r["counts_partial"]) == (1, False)
+
+    def test_another_table_asset_is_not_an_item_mirror(self):
+        r = self.crawl({"roles": ["data"], "table:row_count": 9})
+        assert (r["item_count"], r["counts_partial"]) == (0, False)
+
+
 class TestUnmeasuredSize:
     def test_null_when_nothing_declares_a_size(self, unmeasured):
         r = crawl_catalog(ROOT, unmeasured, now=FROZEN)
         assert r["total_size_bytes"] is None
         # The assets are there; only their sizes are missing.
         assert r["asset_count"] == 2
+        assert r["assets_without_size"] == 2
 
     def test_keeps_a_partial_measurement(self, tree):
         # coastal declares one size and omits another. A sum from some sized
         # assets is still a measurement, so it stays a number.
         r = crawl_catalog(ROOT, tree, now=FROZEN)
         assert r["total_size_bytes"] == 6144
+        assert r["assets_without_size"] == 1
 
 
 class TestRunningTotal:

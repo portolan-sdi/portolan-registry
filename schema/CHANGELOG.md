@@ -19,6 +19,21 @@ the [schema guide](./README.md). The `Contract Version` check reads the first
   registry's check.
 - `portolan_registry:issues` on each child link. It holds the issue tracker
   that the catalog declares and whether the page is public.
+- `portolan_registry:validation_scope` on each child link. It holds the number
+  of documents that the catalog links, the number that the registry checked,
+  and the version of each validator.
+- `portolan_registry:assets_without_size` on each child link. It counts the
+  assets that `portolan_registry:total_size_bytes` leaves out.
+- Descriptions of `portolan_registry:collection_count`,
+  `portolan_registry:feature_count`, `portolan_registry:asset_count`,
+  `portolan_registry:has_agents_md`, and `portolan_registry:has_readme`.
+
+### Fixed
+
+- `portolan_registry:item_count` now includes the items of a collection that
+  links no items and publishes an item mirror with a `table:row_count`. The
+  count was zero for such a collection. An item mirror with no row count now
+  sets `portolan_registry:counts_partial`.
 
 ## [0.1.0] - 2026-10-30
 

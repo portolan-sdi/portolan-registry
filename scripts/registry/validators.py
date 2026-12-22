@@ -250,6 +250,23 @@ def validate_mirror(mirror_dir: Path) -> list[Finding]:
         return rashid.result() + snv.result()
 
 
+def validator_versions(*, run: Runner = subprocess.run) -> list[dict[str, str]]:
+    """The release of each validator. Raises ValidatorError if rashid reports none."""
+    proc = _run(["rashid", "--version"], run)
+    match = re.search(r"\d+\.\d+\.\d+[^\s,;)]*", proc.stdout)
+    if proc.returncode != 0 or match is None:
+        raise ValidatorError("rashid reported no version")
+    # npm ci installs the exact pin that package.json holds.
+    package = json.loads((SNV_RUNNER.parent / "package.json").read_text())
+    return [
+        {"name": "rashid", "version": match.group()},
+        {
+            "name": "stac-node-validator",
+            "version": package["dependencies"]["stac-node-validator"],
+        },
+    ]
+
+
 def _fetch_findings(failures: Iterable[str]) -> list[Finding]:
     return [
         Finding(
@@ -268,6 +285,12 @@ def settle_stac_valid(
 ) -> None:
     """Keep the last published `stac_valid` when this run has no answer.
 
+    Its `validation_scope` stays with it, because the scope describes the run
+    that gave the answer.
+    A run that finds an error is an answer even if some documents did not
+    fetch. Its smaller `documents_checked` is published on purpose, as the
+    crawl's own counts are, because the answer covers no more than that.
+
     A run with no answer is a slow host or a broken tool, not news about the
     catalog. Without this, each such night would write and commit the export.
     A catalog with no published answer keeps None. So does a catalog whose
@@ -281,6 +304,7 @@ def settle_stac_valid(
     if isinstance(previous, bool):
         log(f"  Note: no validator answer this run, so stac_valid stays {previous}")
         result["validation"]["stac_valid"] = previous
+        result["validation"]["validation_scope"] = link.get("portolan_registry:validation_scope")
 
 
 def _same_catalog(url: str, previous_link: Mapping[str, Any] | None) -> Mapping[str, Any] | None:
@@ -368,6 +392,7 @@ def crawl_and_validate(
 
         findings = _fetch_findings([*result["fetch_failures"], *mirror.failures])
         report = ValidationReport()
+        scope = None
         problem = mirror.problem()
         if problem is not None:
             # A verdict on an incomplete copy says nothing about the catalog.
@@ -375,9 +400,16 @@ def crawl_and_validate(
         else:
             try:
                 findings.extend(validate(mirror_dir))
+                linked, checked = mirror.document_counts()
+                scope = {
+                    "documents_linked": linked,
+                    "documents_checked": checked,
+                    "validators": validator_versions(),
+                }
             except ValidatorError as e:
                 report.error = str(e)
         report.groups = group_findings(findings)
 
     result["validation"]["stac_valid"] = report.passed
+    result["validation"]["validation_scope"] = None if report.passed is None else scope
     return result, report

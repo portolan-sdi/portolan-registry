@@ -74,6 +74,7 @@
       "portolan_registry:item_count": 5,
       "portolan_registry:asset_count": 3,
       "portolan_registry:total_size_bytes": 6144,
+      "portolan_registry:assets_without_size": 1,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "2019-03-01T00:00:00Z",
@@ -84,6 +85,7 @@
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": null,
+      "portolan_registry:validation_scope": null,
       "portolan_registry:stac_invalid_since": null,
       "portolan_registry:has_agents_md": true,
       "portolan_registry:has_readme": true,

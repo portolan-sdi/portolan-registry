@@ -280,6 +280,7 @@ def main(argv: list[str] | None = None) -> int:
                 # would claim an empty catalog.
                 "portolan_registry:item_count": None,
                 "portolan_registry:total_size_bytes": None,
+                "portolan_registry:assets_without_size": None,
                 "portolan_registry:counts_partial": True,
                 # Never crawled, so no collection's interval was read.
                 "portolan_registry:temporal_extent": None,
@@ -288,6 +289,7 @@ def main(argv: list[str] | None = None) -> int:
                 # signal. Null is what it publishes for a validation that
                 # never ran.
                 "portolan_registry:stac_valid": None,
+                "portolan_registry:validation_scope": None,
                 "portolan_registry:stac_invalid_since": None,
                 "portolan_registry:has_agents_md": False,
                 "portolan_registry:has_readme": False,

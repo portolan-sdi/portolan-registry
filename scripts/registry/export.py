@@ -78,6 +78,9 @@ CARRIED_DEFAULTS: dict[str, object] = {
     # Null is what child_link writes when the root declares no such link.
     PREFIX + "vcs": None,
     PREFIX + "issues": None,
+    # Null is "not measured", for a link older than these fields.
+    PREFIX + "assets_without_size": None,
+    PREFIX + "validation_scope": None,
 }
 
 
@@ -224,9 +227,9 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             "portolan_registry:item_count": catalog.get("item_count"),
             "portolan_registry:asset_count": catalog.get("asset_count", 0),
             "portolan_registry:total_size_bytes": catalog.get("total_size_bytes"),
+            "portolan_registry:assets_without_size": catalog.get("assets_without_size"),
             # True when the counts above are a floor: a child failed to fetch,
-            # or a collection listed its items behind an endpoint the crawler
-            # does not page.
+            # or a collection has items that it neither links nor counts.
             "portolan_registry:counts_partial": catalog.get("counts_partial", False),
             # [start, end] over every collection beneath the catalog: the
             # earliest start and the latest end. A null end is an open
@@ -240,6 +243,9 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # metadata tree (registry.validators). Null when the validators
             # did not run or could not finish.
             "portolan_registry:stac_valid": validation.get("stac_valid"),
+            # How many documents that verdict covers, and which validator
+            # releases gave it. Null when there is no verdict.
+            "portolan_registry:validation_scope": validation.get("validation_scope"),
             # First detection of the current validation failure, set by
             # registry.validators.settle_stac_invalid_since.
             "portolan_registry:stac_invalid_since": validation.get("stac_invalid_since"),

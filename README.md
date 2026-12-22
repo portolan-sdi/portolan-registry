@@ -96,6 +96,17 @@ Each release line directory, such as `v0.1/`, contains these files:
 - **`collections.parquet`**: An experimental catalog index as a GeoParquet 1.1 file. It has one row for each catalog and each collection in every registered catalog.
 - **`collections.meta.json`**: The date, SHA-256 checksum, and covered hosts of `collections.parquet`.
 
+#### What the checks and counts cover
+
+These fields on each child link show how much of a catalog the registry read:
+
+- **`portolan_registry:validation_scope`**: The number of catalogs, collections, and items that the catalog links, how many of them the registry checked, and the version of each validator. `rashid` applies the [Portolan rules](https://github.com/portolan-sdi/rashid/blob/main/docs/rules.md), and `stac-node-validator` applies the STAC core and extension schemas. The registry doesn't check a document outside the root catalog's directory.
+- **`portolan_registry:has_readme`** and **`portolan_registry:has_agents_md`**: Whether the root catalog links these files. The registry doesn't report the files of nested catalogs and collections here.
+- **`portolan_registry:item_count`**: The `item` links of each collection. If a collection has none, the registry uses the row count that its item mirror declares.
+- **`portolan_registry:assets_without_size`**: How many collection assets declare no size. `portolan_registry:total_size_bytes` leaves them out.
+
+The [extension schema](./schema/extension.json) defines every field.
+
 #### Catalog index
 
 Use `collections.parquet` to search the collections of all registered catalogs with one query. The file follows the catalog index layout in the [incubating Portolan specification](https://github.com/portolan-sdi/portolan-spec/blob/main/specs/incubating/stac-geoparquet.md). `catalog.json` and `catalogs.json` link to the file with `rel: "data"` and `type: "application/vnd.apache.parquet"`.

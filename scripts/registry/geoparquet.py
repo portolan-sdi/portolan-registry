@@ -62,6 +62,7 @@ FIELD_TYPES: dict[str, pa.DataType] = {
     PREFIX + "item_count": pa.int64(),
     PREFIX + "asset_count": pa.int64(),
     PREFIX + "total_size_bytes": pa.int64(),
+    PREFIX + "assets_without_size": pa.int64(),
     PREFIX + "counts_partial": pa.bool_(),
     PREFIX + "temporal_extent": pa.list_(pa.string()),
     PREFIX + "last_crawled": pa.string(),
@@ -69,6 +70,13 @@ FIELD_TYPES: dict[str, pa.DataType] = {
     PREFIX + "stale_since": pa.string(),
     PREFIX + "failure_reason": pa.string(),
     PREFIX + "stac_valid": pa.bool_(),
+    PREFIX + "validation_scope": pa.struct(
+        [
+            ("documents_linked", pa.int64()),
+            ("documents_checked", pa.int64()),
+            ("validators", pa.list_(pa.struct([("name", pa.string()), ("version", pa.string())]))),
+        ]
+    ),
     PREFIX + "stac_invalid_since": pa.string(),
     PREFIX + "has_agents_md": pa.bool_(),
     PREFIX + "has_readme": pa.bool_(),
