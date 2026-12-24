@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-23T02:06:33.392446+00:00",
+  "generated": "2026-12-24T02:23:40.807165+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-23T02:06:33.392446+00:00",
+  "registry_generated": "2026-12-24T02:23:40.807165+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -47937,7 +47937,7 @@
     },
     {
       "id": "dynamical-org",
-      "collection_count": 55,
+      "collection_count": 57,
       "collections": [
         {
           "id": "noaa-gfs-analysis",
@@ -48182,6 +48182,26 @@
         {
           "id": "noaa-mrms-conus-analysis-hourly",
           "title": "NOAA MRMS CONUS analysis, hourly",
+          "bbox": [
+            -129.995,
+            20.005,
+            -60.005,
+            54.995
+          ]
+        },
+        {
+          "id": "noaa-mrms-conus-analysis-2-minute-0-005-degree-virtual",
+          "title": "NOAA MRMS CONUS analysis, 2-minute, 0.005 degree, virtual",
+          "bbox": [
+            -129.9975,
+            20.0025,
+            -60.0025,
+            54.9975
+          ]
+        },
+        {
+          "id": "noaa-mrms-conus-analysis-2-minute-0-01-degree-virtual",
+          "title": "NOAA MRMS CONUS analysis, 2-minute, 0.01 degree, virtual",
           "bbox": [
             -129.995,
             20.005,
@@ -60795,8 +60815,8 @@
           "id": "bg",
           "title": "Field blocks for Bulgaria",
           "bbox": [
-            22.2285,
-            41.1891,
+            22.3223,
+            41.1916,
             28.6233,
             44.2802
           ]
@@ -61475,10 +61495,10 @@
           "id": "sk",
           "title": "Slovakia Agricultural Land Identification System",
           "bbox": [
-            16.6656,
-            47.649,
-            22.5844,
-            49.6991
+            16.8364,
+            47.7344,
+            22.5333,
+            49.599
           ]
         },
         {
@@ -72712,7 +72732,7 @@
           "title": "NHESP Estimated Habitats of Rare Wildlife",
           "bbox": [
             -73.5329,
-            41.2148,
+            41.1964,
             -69.8302,
             42.863
           ]
@@ -72762,7 +72782,7 @@
           "title": "NHESP Priority Habitats of Rare Species",
           "bbox": [
             -73.5329,
-            41.2148,
+            41.1964,
             -69.8302,
             42.863
           ]
@@ -100113,8 +100133,8 @@
           "bbox": [
             -73.4104,
             42.7612,
-            -71.7942,
-            45.0119
+            -71.8131,
+            45.012
           ]
         },
         {
