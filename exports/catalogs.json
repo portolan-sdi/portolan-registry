@@ -4,8 +4,8 @@
   "id": "portolan-registry",
   "title": "Portolan Registry",
   "description": "A unified registry of Portolan catalogs. Each child link points to a registered cloud-native STAC catalog.",
-  "generated": "2026-12-24T02:23:40.807165+00:00",
-  "count": 129,
+  "generated": "2026-12-25T02:23:30.884034+00:00",
+  "count": 139,
   "links": [
     {
       "rel": "root",
@@ -79,8 +79,8 @@
         "2022-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -171,8 +171,8 @@
         "2025-01-28T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -271,8 +271,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -350,8 +350,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -486,8 +486,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -573,8 +573,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -759,8 +759,8 @@
         "1990-01-01T00:00:00Z",
         "1990-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -845,8 +845,8 @@
         "2010-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1001,8 +1001,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1097,8 +1097,8 @@
         "2025-02-02T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1194,8 +1194,8 @@
         "1984-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1319,8 +1319,8 @@
         "2021-09-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1393,8 +1393,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -1476,8 +1476,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1555,8 +1555,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1638,14 +1638,101 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 25,
         "documents_checked": 25,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/chelsa/catalog.json",
+      "type": "application/json",
+      "title": "CHELSA V2.1 climatologies",
+      "bbox": [
+        -180.0,
+        -90.0,
+        180.0,
+        89.999928
+      ],
+      "portolan_registry:id": "chelsa",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/chelsa/_assets/logo.png",
+        "type": "image/png",
+        "title": "Portolan Mirrors logo (the host's)"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/chelsa",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/chelsa/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T23:04:34Z",
+      "portolan_registry:first_registered": "2026-12-25T02:49:50+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Swiss Federal Institute for Forest, Snow and Landscape Research WSL",
+          "url": "https://www.chelsa-climate.org/"
+        }
+      ],
+      "portolan_registry:processors": [],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/chelsa"
+      },
+      "portolan_registry:licenses": {
+        "CC0-1.0": 3
+      },
+      "portolan_registry:collection_count": 3,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": 11,
+      "portolan_registry:asset_count": 18,
+      "portolan_registry:total_size_bytes": 1052861285941,
+      "portolan_registry:total_size_partial": true,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": true,
+      "portolan_registry:temporal_extent": [
+        "1941-01-01T00:00:00Z",
+        "2100-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 2580,
+        "documents_checked": 2580,
         "validators": [
           {
             "name": "rashid",
@@ -1720,8 +1807,8 @@
         "1965-10-02T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1812,8 +1899,8 @@
         "2010-12-12T04:04:00Z",
         "2020-11-12T00:11:22Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1904,8 +1991,8 @@
         "2017-01-01T00:00:00Z",
         "2018-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -1992,8 +2079,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2073,8 +2160,8 @@
         "2025-06-10T00:00:00Z",
         "2025-06-10T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2188,8 +2275,8 @@
         "1981-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2301,8 +2388,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2377,8 +2464,8 @@
         "2017-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -2443,8 +2530,8 @@
         "2001-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2524,8 +2611,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2606,8 +2693,8 @@
         "2000-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2683,8 +2770,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2759,8 +2846,8 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -2841,14 +2928,102 @@
         "1984-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 3533,
         "documents_checked": 3533,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/esa-worldcover/catalog.json",
+      "type": "application/json",
+      "title": "ESA WorldCover 10 m",
+      "bbox": [
+        -180.0,
+        -60,
+        180.0,
+        84
+      ],
+      "portolan_registry:id": "esa-worldcover",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": null,
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/esa-worldcover",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/esa-worldcover/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T22:05:34Z",
+      "portolan_registry:first_registered": "2026-12-25T01:06:56+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "ESA WorldCover consortium, led by VITO",
+          "url": "https://vito.be"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "ESA WorldCover consortium, led by VITO",
+          "url": "https://vito.be"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/esa-worldcover"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": null,
+      "portolan_registry:asset_count": 17,
+      "portolan_registry:total_size_bytes": 247851098742,
+      "portolan_registry:total_size_partial": true,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": true,
+      "portolan_registry:temporal_extent": [
+        "2020-01-01T00:00:00Z",
+        "2021-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 5879,
+        "documents_checked": 5879,
         "validators": [
           {
             "name": "rashid",
@@ -2927,8 +3102,8 @@
         "2019-01-01T00:00:00Z",
         "2025-01-01T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3058,8 +3233,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3150,8 +3325,8 @@
         "2025-12-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3207,7 +3382,7 @@
         "href": "https://github.com/gsueur/osm-geoparquet/issues",
         "status": "reachable"
       },
-      "portolan_registry:updated": "2026-12-23T12:42:18Z",
+      "portolan_registry:updated": "2026-12-24T22:11:52Z",
       "portolan_registry:first_registered": "2026-10-01T12:19:08+00:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -3230,20 +3405,20 @@
         "CC-PDM-1.0": 1
       },
       "portolan_registry:collection_count": 1,
-      "portolan_registry:feature_count": 97927567,
+      "portolan_registry:feature_count": 97944210,
       "portolan_registry:feature_count_collections": 1,
       "portolan_registry:item_count": 0,
       "portolan_registry:asset_count": 2513,
-      "portolan_registry:total_size_bytes": 35943211585,
+      "portolan_registry:total_size_bytes": 35949002596,
       "portolan_registry:total_size_partial": false,
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "2002-03-04T00:00:00Z",
-        "2026-12-23T23:59:59Z"
+        "2026-12-24T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3331,8 +3506,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -3428,8 +3603,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4137,8 +4312,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4220,8 +4395,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4303,8 +4478,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4395,8 +4570,8 @@
         "2024-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4481,8 +4656,8 @@
       "portolan_registry:assets_without_size": 39,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4569,8 +4744,8 @@
         "1975-01-01T00:00:00Z",
         "2030-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -4657,8 +4832,8 @@
         "1985-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5169,8 +5344,8 @@
         "2005-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -5252,8 +5427,8 @@
         "1902-01-01T00:00:00Z",
         "2018-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5344,8 +5519,8 @@
         "2024-12-01T00:00:00Z",
         "2026-11-01T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5427,8 +5602,8 @@
         "1985-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5523,8 +5698,8 @@
         "1984-03-16T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5647,8 +5822,8 @@
         "2026-12-01T20:58:13Z",
         "2026-12-01T20:58:13Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5735,8 +5910,8 @@
         "2025-01-07T00:02:35Z",
         "2025-01-20T23:57:35Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5870,8 +6045,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -5958,8 +6133,8 @@
         "2000-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6073,8 +6248,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6163,8 +6338,8 @@
         "2022-01-01T00:00:00Z",
         "2022-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6257,8 +6432,8 @@
         "2025-10-29T00:00:00Z",
         "2025-11-04T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6330,8 +6505,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6413,14 +6588,110 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 15,
         "documents_checked": 15,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/io-lulc-annual/catalog.json",
+      "type": "application/json",
+      "title": "Impact Observatory 10 m Annual Land Use Land Cover",
+      "bbox": [
+        -180.0,
+        -79.999956,
+        180.0,
+        83.961347
+      ],
+      "portolan_registry:id": "io-lulc-annual",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/io-lulc-annual/_assets/logo.png",
+        "type": "image/png",
+        "title": "Impact Observatory"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/io-lulc-annual",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/io-lulc-annual/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T22:28:13Z",
+      "portolan_registry:first_registered": "2026-12-24T23:40:37+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Impact Observatory",
+          "url": "https://www.impactobservatory.com/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Impact Observatory",
+          "url": "https://www.impactobservatory.com/"
+        },
+        {
+          "name": "Microsoft",
+          "url": "https://planetarycomputer.microsoft.com/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/io-lulc-annual"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 1
+      },
+      "portolan_registry:collection_count": 1,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": 6654,
+      "portolan_registry:asset_count": 13,
+      "portolan_registry:total_size_bytes": 556142721372,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2017-01-01T00:00:00Z",
+        "2025-12-31T23:59:59.995000Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 7205,
+        "documents_checked": 7205,
         "validators": [
           {
             "name": "rashid",
@@ -6508,8 +6779,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6590,8 +6861,8 @@
         "2026-09-23T00:00:00Z",
         "2026-09-23T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6656,8 +6927,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6730,8 +7001,8 @@
       "portolan_registry:assets_without_size": 31,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -6814,8 +7085,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -6950,8 +7221,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7042,8 +7313,8 @@
         "1990-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7125,8 +7396,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7208,8 +7479,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7295,8 +7566,8 @@
         "2023-06-13T00:00:00Z",
         "2024-04-30T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7521,8 +7792,8 @@
         null,
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7578,7 +7849,7 @@
         "href": "https://github.com/gsueur/osm-geoparquet/issues",
         "status": "reachable"
       },
-      "portolan_registry:updated": "2026-12-17T16:50:45Z",
+      "portolan_registry:updated": "2026-12-24T17:29:57Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -7605,26 +7876,118 @@
         "other": 312
       },
       "portolan_registry:collection_count": 312,
-      "portolan_registry:feature_count": 5912432,
+      "portolan_registry:feature_count": 5912498,
       "portolan_registry:feature_count_collections": 312,
       "portolan_registry:item_count": 0,
       "portolan_registry:asset_count": 1248,
-      "portolan_registry:total_size_bytes": 4072293906,
+      "portolan_registry:total_size_bytes": 4072373586,
       "portolan_registry:total_size_partial": false,
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "1965-01-01T00:00:00Z",
-        "2026-12-17T16:55:38Z"
+        "2026-12-24T17:34:06Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 321,
         "documents_checked": 321,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/mapterhorn/catalog.json",
+      "type": "application/json",
+      "title": "Mapterhorn terrain tiles",
+      "bbox": [
+        -180.0,
+        -85.0511287798066,
+        180.0,
+        85.0511287798066
+      ],
+      "portolan_registry:id": "mapterhorn",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/mapterhorn/_assets/icon.png",
+        "type": "image/png",
+        "title": "Catalog icon: hillshade of the Matterhorn massif from Mapterhorn Terrain (tools/render_thumbnails.py)"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/mapterhorn",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/mapterhorn/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-25T00:25:42Z",
+      "portolan_registry:first_registered": "2026-12-25T03:05:11+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Mapterhorn",
+          "url": "https://mapterhorn.com"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Mapterhorn",
+          "url": "https://mapterhorn.com"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/mapterhorn"
+      },
+      "portolan_registry:licenses": {
+        "other": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": 150,
+      "portolan_registry:feature_count_collections": 1,
+      "portolan_registry:item_count": null,
+      "portolan_registry:asset_count": 17,
+      "portolan_registry:total_size_bytes": 9934697503870,
+      "portolan_registry:total_size_partial": true,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": true,
+      "portolan_registry:temporal_extent": [
+        "2026-09-11T05:54:28Z",
+        "2026-09-14T05:51:24Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 538,
+        "documents_checked": 538,
         "validators": [
           {
             "name": "rashid",
@@ -7709,8 +8072,8 @@
         "2021-09-08T15:55:52.000Z",
         "2026-12-23T15:11:24.000Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7790,8 +8153,8 @@
         "2024-01-01T00:00:00Z",
         "2024-12-01T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -7877,8 +8240,8 @@
         "2020-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8004,8 +8367,8 @@
         "0059-03-01T00:00:00Z",
         "2031-12-22T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8091,8 +8454,8 @@
         "2017-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8194,8 +8557,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8251,7 +8614,7 @@
         "href": "https://github.com/portolan-mirrors/firms-catalog/issues",
         "status": "reachable"
       },
-      "portolan_registry:updated": "2026-12-23T23:12:32Z",
+      "portolan_registry:updated": "2026-12-24T23:34:39Z",
       "portolan_registry:first_registered": "2026-11-03T09:35:48+00:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -8269,20 +8632,20 @@
         "CC0-1.0": 1
       },
       "portolan_registry:collection_count": 1,
-      "portolan_registry:feature_count": 645529105,
+      "portolan_registry:feature_count": 645611525,
       "portolan_registry:feature_count_collections": 1,
       "portolan_registry:item_count": 27,
       "portolan_registry:asset_count": 9,
-      "portolan_registry:total_size_bytes": 26839599022,
+      "portolan_registry:total_size_bytes": 26825988066,
       "portolan_registry:total_size_partial": false,
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "2000-11-01T00:13:00Z",
-        "2026-12-23T20:36:00Z"
+        "2026-12-24T20:59:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8373,8 +8736,8 @@
         "2022-05-13T00:00:00Z",
         "2022-05-13T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8465,8 +8828,8 @@
         "2023-07-01T00:00:00Z",
         "2026-06-30T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8561,8 +8924,8 @@
         "2023-01-10T17:44:39Z",
         "2026-11-15T15:52:05Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8643,8 +9006,8 @@
         "2025-10-21T06:00:00Z",
         "2025-11-05T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8748,8 +9111,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8868,8 +9231,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -8989,8 +9352,8 @@
         "2010-01-01T00:00:00Z",
         "2025-11-17T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9085,8 +9448,8 @@
         "2016-01-01T00:00:00Z",
         "2017-05-17T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -9181,8 +9544,8 @@
         "2002-01-01T00:00:00Z",
         "2026-12-19T11:10:04Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9271,8 +9634,8 @@
         "0206-08-06T23:50:39Z",
         "2026-10-06T14:52:10.506000Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -9369,8 +9732,8 @@
         "2011-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9455,8 +9818,8 @@
         "1967-04-01T00:00:00Z",
         "2025-09-09T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9547,8 +9910,8 @@
         "2022-10-12T18:01:24Z",
         "2026-12-22T18:18:31Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9643,14 +10006,107 @@
         "2026-12-01T20:58:13Z",
         "2026-12-22T21:21:12Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 17,
         "documents_checked": 17,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/osm-layercake/catalog.json",
+      "type": "application/json",
+      "title": "OpenStreetMap Layercake",
+      "bbox": [
+        -180.0,
+        -89.9990959,
+        180.0,
+        90.0
+      ],
+      "portolan_registry:id": "osm-layercake",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/osm-layercake/_assets/icon.png",
+        "type": "image/png",
+        "title": "OpenStreetMap Layercake catalog icon (tools/icon.py)"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/osm-layercake",
+        "status": "verified",
+        "path": "catalog"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/osm-layercake/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T23:08:32Z",
+      "portolan_registry:first_registered": "2026-12-25T00:48:21+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "OpenStreetMap contributors",
+          "url": "https://www.openstreetmap.org/copyright"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "OpenStreetMap US",
+          "url": "https://layercake.openstreetmap.us/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/osm-layercake"
+      },
+      "portolan_registry:licenses": {
+        "ODbL-1.0": 9
+      },
+      "portolan_registry:collection_count": 9,
+      "portolan_registry:feature_count": 1323185281,
+      "portolan_registry:feature_count_collections": 9,
+      "portolan_registry:item_count": 9,
+      "portolan_registry:asset_count": 81,
+      "portolan_registry:total_size_bytes": 100013885287,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2006-03-22T20:54:52Z",
+        "2026-12-03T12:59:21Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 19,
+        "documents_checked": 19,
         "validators": [
           {
             "name": "rashid",
@@ -9726,8 +10182,8 @@
       "portolan_registry:assets_without_size": 67,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -9888,8 +10344,8 @@
         "2017-01-27T14:08:34Z",
         "2026-11-18T00:00:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -9979,8 +10435,8 @@
         "2026-08-26T11:27:09Z",
         "2026-12-12T01:57:15Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10076,8 +10532,8 @@
         null,
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10162,8 +10618,8 @@
         "2023-10-11T15:28:40.187000Z",
         "2026-12-18T07:52:17.898104Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -10182,6 +10638,98 @@
         ]
       },
       "portolan_registry:stac_invalid_since": "2026-10-21T18:00:06.870049+00:00",
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/planet-tanager-core-imagery/catalog.json",
+      "type": "application/json",
+      "title": "Planet Tanager Core Imagery",
+      "bbox": [
+        -158.58874500600015,
+        -34.97993090173719,
+        165.12249253423218,
+        76.06218747985285
+      ],
+      "portolan_registry:id": "planet-tanager-core-imagery",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/planet-tanager-core-imagery/_assets/icon.png",
+        "type": "image/png",
+        "title": "Tanager spectrum icon"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/planet-tanager-core-imagery",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/planet-tanager-core-imagery/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T20:12:57Z",
+      "portolan_registry:first_registered": "2026-12-24T21:33:51+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Planet Labs PBC",
+          "url": "https://www.planet.com"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Planet Labs PBC",
+          "url": "https://www.planet.com"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/planet-tanager-core-imagery"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 9
+      },
+      "portolan_registry:collection_count": 9,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": 276,
+      "portolan_registry:asset_count": 58,
+      "portolan_registry:total_size_bytes": 1065578653197,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2024-09-25T18:55:04.870339Z",
+        "2025-10-29T16:55:01.943591Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 286,
+        "documents_checked": 286,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
       "portolan_registry:has_agents_md": true,
       "portolan_registry:has_readme": true,
       "portolan_registry:deprecated": false,
@@ -10241,8 +10789,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10367,8 +10915,8 @@
         "2009-05-15T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10466,8 +11014,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10519,7 +11067,7 @@
         "href": "https://github.com/taylor-geospatial/s2-stac-geoparquet/issues",
         "status": "reachable"
       },
-      "portolan_registry:updated": "2026-12-23T05:16:58Z",
+      "portolan_registry:updated": "2026-12-24T04:59:47Z",
       "portolan_registry:first_registered": "2026-11-26T21:44:24+00:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -10550,11 +11098,11 @@
         "CC-BY-SA-3.0-IGO": 4
       },
       "portolan_registry:collection_count": 4,
-      "portolan_registry:feature_count": 90041893,
+      "portolan_registry:feature_count": 90067614,
       "portolan_registry:feature_count_collections": 4,
       "portolan_registry:item_count": 23,
       "portolan_registry:asset_count": 14,
-      "portolan_registry:total_size_bytes": 63766577042,
+      "portolan_registry:total_size_bytes": 63788244356,
       "portolan_registry:total_size_partial": true,
       "portolan_registry:assets_without_size": 6,
       "portolan_registry:counts_partial": false,
@@ -10562,14 +11110,106 @@
         "2015-10-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 28,
         "documents_checked": 28,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/satellogic-earthview/catalog.json",
+      "type": "application/json",
+      "title": "Satellogic EarthView",
+      "bbox": [
+        -158.00360706174618,
+        -55.119705889351295,
+        176.43539073636506,
+        69.51524962896879
+      ],
+      "portolan_registry:id": "satellogic-earthview",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/satellogic-earthview/_assets/icon.png",
+        "type": "image/png",
+        "title": "Satellogic EarthView catalog icon"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/satellogic-earthview",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/satellogic-earthview/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T19:59:15Z",
+      "portolan_registry:first_registered": "2026-12-24T21:13:07+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Satellogic",
+          "url": "https://www.satellogic.com"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Satellogic",
+          "url": "https://www.satellogic.com"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/satellogic-earthview"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 1
+      },
+      "portolan_registry:collection_count": 1,
+      "portolan_registry:feature_count": 7095985,
+      "portolan_registry:feature_count_collections": 1,
+      "portolan_registry:item_count": 69,
+      "portolan_registry:asset_count": 5,
+      "portolan_registry:total_size_bytes": 594171182,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2022-07-01T08:57:11.523296Z",
+        "2022-12-30T21:40:08.937786Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 71,
+        "documents_checked": 71,
         "validators": [
           {
             "name": "rashid",
@@ -10645,8 +11285,8 @@
       "portolan_registry:assets_without_size": 3,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -10728,8 +11368,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10824,8 +11464,8 @@
         "2017-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -10932,8 +11572,8 @@
         "2017-01-01T00:00:00Z",
         "2026-07-23T11:09:51Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11021,8 +11661,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11113,8 +11753,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11192,8 +11832,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": false,
@@ -11279,8 +11919,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11366,8 +12006,8 @@
         "2023-07-01T00:00:00Z",
         "2025-10-29T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11453,14 +12093,106 @@
         "2013-01-09T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 9,
         "documents_checked": 9,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/umbra-open-data/catalog.json",
+      "type": "application/json",
+      "title": "Umbra Open SAR Data",
+      "bbox": [
+        -179.05280278871217,
+        -78.82238304180152,
+        179.91523083458148,
+        77.15990810674089
+      ],
+      "portolan_registry:id": "umbra-open-data",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/umbra-open-data/_assets/logo.png",
+        "type": "image/png",
+        "title": "Portolan Mirrors logo"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/umbra-open-data",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/umbra-open-data/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T18:22:53Z",
+      "portolan_registry:first_registered": "2026-12-24T20:03:36+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Umbra Lab, Inc. (Umbra Space)",
+          "url": "https://umbra.space/open-data"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Umbra Lab, Inc. (Umbra Space)",
+          "url": "https://umbra.space/open-data"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://source.coop/portolan-mirrors/umbra-open-data"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 1
+      },
+      "portolan_registry:collection_count": 1,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": null,
+      "portolan_registry:asset_count": 7,
+      "portolan_registry:total_size_bytes": 307317893457673,
+      "portolan_registry:total_size_partial": true,
+      "portolan_registry:assets_without_size": 7,
+      "portolan_registry:counts_partial": true,
+      "portolan_registry:temporal_extent": [
+        "2023-01-16T19:37:57.965Z",
+        "2026-12-14T18:58:15.400Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 11832,
+        "documents_checked": 11832,
         "validators": [
           {
             "name": "rashid",
@@ -11539,8 +12271,8 @@
         "2025-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11629,8 +12361,8 @@
         "2014-01-02T00:00:00Z",
         "2026-11-05T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11717,8 +12449,8 @@
         "2015-01-01T00:00:00Z",
         "2024-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11817,8 +12549,8 @@
         "2016-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -11961,8 +12693,8 @@
         "1925-01-01T00:00:00Z",
         null
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12053,8 +12785,8 @@
       "portolan_registry:assets_without_size": 1,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12110,7 +12842,7 @@
         "href": "https://github.com/gsueur/osm-geoparquet/issues",
         "status": "reachable"
       },
-      "portolan_registry:updated": "2026-12-24T00:03:30Z",
+      "portolan_registry:updated": "2026-12-24T23:58:04Z",
       "portolan_registry:first_registered": "2026-12-03T10:35:08-05:00",
       "portolan_registry:kind": "mirror",
       "portolan_registry:producers": [
@@ -12137,20 +12869,20 @@
         "other": 5
       },
       "portolan_registry:collection_count": 5,
-      "portolan_registry:feature_count": 131937,
+      "portolan_registry:feature_count": 131955,
       "portolan_registry:feature_count_collections": 5,
       "portolan_registry:item_count": 0,
       "portolan_registry:asset_count": 19,
-      "portolan_registry:total_size_bytes": 869562207,
+      "portolan_registry:total_size_bytes": 868547269,
       "portolan_registry:total_size_partial": false,
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": [
         "1984-01-26T00:00:00Z",
-        "2026-12-23T23:29:35Z"
+        "2026-12-24T22:06:00Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12238,8 +12970,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12330,8 +13062,8 @@
         "1985-01-01T00:00:00Z",
         "2026-12-18T19:03:53Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12422,8 +13154,8 @@
         "2025-03-31T00:00:00Z",
         "2025-03-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12515,8 +13247,8 @@
         "2019-01-01T00:00:00Z",
         "2026-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12622,8 +13354,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12729,8 +13461,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12821,8 +13553,8 @@
         "2005-01-01T00:00:00Z",
         "2026-12-21T21:03:26Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -12909,8 +13641,8 @@
         "1981-01-01T00:00:00Z",
         "2016-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -13016,8 +13748,8 @@
       "portolan_registry:assets_without_size": 0,
       "portolan_registry:counts_partial": false,
       "portolan_registry:temporal_extent": null,
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -13108,8 +13840,8 @@
         "2025-01-01T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
@@ -13194,14 +13926,198 @@
         "2020-01-01T00:00:00Z",
         "2020-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,
       "portolan_registry:validation_scope": {
         "documents_linked": 8,
         "documents_checked": 8,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/wri-aqueduct-4/catalog.json",
+      "type": "application/json",
+      "title": "WRI Aqueduct 4.0 water risk indicators",
+      "bbox": [
+        -180.0,
+        -89.999986,
+        180.0,
+        83.658333
+      ],
+      "portolan_registry:id": "wri-aqueduct-4",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/wri-aqueduct-4/_assets/icon.png",
+        "type": "image/png",
+        "title": "Water drop over the five water stress classes (not a WRI logo)"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/wri-aqueduct-4",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/wri-aqueduct-4/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T22:39:55Z",
+      "portolan_registry:first_registered": "2026-12-24T23:55:01+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "World Resources Institute (WRI)",
+          "url": "https://www.wri.org/aqueduct"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Portolan Mirrors",
+          "url": "https://github.com/portolan-mirrors/wri-aqueduct-4"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://github.com/portolan-mirrors/wri-aqueduct-4"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 3
+      },
+      "portolan_registry:collection_count": 3,
+      "portolan_registry:feature_count": 101296,
+      "portolan_registry:feature_count_collections": 3,
+      "portolan_registry:item_count": 0,
+      "portolan_registry:asset_count": 30,
+      "portolan_registry:total_size_bytes": 970507985,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "1979-01-01T00:00:00Z",
+        "2095-12-31T23:59:59Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 4,
+        "documents_checked": 4,
+        "validators": [
+          {
+            "name": "rashid",
+            "version": "0.5.2"
+          },
+          {
+            "name": "stac-node-validator",
+            "version": "2.0.0"
+          }
+        ]
+      },
+      "portolan_registry:stac_invalid_since": null,
+      "portolan_registry:has_agents_md": true,
+      "portolan_registry:has_readme": true,
+      "portolan_registry:deprecated": false,
+      "portolan_registry:deprecated_since": null,
+      "portolan_registry:deprecated_reason": null,
+      "portolan_registry:superseded_by": null
+    },
+    {
+      "rel": "child",
+      "href": "https://data.source.coop/portolan-mirrors/wyvern-open-data/catalog.json",
+      "type": "application/json",
+      "title": "Wyvern Open Data Program hyperspectral imagery",
+      "bbox": [
+        -177.50892827485356,
+        -38.51349400007312,
+        151.57109104370133,
+        72.0838500832675
+      ],
+      "portolan_registry:id": "wyvern-open-data",
+      "portolan_registry:status": "valid",
+      "portolan_registry:api_type": "static",
+      "portolan_registry:spec_version": "0.3.0",
+      "portolan_registry:spec_version_mixed": false,
+      "portolan_registry:stac_version": "1.1.0",
+      "portolan_registry:logo": {
+        "href": "https://data.source.coop/portolan-mirrors/wyvern-open-data/_assets/wyvern-logo.png",
+        "type": "image/png",
+        "title": "Wyvern"
+      },
+      "portolan_registry:vcs": {
+        "href": "https://github.com/portolan-mirrors/wyvern-open-data",
+        "status": "verified"
+      },
+      "portolan_registry:issues": {
+        "href": "https://github.com/portolan-mirrors/wyvern-open-data/issues",
+        "status": "reachable"
+      },
+      "portolan_registry:updated": "2026-12-24T17:37:42Z",
+      "portolan_registry:first_registered": "2026-12-24T19:29:54+01:00",
+      "portolan_registry:kind": "mirror",
+      "portolan_registry:producers": [
+        {
+          "name": "Wyvern Inc.",
+          "url": "https://www.wyvern.space/"
+        }
+      ],
+      "portolan_registry:processors": [
+        {
+          "name": "Wyvern Inc.",
+          "url": "https://www.wyvern.space/"
+        }
+      ],
+      "portolan_registry:host": {
+        "name": "Portolan Mirrors",
+        "url": "https://github.com/portolan-mirrors/wyvern-open-data"
+      },
+      "portolan_registry:licenses": {
+        "CC-BY-4.0": 2
+      },
+      "portolan_registry:collection_count": 2,
+      "portolan_registry:feature_count": null,
+      "portolan_registry:feature_count_collections": 0,
+      "portolan_registry:item_count": 163,
+      "portolan_registry:asset_count": 11,
+      "portolan_registry:total_size_bytes": 365565293865,
+      "portolan_registry:total_size_partial": false,
+      "portolan_registry:assets_without_size": 0,
+      "portolan_registry:counts_partial": false,
+      "portolan_registry:temporal_extent": [
+        "2024-05-06T06:12:23.340109Z",
+        "2026-10-29T08:26:56.278775Z"
+      ],
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:stale_since": null,
+      "portolan_registry:failure_reason": null,
+      "portolan_registry:stac_valid": true,
+      "portolan_registry:validation_scope": {
+        "documents_linked": 166,
+        "documents_checked": 166,
         "validators": [
           {
             "name": "rashid",
@@ -13344,8 +14260,8 @@
         "2021-12-31T00:00:00Z",
         "2025-12-31T23:59:59Z"
       ],
-      "portolan_registry:last_crawled": "2026-12-24T02:23:40.807165+00:00",
-      "portolan_registry:last_validated": "2026-12-24T02:23:40.807165+00:00",
+      "portolan_registry:last_crawled": "2026-12-25T02:23:30.884034+00:00",
+      "portolan_registry:last_validated": "2026-12-25T02:23:30.884034+00:00",
       "portolan_registry:stale_since": null,
       "portolan_registry:failure_reason": null,
       "portolan_registry:stac_valid": true,

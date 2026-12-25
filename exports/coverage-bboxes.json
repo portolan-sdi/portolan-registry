@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-24T02:23:40.807165+00:00",
+  "generated": "2026-12-25T02:23:30.884034+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-24T02:23:40.807165+00:00",
+  "registry_generated": "2026-12-25T02:23:30.884034+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -27886,6 +27886,42 @@
       ]
     },
     {
+      "id": "chelsa",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "monthly-climatologies",
+          "title": "CHELSA V2.1 monthly climatologies (observed)",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            89.9999
+          ]
+        },
+        {
+          "id": "bioclim",
+          "title": "CHELSA V2.1 bioclimatic and derived variables (observed)",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            89.9999
+          ]
+        },
+        {
+          "id": "cmip6",
+          "title": "CHELSA V2.1 CMIP6 futures (ISIMIP3b, 2011-2100)",
+          "bbox": [
+            -180.0,
+            -90.0,
+            179.9999,
+            83.9999
+          ]
+        }
+      ]
+    },
+    {
       "id": "comunidad-madrid-datos-abiertos",
       "collection_count": 1964,
       "collections": [
@@ -49190,6 +49226,32 @@
       ]
     },
     {
+      "id": "esa-worldcover",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "worldcover-2020-v100",
+          "title": "ESA WorldCover 10 m 2020 (v100)",
+          "bbox": [
+            -180.0,
+            -60,
+            180.0,
+            84
+          ]
+        },
+        {
+          "id": "worldcover-2021-v200",
+          "title": "ESA WorldCover 10 m 2021 (v200)",
+          "bbox": [
+            -180.0,
+            -60,
+            180.0,
+            84
+          ]
+        }
+      ]
+    },
+    {
       "id": "estonia-maa-amet",
       "collection_count": 38,
       "collections": [
@@ -63752,6 +63814,22 @@
       ]
     },
     {
+      "id": "io-lulc-annual",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "io-lulc-annual",
+          "title": "10 m Annual Land Use Land Cover (9-class), 2017 onward",
+          "bbox": [
+            -180.0,
+            -80.0,
+            180.0,
+            83.9613
+          ]
+        }
+      ]
+    },
+    {
       "id": "ireland-open-geodata",
       "collection_count": 34,
       "collections": [
@@ -68676,9 +68754,9 @@
           "title": "Maine DMR Limited Purpose Aquaculture (LPA) Sites",
           "bbox": [
             -70.7007,
-            42.9882,
-            -67.0376,
-            44.9667
+            43.0713,
+            -67.0759,
+            44.8951
           ]
         },
         {
@@ -70569,6 +70647,32 @@
             43.1452,
             -67.1804,
             47.2747
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mapterhorn",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "terrain",
+          "title": "Mapterhorn Terrain 0.0.13",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            85.0511
+          ]
+        },
+        {
+          "id": "coverage",
+          "title": "Mapterhorn source coverage",
+          "bbox": [
+            -180.0,
+            -84.9998,
+            180.0,
+            84.0001
           ]
         }
       ]
@@ -81840,6 +81944,102 @@
       ]
     },
     {
+      "id": "osm-layercake",
+      "collection_count": 9,
+      "collections": [
+        {
+          "id": "addresses",
+          "title": "OpenStreetMap Addresses",
+          "bbox": [
+            -179.4881,
+            -77.8497,
+            179.7614,
+            78.9425
+          ]
+        },
+        {
+          "id": "boundaries",
+          "title": "OpenStreetMap Boundaries",
+          "bbox": [
+            -180.0,
+            -59.858,
+            180.0,
+            84.1458
+          ]
+        },
+        {
+          "id": "buildings",
+          "title": "OpenStreetMap Buildings",
+          "bbox": [
+            -180.0,
+            -84.2946,
+            179.9997,
+            83.094
+          ]
+        },
+        {
+          "id": "highways",
+          "title": "OpenStreetMap Highways",
+          "bbox": [
+            -180.0,
+            -85.0511,
+            180.0,
+            82.5254
+          ]
+        },
+        {
+          "id": "parks",
+          "title": "OpenStreetMap Parks",
+          "bbox": [
+            -180.0,
+            -77.8459,
+            180.0,
+            86.3403
+          ]
+        },
+        {
+          "id": "pois",
+          "title": "OpenStreetMap Points of interest",
+          "bbox": [
+            -180.0,
+            -89.9991,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "settlements",
+          "title": "OpenStreetMap Settlements",
+          "bbox": [
+            -179.9411,
+            -89.998,
+            179.9906,
+            82.499
+          ]
+        },
+        {
+          "id": "waterways",
+          "title": "OpenStreetMap Waterways",
+          "bbox": [
+            -180.0,
+            -84.9995,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "wetlands",
+          "title": "OpenStreetMap Wetlands",
+          "bbox": [
+            -179.7849,
+            -62.2049,
+            179.9159,
+            82.9496
+          ]
+        }
+      ]
+    },
+    {
       "id": "overture-portolan",
       "collection_count": 15,
       "collections": [
@@ -85310,6 +85510,102 @@
       ]
     },
     {
+      "id": "planet-tanager-core-imagery",
+      "collection_count": 9,
+      "collections": [
+        {
+          "id": "ghg-plumes",
+          "title": "Tanager-1 GHGs and Other Gases",
+          "bbox": [
+            -111.9783,
+            -25.7548,
+            82.7823,
+            66.6146
+          ]
+        },
+        {
+          "id": "energy-mining",
+          "title": "Tanager-1 Energy and Mining",
+          "bbox": [
+            -117.3738,
+            0.4262,
+            117.735,
+            49.3424
+          ]
+        },
+        {
+          "id": "natural-lands",
+          "title": "Tanager-1 Natural Lands",
+          "bbox": [
+            -158.5887,
+            -34.5275,
+            165.1225,
+            68.7886
+          ]
+        },
+        {
+          "id": "agriculture",
+          "title": "Tanager-1 Agriculture",
+          "bbox": [
+            -122.0342,
+            -34.9799,
+            148.7888,
+            56.3459
+          ]
+        },
+        {
+          "id": "coastal-water-bodies",
+          "title": "Tanager-1 Coastal and Water Bodies",
+          "bbox": [
+            -122.7682,
+            -34.6435,
+            137.1154,
+            76.0622
+          ]
+        },
+        {
+          "id": "urban",
+          "title": "Tanager-1 Urban",
+          "bbox": [
+            -122.7682,
+            -34.9799,
+            137.1154,
+            53.3253
+          ]
+        },
+        {
+          "id": "snow-ice",
+          "title": "Tanager-1 Snow and Ice",
+          "bbox": [
+            -158.5887,
+            55.9386,
+            165.1225,
+            76.0622
+          ]
+        },
+        {
+          "id": "fire",
+          "title": "Tanager-1 Fire",
+          "bbox": [
+            -118.9123,
+            33.9053,
+            -111.8284,
+            38.7644
+          ]
+        },
+        {
+          "id": "rocx2025",
+          "title": "Tanager-1 ROCX 2025",
+          "bbox": [
+            -77.7704,
+            42.9039,
+            -77.3019,
+            43.4159
+          ]
+        }
+      ]
+    },
+    {
       "id": "polska-gugik",
       "collection_count": 6,
       "collections": [
@@ -86099,6 +86395,22 @@
             -90.0,
             180.0,
             90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "satellogic-earthview",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "earthview",
+          "title": "Satellogic EarthView 1 m tile index, July to December 2022",
+          "bbox": [
+            -158.0036,
+            -55.1197,
+            176.4354,
+            69.5152
           ]
         }
       ]
@@ -88249,6 +88561,22 @@
             45.2849,
             -122.3324,
             45.6053
+          ]
+        }
+      ]
+    },
+    {
+      "id": "umbra-open-data",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "umbra-sar",
+          "title": "Umbra SAR collects",
+          "bbox": [
+            -179.0528,
+            -78.8224,
+            179.9152,
+            77.1599
           ]
         }
       ]
@@ -107437,6 +107765,68 @@
             17.0196,
             -75.9696,
             18.5254
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wri-aqueduct-4",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "baseline-annual",
+          "title": "Aqueduct 4.0 baseline annual water risk",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            83.6583
+          ]
+        },
+        {
+          "id": "baseline-monthly",
+          "title": "Aqueduct 4.0 baseline monthly water risk",
+          "bbox": [
+            -180.0,
+            -55.9875,
+            180.0,
+            83.6256
+          ]
+        },
+        {
+          "id": "future-annual",
+          "title": "Aqueduct 4.0 future annual water risk projections",
+          "bbox": [
+            -180.0,
+            -55.9875,
+            180.0,
+            83.6256
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wyvern-open-data",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "l2a",
+          "title": "Wyvern L2A surface reflectance scenes",
+          "bbox": [
+            -177.5089,
+            -38.5135,
+            151.5711,
+            72.0839
+          ]
+        },
+        {
+          "id": "l1b",
+          "title": "Wyvern L1B top-of-atmosphere radiance scenes",
+          "bbox": [
+            -118.2414,
+            -38.5015,
+            144.6128,
+            51.7454
           ]
         }
       ]
