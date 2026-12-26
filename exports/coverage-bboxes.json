@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-25T02:23:30.884034+00:00",
+  "generated": "2026-12-26T02:11:45.703806+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-25T02:23:30.884034+00:00",
+  "registry_generated": "2026-12-26T02:11:45.703806+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -15,6 +15,48 @@
             35.4875,
             18.5408,
             47.0944
+          ]
+        }
+      ]
+    },
+    {
+      "id": "all-the-places",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "places",
+          "title": "All The Places: brand locations",
+          "bbox": [
+            -180.0,
+            -87.4805,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "spiders",
+          "title": "All The Places: spiders of the run",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "alphaearth-embeddings",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "aef-annual",
+          "title": "AlphaEarth Foundations Satellite Embedding V1, annual (10 m, 64 dimensions)",
+          "bbox": [
+            -180.0,
+            -83.3628,
+            180.0,
+            83.3628
           ]
         }
       ]
@@ -15346,6 +15388,72 @@
       ]
     },
     {
+      "id": "capella-open-data",
+      "collection_count": 6,
+      "collections": [
+        {
+          "id": "capella-sar-2021",
+          "title": "Capella X-band SAR products acquired in 2021",
+          "bbox": [
+            -155.3146,
+            -83.8673,
+            159.7825,
+            69.2896
+          ]
+        },
+        {
+          "id": "capella-sar-2022",
+          "title": "Capella X-band SAR products acquired in 2022",
+          "bbox": [
+            -171.7759,
+            -27.6007,
+            153.1059,
+            69.8249
+          ]
+        },
+        {
+          "id": "capella-sar-2023",
+          "title": "Capella X-band SAR products acquired in 2023",
+          "bbox": [
+            -179.7967,
+            -36.9414,
+            174.8941,
+            65.0042
+          ]
+        },
+        {
+          "id": "capella-sar-2024",
+          "title": "Capella X-band SAR products acquired in 2024",
+          "bbox": [
+            -176.6042,
+            -77.9401,
+            179.2308,
+            78.2638
+          ]
+        },
+        {
+          "id": "capella-sar-2025",
+          "title": "Capella X-band SAR products acquired in 2025",
+          "bbox": [
+            -155.3631,
+            -43.0193,
+            153.0745,
+            70.2347
+          ]
+        },
+        {
+          "id": "capella-sar-2026",
+          "title": "Capella X-band SAR products acquired in 2026",
+          "bbox": [
+            -119.2494,
+            -15.5681,
+            102.9065,
+            81.6326
+          ]
+        }
+      ]
+    },
+    {
       "id": "carto-do",
       "collection_count": 9,
       "collections": [
@@ -27690,6 +27798,32 @@
       ]
     },
     {
+      "id": "cec-nalcms-land-cover",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "land-cover-30m",
+          "title": "North American Land Cover, 30 m (Landsat)",
+          "bbox": [
+            -180.0,
+            14.5251,
+            -52.608,
+            83.1407
+          ]
+        },
+        {
+          "id": "land-cover-250m",
+          "title": "North American Land Cover, 250 m (MODIS)",
+          "bbox": [
+            -180.0,
+            14.5251,
+            -52.6135,
+            83.1393
+          ]
+        }
+      ]
+    },
+    {
       "id": "cesko-cuzk",
       "collection_count": 19,
       "collections": [
@@ -27917,6 +28051,112 @@
             -90.0,
             179.9999,
             83.9999
+          ]
+        }
+      ]
+    },
+    {
+      "id": "climate-trace",
+      "collection_count": 10,
+      "collections": [
+        {
+          "id": "power",
+          "title": "Power: Climate TRACE emissions by source",
+          "bbox": [
+            -179.1338,
+            -52.8966,
+            179.3887,
+            71.292
+          ]
+        },
+        {
+          "id": "manufacturing",
+          "title": "Manufacturing: Climate TRACE emissions by source",
+          "bbox": [
+            -166.5516,
+            -52.9403,
+            178.3894,
+            69.3212
+          ]
+        },
+        {
+          "id": "fossil-fuel-operations",
+          "title": "Fossil fuel operations: Climate TRACE emissions by source",
+          "bbox": [
+            -158.0914,
+            -53.0007,
+            178.7661,
+            78.1568
+          ]
+        },
+        {
+          "id": "mineral-extraction",
+          "title": "Mineral extraction: Climate TRACE emissions by source",
+          "bbox": [
+            -137.2565,
+            -42.0604,
+            160.069,
+            71.337
+          ]
+        },
+        {
+          "id": "transportation",
+          "title": "Transportation: Climate TRACE emissions by source",
+          "bbox": [
+            -179.877,
+            -77.85,
+            179.994,
+            80.7069
+          ]
+        },
+        {
+          "id": "buildings",
+          "title": "Buildings: Climate TRACE emissions by source",
+          "bbox": [
+            -178.3752,
+            -80.3609,
+            179.4732,
+            80.7069
+          ]
+        },
+        {
+          "id": "waste",
+          "title": "Waste: Climate TRACE emissions by source",
+          "bbox": [
+            -175.302,
+            -54.7921,
+            178.482,
+            78.0901
+          ]
+        },
+        {
+          "id": "agriculture",
+          "title": "Agriculture: Climate TRACE emissions by source",
+          "bbox": [
+            -178.3752,
+            -80.3609,
+            179.4732,
+            80.7069
+          ]
+        },
+        {
+          "id": "forestry-and-land-use",
+          "title": "Forestry and land use: Climate TRACE emissions by source",
+          "bbox": [
+            -178.3752,
+            -80.3609,
+            179.4732,
+            80.7069
+          ]
+        },
+        {
+          "id": "city-boundaries",
+          "title": "Climate TRACE city boundaries (GHSL functional urban areas)",
+          "bbox": [
+            -158.2345,
+            -54.8351,
+            178.5518,
+            69.3861
           ]
         }
       ]
@@ -47956,6 +48196,42 @@
       ]
     },
     {
+      "id": "dlr-wsf",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "wsf-2019",
+          "title": "World Settlement Footprint (WSF) 2019",
+          "bbox": [
+            -180.0,
+            -60.0101,
+            180.0,
+            78.0101
+          ]
+        },
+        {
+          "id": "wsf-evolution",
+          "title": "World Settlement Footprint (WSF) Evolution 1985-2015",
+          "bbox": [
+            -180.0,
+            -60.0102,
+            180.0,
+            78.0101
+          ]
+        },
+        {
+          "id": "wsf-3d",
+          "title": "World Settlement Footprint (WSF) 3D, 90 m",
+          "bbox": [
+            -180.0,
+            -56.0003,
+            180.0,
+            84.0005
+          ]
+        }
+      ]
+    },
+    {
       "id": "dre-atlas",
       "collection_count": 1,
       "collections": [
@@ -48543,6 +48819,32 @@
             27.2846,
             -40.7086,
             70.6115
+          ]
+        }
+      ]
+    },
+    {
+      "id": "earth-index",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "sentinel2-temporal-mosaics",
+          "title": "Earth Index Sentinel-2 L2A temporal mosaics, 2018 to 2024",
+          "bbox": [
+            -180.0,
+            -83.836,
+            180.0,
+            83.7483
+          ]
+        },
+        {
+          "id": "sentinel2-yearly-embeddings",
+          "title": "Earth Index Sentinel-2 yearly embeddings, 2024 (SoftCon)",
+          "bbox": [
+            -180.0,
+            -60.5241,
+            180.0,
+            70.306
           ]
         }
       ]
@@ -49226,6 +49528,82 @@
       ]
     },
     {
+      "id": "era5",
+      "collection_count": 7,
+      "collections": [
+        {
+          "id": "single-and-pressure-levels",
+          "title": "ERA5 hourly, surface and 37 pressure levels, 0.25 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "model-levels",
+          "title": "ERA5 hourly, 137 model levels, 0.25 degree",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "single-level-reanalysis",
+          "title": "ERA5 hourly surface analysis fields, native N320 grid",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "single-level-forecast",
+          "title": "ERA5 surface forecast fields (precipitation, radiation, snow), native N320 grid",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "single-level-surface",
+          "title": "ERA5 hourly surface pressure and orography, spherical harmonics",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "model-level-wind",
+          "title": "ERA5 hourly model-level temperature, vorticity, divergence and vertical velocity, spherical harmonics",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "model-level-moisture",
+          "title": "ERA5 hourly model-level humidity, cloud and ozone, native N320 grid",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
       "id": "esa-worldcover",
       "collection_count": 2,
       "collections": [
@@ -49864,6 +50242,52 @@
       ]
     },
     {
+      "id": "faa-nasr",
+      "collection_count": 4,
+      "collections": [
+        {
+          "id": "class-airspace",
+          "title": "Class B, C, D and E airspace",
+          "bbox": [
+            -180.0,
+            -14.5753,
+            180.0,
+            75.0
+          ]
+        },
+        {
+          "id": "special-use-airspace",
+          "title": "Special use airspace (restricted, prohibited, warning, alert, MOA, NSA)",
+          "bbox": [
+            -161.8188,
+            10.5,
+            148.1628,
+            82.0
+          ]
+        },
+        {
+          "id": "navaids",
+          "title": "Navigational aids (VOR, VORTAC, TACAN, DME, NDB)",
+          "bbox": [
+            -177.3792,
+            -14.3326,
+            174.0621,
+            71.2734
+          ]
+        },
+        {
+          "id": "fixes",
+          "title": "Airspace fixes (waypoints and reporting points)",
+          "bbox": [
+            -180.0,
+            -14.6306,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
       "id": "fema-national-risk-index",
       "collection_count": 4,
       "collections": [
@@ -50007,6 +50431,32 @@
             -14.3677,
             -64.5773,
             71.3747
+          ]
+        }
+      ]
+    },
+    {
+      "id": "fews-net-ipc",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "acute-food-insecurity",
+          "title": "FEWS NET acute food insecurity classifications by unit, 2011 to present",
+          "bbox": [
+            -92.2415,
+            -30.669,
+            88.2018,
+            52.3754
+          ]
+        },
+        {
+          "id": "regional-current-situation",
+          "title": "FEWS NET regional current-situation maps, July 2009 to October 2022",
+          "bbox": [
+            -92.2415,
+            -26.8687,
+            74.8794,
+            38.4834
           ]
         }
       ]
@@ -56722,6 +57172,32 @@
       ]
     },
     {
+      "id": "gem-active-faults",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "active-faults-harmonized",
+          "title": "GEM Global Active Faults, harmonized traces",
+          "bbox": [
+            -180.0,
+            -66.163,
+            180.0,
+            86.805
+          ]
+        },
+        {
+          "id": "active-faults",
+          "title": "GEM Global Active Faults, all compiled traces (before harmonization)",
+          "bbox": [
+            -180.0,
+            -66.163,
+            180.0,
+            86.805
+          ]
+        }
+      ]
+    },
+    {
       "id": "geoconnex",
       "collection_count": 40,
       "collections": [
@@ -61868,6 +62344,102 @@
       ]
     },
     {
+      "id": "global-human-modification",
+      "collection_count": 9,
+      "collections": [
+        {
+          "id": "overall",
+          "title": "Human modification, all threats combined (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "agriculture",
+          "title": "Human modification by agriculture (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "built-up",
+          "title": "Human modification by residential, commercial and recreation areas (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "energy-mining",
+          "title": "Human modification by energy production and mining (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "biological-resource-use",
+          "title": "Human modification by biological resource use (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "human-accessibility",
+          "title": "Human modification by human accessibility (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "natural-systems-modification",
+          "title": "Human modification by natural systems modification (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "pollution",
+          "title": "Human modification by pollution (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        },
+        {
+          "id": "transportation",
+          "title": "Human modification by transportation and service corridors (300 m, 1990-2022)",
+          "bbox": [
+            -180.0,
+            -59.5,
+            180.0,
+            83.6
+          ]
+        }
+      ]
+    },
+    {
       "id": "global-mangrove-watch",
       "collection_count": 11,
       "collections": [
@@ -61984,6 +62556,52 @@
       ]
     },
     {
+      "id": "global-mining-polygons",
+      "collection_count": 4,
+      "collections": [
+        {
+          "id": "mining-polygons",
+          "title": "Mining polygons, version 2 (Maus et al. 2022)",
+          "bbox": [
+            -165.5013,
+            -54.8425,
+            179.3218,
+            78.0718
+          ]
+        },
+        {
+          "id": "mining-area-grids",
+          "title": "Mining area grids at 30 arcseconds, 5 arcminutes and 30 arcminutes",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "country-summary",
+          "title": "Mining area per country (Maus et al. 2022, version 2)",
+          "bbox": [
+            -165.5013,
+            -54.8425,
+            179.3218,
+            78.0718
+          ]
+        },
+        {
+          "id": "validation-points",
+          "title": "Validation points for the mining polygons (Maus et al. 2022)",
+          "bbox": [
+            -162.8609,
+            -51.5385,
+            177.8291,
+            70.9683
+          ]
+        }
+      ]
+    },
+    {
       "id": "global-surface-water",
       "collection_count": 6,
       "collections": [
@@ -62045,6 +62663,154 @@
             -60,
             180.0,
             80
+          ]
+        }
+      ]
+    },
+    {
+      "id": "globathy",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "bathymetry",
+          "title": "GLOBathy lake depth rasters",
+          "bbox": [
+            -180.0,
+            -55.8653,
+            180.0,
+            83.5761
+          ]
+        },
+        {
+          "id": "lake-parameters",
+          "title": "GLOBathy lake parameters: maximum depth and head-area-volume",
+          "bbox": [
+            -179.9925,
+            -55.8609,
+            179.9988,
+            83.5712
+          ]
+        }
+      ]
+    },
+    {
+      "id": "glw4",
+      "collection_count": 9,
+      "collections": [
+        {
+          "id": "cattle",
+          "title": "GLW4 cattle, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "buffaloes",
+          "title": "GLW4 buffaloes, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "sheep",
+          "title": "GLW4 sheep, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "goats",
+          "title": "GLW4 goats, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "pigs",
+          "title": "GLW4 pigs, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "chickens",
+          "title": "GLW4 chickens, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "ducks",
+          "title": "GLW4 ducks, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "horses",
+          "title": "GLW4 horses, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "all-livestock",
+          "title": "GLW4 all livestock in livestock units, 2015",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gm-seus-solar",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "arrays",
+          "title": "GM-SEUS: solar arrays",
+          "bbox": [
+            -124.2131,
+            24.6332,
+            -67.1474,
+            48.9991
+          ]
+        },
+        {
+          "id": "panels",
+          "title": "GM-SEUS: solar panel-rows",
+          "bbox": [
+            -124.2131,
+            24.6332,
+            -67.4827,
+            48.9991
           ]
         }
       ]
@@ -62783,6 +63549,84 @@
             45.7012,
             4.9224,
             45.7854
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gridfinder",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "grid",
+          "title": "gridfinder power lines (predicted and OpenStreetMap)",
+          "bbox": [
+            -175.3479,
+            -53.2938,
+            178.4146,
+            71.7438
+          ]
+        },
+        {
+          "id": "low-voltage",
+          "title": "gridfinder low-voltage infrastructure (km per 250 m cell)",
+          "bbox": [
+            -179.8787,
+            -55.9716,
+            179.2452,
+            77.8128
+          ]
+        },
+        {
+          "id": "targets",
+          "title": "gridfinder electrification targets",
+          "bbox": [
+            -178.2771,
+            -55.9729,
+            178.6188,
+            75.0021
+          ]
+        }
+      ]
+    },
+    {
+      "id": "grip4",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "roads",
+          "title": "GRIP4 roads",
+          "bbox": [
+            -179.9994,
+            -55.0552,
+            180.0,
+            73.8358
+          ]
+        },
+        {
+          "id": "road-density",
+          "title": "GRIP4 road density grids",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "groundsource",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "flood-events",
+          "title": "Groundsource flood events",
+          "bbox": [
+            -179.9767,
+            -54.94,
+            179.9983,
+            73.1644
           ]
         }
       ]
@@ -63703,6 +64547,164 @@
             -55.9854,
             179.9979,
             83.6229
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ibtracs",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "track-points",
+          "title": "IBTrACS track points: storm positions with every agency's report",
+          "bbox": [
+            -180.0,
+            -68.5,
+            179.9,
+            83.0
+          ]
+        },
+        {
+          "id": "storm-tracks",
+          "title": "IBTrACS storm tracks: one line per storm with lifetime summary",
+          "bbox": [
+            -180.0,
+            -68.5,
+            180.0,
+            83.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "iceye-open-data",
+      "collection_count": 11,
+      "collections": [
+        {
+          "id": "iceye-sar-stack-tenerife",
+          "title": "ICEYE SAR interferometric stack: Tenerife",
+          "bbox": [
+            -16.9786,
+            27.9034,
+            -16.4107,
+            28.5708
+          ]
+        },
+        {
+          "id": "iceye-sar-spot",
+          "title": "ICEYE SAR scenes, Spot mode",
+          "bbox": [
+            -125.5221,
+            -41.5297,
+            173.9404,
+            71.1034
+          ]
+        },
+        {
+          "id": "iceye-sar-spot-fine",
+          "title": "ICEYE SAR scenes, Spot Fine mode",
+          "bbox": [
+            -162.3787,
+            -66.0897,
+            151.1181,
+            69.2439
+          ]
+        },
+        {
+          "id": "iceye-sar-spot-precise",
+          "title": "ICEYE SAR scenes, Spot Precise mode",
+          "bbox": [
+            -142.9722,
+            -63.4166,
+            169.482,
+            76.1849
+          ]
+        },
+        {
+          "id": "iceye-sar-spot-extended-area",
+          "title": "ICEYE SAR scenes, Spot Extended Area mode",
+          "bbox": [
+            -166.1687,
+            -77.9564,
+            179.2549,
+            69.7924
+          ]
+        },
+        {
+          "id": "iceye-sar-dwell",
+          "title": "ICEYE SAR scenes, Dwell mode",
+          "bbox": [
+            -166.169,
+            -65.6777,
+            168.3367,
+            76.1853
+          ]
+        },
+        {
+          "id": "iceye-sar-dwell-fine",
+          "title": "ICEYE SAR scenes, Dwell Fine mode",
+          "bbox": [
+            -157.357,
+            -71.0467,
+            170.205,
+            78.2452
+          ]
+        },
+        {
+          "id": "iceye-sar-dwell-precise",
+          "title": "ICEYE SAR scenes, Dwell Precise mode",
+          "bbox": [
+            -121.8474,
+            -35.2881,
+            178.4693,
+            64.1755
+          ]
+        },
+        {
+          "id": "iceye-sar-stripmap",
+          "title": "ICEYE SAR scenes, Strip mode",
+          "bbox": [
+            -175.4259,
+            -78.6353,
+            176.0004,
+            81.1299
+          ]
+        },
+        {
+          "id": "iceye-sar-scan",
+          "title": "ICEYE SAR scenes, Scan mode",
+          "bbox": [
+            -148.8465,
+            -78.3085,
+            175.2843,
+            82.7523
+          ]
+        },
+        {
+          "id": "iceye-sar-scan-wide",
+          "title": "ICEYE SAR scenes, Scan Wide mode",
+          "bbox": [
+            -119.0829,
+            -25.0848,
+            174.0592,
+            81.3265
+          ]
+        }
+      ]
+    },
+    {
+      "id": "icmm-global-mining",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "mining-facilities",
+          "title": "Mining and metals facilities (ICMM Global Mining Dataset v2)",
+          "bbox": [
+            -162.8733,
+            -51.5384,
+            178.7661,
+            78.1571
           ]
         }
       ]
@@ -65262,6 +66264,172 @@
       ]
     },
     {
+      "id": "landfire",
+      "collection_count": 8,
+      "collections": [
+        {
+          "id": "fbfm40",
+          "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "fbfm40",
+          "title": "LANDFIRE LF 2025 40 Scott and Burgan Fire Behavior Fuel Models (FBFM40)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "fbfm13",
+          "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "fbfm13",
+          "title": "LANDFIRE LF 2025 13 Anderson Fire Behavior Fuel Models (FBFM13)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "cbh",
+          "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "cbh",
+          "title": "LANDFIRE LF 2025 Forest Canopy Base Height (CBH)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "cbd",
+          "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "cbd",
+          "title": "LANDFIRE LF 2025 Forest Canopy Bulk Density (CBD)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "cc",
+          "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "cc",
+          "title": "LANDFIRE LF 2025 Forest Canopy Cover (CC)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "evt",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "evt",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Type (EVT)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "evc",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "evc",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Cover (EVC)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        },
+        {
+          "id": "evh",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)",
+          "bbox": [
+            157.382,
+            18.8402,
+            180.0,
+            71.4486
+          ]
+        },
+        {
+          "id": "evh",
+          "title": "LANDFIRE LF 2025 Existing Vegetation Height (EVH)",
+          "bbox": [
+            -180.0,
+            18.8402,
+            -64.0541,
+            71.4486
+          ]
+        }
+      ]
+    },
+    {
       "id": "lisboa-cml",
       "collection_count": 35,
       "collections": [
@@ -65613,6 +66781,22 @@
             38.6949,
             -9.0924,
             38.7933
+          ]
+        }
+      ]
+    },
+    {
+      "id": "local-climate-zones",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "lcz",
+          "title": "Global Local Climate Zones, 100 m (v3)",
+          "bbox": [
+            -170.0008,
+            -60.0946,
+            180.0,
+            80.0381
           ]
         }
       ]
@@ -70652,6 +71836,32 @@
       ]
     },
     {
+      "id": "map-accessibility",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "travel-time",
+          "title": "MAP travel time to cities and to healthcare",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            85.0
+          ]
+        },
+        {
+          "id": "friction",
+          "title": "MAP friction surfaces (travel speed)",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            85.0
+          ]
+        }
+      ]
+    },
+    {
       "id": "mapterhorn",
       "collection_count": 2,
       "collections": [
@@ -74090,6 +75300,142 @@
       ]
     },
     {
+      "id": "meta-data-for-good",
+      "collection_count": 13,
+      "collections": [
+        {
+          "id": "chm-v2",
+          "title": "Canopy height v2 (CHMv2), global, 1 m",
+          "bbox": [
+            -180.0,
+            -56.7527,
+            180.0,
+            83.2364
+          ]
+        },
+        {
+          "id": "chm-v2-10m",
+          "title": "Canopy height v2 (CHMv2), 10 m mean and 95th percentile",
+          "bbox": [
+            -180.0,
+            -57.3265,
+            180.0,
+            83.3595
+          ]
+        },
+        {
+          "id": "chm-v1",
+          "title": "Canopy height v1 (CHMv1), global, 1 m",
+          "bbox": [
+            -180.0,
+            -56.945,
+            180.0,
+            83.2777
+          ]
+        },
+        {
+          "id": "chm-v1-downsampled",
+          "title": "Canopy height v1 (CHMv1), 1/4000 degree statistics",
+          "bbox": [
+            -180.0,
+            -60.0,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "hrsl-general",
+          "title": "High Resolution Settlement Layer: total population",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-men",
+          "title": "High Resolution Settlement Layer: men",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-women",
+          "title": "High Resolution Settlement Layer: women",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-children-under-five",
+          "title": "High Resolution Settlement Layer: children under five",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-youth-15-24",
+          "title": "High Resolution Settlement Layer: youth aged 15 to 24",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-elderly-60-plus",
+          "title": "High Resolution Settlement Layer: elderly people aged 60 and over",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "hrsl-women-of-reproductive-age-15-49",
+          "title": "High Resolution Settlement Layer: women of reproductive age, 15 to 49",
+          "bbox": [
+            -180.0,
+            -55.9854,
+            179.8201,
+            71.3307
+          ]
+        },
+        {
+          "id": "grid-cells",
+          "title": "Electrical distribution grid cells, six African countries (2019)",
+          "bbox": [
+            -8.5144,
+            -17.9996,
+            35.9473,
+            13.7847
+          ]
+        },
+        {
+          "id": "grid-rasters",
+          "title": "Electrical distribution grid rasters, six African countries (2019)",
+          "bbox": [
+            -9,
+            -18,
+            36,
+            14
+          ]
+        }
+      ]
+    },
+    {
       "id": "microsoft-ml-road-detections",
       "collection_count": 1,
       "collections": [
@@ -77236,6 +78582,78 @@
       ]
     },
     {
+      "id": "nbac-canada",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "burned-areas",
+          "title": "NBAC burned area polygons, one partition per fire year",
+          "bbox": [
+            -141.0015,
+            41.9174,
+            -52.6765,
+            69.7307
+          ]
+        },
+        {
+          "id": "most-recent-burn",
+          "title": "NBAC Most Recent Burn raster (30 m)",
+          "bbox": [
+            -151.2623,
+            36.1046,
+            -30.8538,
+            74.3671
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ncei-hazards",
+      "collection_count": 4,
+      "collections": [
+        {
+          "id": "earthquakes",
+          "title": "Global Significant Earthquake Database",
+          "bbox": [
+            -179.984,
+            -62.877,
+            180.0,
+            73.122
+          ]
+        },
+        {
+          "id": "tsunami-events",
+          "title": "Global Historical Tsunami Database: tsunami events",
+          "bbox": [
+            -179.971,
+            -69.417,
+            179.984,
+            78.37
+          ]
+        },
+        {
+          "id": "tsunami-runups",
+          "title": "Global Historical Tsunami Database: tsunami runups",
+          "bbox": [
+            -179.95,
+            -77.85,
+            179.9377,
+            72.85
+          ]
+        },
+        {
+          "id": "volcanic-eruptions",
+          "title": "Global Significant Volcanic Eruptions Database",
+          "bbox": [
+            -178.475,
+            -62.957,
+            177.18,
+            65.715
+          ]
+        }
+      ]
+    },
+    {
       "id": "nces-school-locations",
       "collection_count": 3,
       "collections": [
@@ -78754,6 +80172,568 @@
       ]
     },
     {
+      "id": "noaa-eri",
+      "collection_count": 52,
+      "collections": [
+        {
+          "id": "hurricane-katrina-2005",
+          "title": "Hurricane Katrina (2005): NOAA emergency response imagery",
+          "bbox": [
+            -90.5251,
+            28.9499,
+            -87.6999,
+            30.8251
+          ]
+        },
+        {
+          "id": "tropical-storm-ernesto-2006",
+          "title": "Tropical Storm Ernesto (2006): NOAA emergency response imagery",
+          "bbox": [
+            -78.5682,
+            33.8315,
+            -75.7573,
+            36.5764
+          ]
+        },
+        {
+          "id": "hurricane-humberto-2007",
+          "title": "Hurricane Humberto (2007): NOAA emergency response imagery",
+          "bbox": [
+            -95.2749,
+            29.4257,
+            -93.752,
+            30.1727
+          ]
+        },
+        {
+          "id": "hurricane-gustav-2008",
+          "title": "Hurricane Gustav (2008): NOAA emergency response imagery",
+          "bbox": [
+            -90.868,
+            29.0327,
+            -88.0041,
+            30.3009
+          ]
+        },
+        {
+          "id": "hurricane-ike-2008",
+          "title": "Hurricane Ike (2008): NOAA emergency response imagery",
+          "bbox": [
+            -96.2309,
+            28.4808,
+            -92.6862,
+            30.112
+          ]
+        },
+        {
+          "id": "noreaster-2009",
+          "title": "2009 Nor'easter: NOAA emergency response imagery",
+          "bbox": [
+            -76.3762,
+            35.1742,
+            -75.0286,
+            38.8263
+          ]
+        },
+        {
+          "id": "joplin-tornado-2011",
+          "title": "2011 Joplin Tornado: NOAA emergency response imagery",
+          "bbox": [
+            -94.6886,
+            36.9492,
+            -94.1785,
+            37.1059
+          ]
+        },
+        {
+          "id": "hurricane-irene-2011",
+          "title": "Hurricane Irene (2011): NOAA emergency response imagery",
+          "bbox": [
+            -77.1286,
+            34.5564,
+            -75.028,
+            38.8267
+          ]
+        },
+        {
+          "id": "hurricane-isaac-2012",
+          "title": "Hurricane Isaac (2012): NOAA emergency response imagery",
+          "bbox": [
+            -90.5751,
+            28.8999,
+            -87.4249,
+            30.4751
+          ]
+        },
+        {
+          "id": "hurricane-sandy-2012",
+          "title": "Hurricane Sandy (2012): NOAA emergency response imagery",
+          "bbox": [
+            -76.3751,
+            36.4499,
+            -71.7999,
+            41.4501
+          ]
+        },
+        {
+          "id": "hurricane-arthur-2014",
+          "title": "Hurricane Arthur (2014): NOAA emergency response imagery",
+          "bbox": [
+            -76.1049,
+            35.1799,
+            -75.4521,
+            36.9401
+          ]
+        },
+        {
+          "id": "illinois-tornadoes-2015",
+          "title": "2015 Illinois Tornadoes: NOAA emergency response imagery",
+          "bbox": [
+            -89.3251,
+            41.7749,
+            -88.7749,
+            42.2751
+          ]
+        },
+        {
+          "id": "midwest-flood-2015",
+          "title": "2015 Midwest Flood: NOAA emergency response imagery",
+          "bbox": [
+            -92.9001,
+            30.1749,
+            -89.2867,
+            41.3253
+          ]
+        },
+        {
+          "id": "louisiana-flooding-2016",
+          "title": "2016 Louisiana Flooding: NOAA emergency response imagery",
+          "bbox": [
+            -92.8751,
+            29.6499,
+            -90.2249,
+            30.9751
+          ]
+        },
+        {
+          "id": "hurricane-matthew-2016",
+          "title": "Hurricane Matthew (2016): NOAA emergency response imagery",
+          "bbox": [
+            -81.6988,
+            25.0052,
+            -75.4571,
+            36.9304
+          ]
+        },
+        {
+          "id": "hurricane-harvey-2017",
+          "title": "Hurricane Harvey (2017): NOAA emergency response imagery",
+          "bbox": [
+            -97.5001,
+            25.9999,
+            -93.6249,
+            30.6001
+          ]
+        },
+        {
+          "id": "hurricane-irma-2017",
+          "title": "Hurricane Irma (2017): NOAA emergency response imagery",
+          "bbox": [
+            -82.4001,
+            17.6499,
+            -64.5499,
+            32.4501
+          ]
+        },
+        {
+          "id": "hurricane-maria-2017",
+          "title": "Hurricane Maria (2017): NOAA emergency response imagery",
+          "bbox": [
+            -66.9501,
+            17.6499,
+            -64.5499,
+            18.5001
+          ]
+        },
+        {
+          "id": "hurricane-nate-2017",
+          "title": "Hurricane Nate (2017): NOAA emergency response imagery",
+          "bbox": [
+            -90.0751,
+            29.6499,
+            -87.6499,
+            30.4251
+          ]
+        },
+        {
+          "id": "tropical-storm-gordon-2018",
+          "title": "Tropical Storm Gordon (2018): NOAA emergency response imagery",
+          "bbox": [
+            -89.4501,
+            29.9749,
+            -85.4999,
+            30.4501
+          ]
+        },
+        {
+          "id": "hurricane-florence-2018",
+          "title": "Hurricane Florence (2018): NOAA emergency response imagery",
+          "bbox": [
+            -80.0001,
+            32.6249,
+            -75.4499,
+            36.9501
+          ]
+        },
+        {
+          "id": "hurricane-michael-2018",
+          "title": "Hurricane Michael (2018): NOAA emergency response imagery",
+          "bbox": [
+            -88.0501,
+            29.0749,
+            -82.9999,
+            31.2251
+          ]
+        },
+        {
+          "id": "hurricane-barry-2019",
+          "title": "Hurricane Barry (2019): NOAA emergency response imagery",
+          "bbox": [
+            -93.8501,
+            28.8749,
+            -88.7999,
+            30.2751
+          ]
+        },
+        {
+          "id": "hurricane-dorian-2019",
+          "title": "Hurricane Dorian (2019): NOAA emergency response imagery",
+          "bbox": [
+            -81.7251,
+            25.2749,
+            -75.4249,
+            37.0001
+          ]
+        },
+        {
+          "id": "nashville-tornado-2020",
+          "title": "2020 Nashville Tornado: NOAA emergency response imagery",
+          "bbox": [
+            -87.0251,
+            36.0999,
+            -85.4249,
+            36.2251
+          ]
+        },
+        {
+          "id": "hurricane-laura-2020",
+          "title": "Hurricane Laura (2020): NOAA emergency response imagery",
+          "bbox": [
+            -94.5251,
+            28.8999,
+            -88.7749,
+            30.4251
+          ]
+        },
+        {
+          "id": "hurricane-sally-2020",
+          "title": "Hurricane Sally (2020): NOAA emergency response imagery",
+          "bbox": [
+            -88.1001,
+            30.0249,
+            -85.4499,
+            30.5751
+          ]
+        },
+        {
+          "id": "hurricane-delta-2020",
+          "title": "Hurricane Delta (2020): NOAA emergency response imagery",
+          "bbox": [
+            -94.8001,
+            29.2999,
+            -91.9749,
+            30.3751
+          ]
+        },
+        {
+          "id": "hurricane-zeta-2020",
+          "title": "Hurricane Zeta (2020): NOAA emergency response imagery",
+          "bbox": [
+            -91.0251,
+            28.8499,
+            -87.3249,
+            30.7001
+          ]
+        },
+        {
+          "id": "hurricane-henri-2021",
+          "title": "Hurricane Henri (2021): NOAA emergency response imagery",
+          "bbox": [
+            -72.1751,
+            40.9124,
+            -69.9124,
+            41.6751
+          ]
+        },
+        {
+          "id": "hurricane-ida-2021",
+          "title": "Hurricane Ida (2021): NOAA emergency response imagery",
+          "bbox": [
+            -93.4001,
+            29.0124,
+            -88.6124,
+            30.5001
+          ]
+        },
+        {
+          "id": "pre-event-2022",
+          "title": "2022 pre-event baseline imagery: NOAA emergency response imagery",
+          "bbox": [
+            -124.7626,
+            17.6624,
+            -64.5499,
+            48.4126
+          ]
+        },
+        {
+          "id": "hurricane-ian-2022",
+          "title": "Hurricane Ian (2022): NOAA emergency response imagery",
+          "bbox": [
+            -83.0126,
+            24.4999,
+            -78.4624,
+            33.9626
+          ]
+        },
+        {
+          "id": "hurricane-nicole-2022",
+          "title": "Hurricane Nicole (2022): NOAA emergency response imagery",
+          "bbox": [
+            -81.3751,
+            26.4374,
+            -80.0124,
+            30.1876
+          ]
+        },
+        {
+          "id": "pre-event-2023",
+          "title": "2023 pre-event baseline imagery: NOAA emergency response imagery",
+          "bbox": [
+            -124.7751,
+            24.4999,
+            -74.1124,
+            48.4376
+          ]
+        },
+        {
+          "id": "california-2023",
+          "title": "2023 California: NOAA emergency response imagery",
+          "bbox": [
+            -124.7751,
+            32.5249,
+            -117.0749,
+            48.4376
+          ]
+        },
+        {
+          "id": "hurricane-idalia-2023",
+          "title": "Hurricane Idalia (2023): NOAA emergency response imagery",
+          "bbox": [
+            -83.7126,
+            26.3999,
+            -81.2999,
+            31.2376
+          ]
+        },
+        {
+          "id": "hurricane-lee-2023",
+          "title": "Hurricane Lee (2023): NOAA emergency response imagery",
+          "bbox": [
+            -69.1626,
+            43.9874,
+            -66.9124,
+            44.8501
+          ]
+        },
+        {
+          "id": "pre-event-2024",
+          "title": "2024 pre-event baseline imagery: NOAA emergency response imagery",
+          "bbox": [
+            -82.9501,
+            17.6624,
+            -64.6999,
+            39.4876
+          ]
+        },
+        {
+          "id": "hurricane-debby-2024",
+          "title": "Hurricane Debby (2024): NOAA emergency response imagery",
+          "bbox": [
+            -83.7251,
+            28.4999,
+            -82.4999,
+            30.4251
+          ]
+        },
+        {
+          "id": "hurricane-francine-2024",
+          "title": "Hurricane Francine (2024): NOAA emergency response imagery",
+          "bbox": [
+            -91.6251,
+            29.0624,
+            -89.9374,
+            29.8001
+          ]
+        },
+        {
+          "id": "hurricane-helene-2024",
+          "title": "Hurricane Helene (2024): NOAA emergency response imagery",
+          "bbox": [
+            -85.7501,
+            26.8999,
+            -80.3624,
+            36.3001
+          ]
+        },
+        {
+          "id": "hurricane-milton-2024",
+          "title": "Hurricane Milton (2024): NOAA emergency response imagery",
+          "bbox": [
+            -82.9126,
+            26.0624,
+            -80.4999,
+            29.6876
+          ]
+        },
+        {
+          "id": "pre-event-2025",
+          "title": "2025 pre-event baseline imagery: NOAA emergency response imagery",
+          "bbox": [
+            -97.5001,
+            24.4999,
+            -80.0249,
+            32.0751
+          ]
+        },
+        {
+          "id": "california-fires-2025",
+          "title": "2025 California Fires: NOAA emergency response imagery",
+          "bbox": [
+            -118.7626,
+            34.0124,
+            -117.9749,
+            34.2251
+          ]
+        },
+        {
+          "id": "midwest-flood-2025",
+          "title": "2025 Midwest Flood: NOAA emergency response imagery",
+          "bbox": [
+            -87.6501,
+            36.5999,
+            -84.5249,
+            38.3876
+          ]
+        },
+        {
+          "id": "texas-flood-2025",
+          "title": "2025 Texas Flood: NOAA emergency response imagery",
+          "bbox": [
+            -100.5751,
+            29.3749,
+            -96.9124,
+            31.6001
+          ]
+        },
+        {
+          "id": "hurricane-erin-2025",
+          "title": "Hurricane Erin (2025): NOAA emergency response imagery",
+          "bbox": [
+            -76.6001,
+            34.5249,
+            -75.4374,
+            36.9876
+          ]
+        },
+        {
+          "id": "hurricane-melissa-2025",
+          "title": "Hurricane Melissa (2025): NOAA emergency response imagery",
+          "bbox": [
+            -78.3876,
+            17.8124,
+            -76.3874,
+            18.5626
+          ]
+        },
+        {
+          "id": "pre-event-2026",
+          "title": "2026 pre-event baseline imagery: NOAA emergency response imagery",
+          "bbox": [
+            -124.7751,
+            24.4999,
+            -73.2624,
+            48.4376
+          ]
+        },
+        {
+          "id": "midwest-flood-2026",
+          "title": "2026 Midwest Flood: NOAA emergency response imagery",
+          "bbox": [
+            -91.1001,
+            33.3124,
+            -87.5749,
+            35.4626
+          ]
+        },
+        {
+          "id": "hurricane-isaias-2026",
+          "title": "Hurricane Isaias (2026): NOAA emergency response imagery",
+          "bbox": [
+            -89.6626,
+            29.4249,
+            -85.2249,
+            30.8126
+          ]
+        }
+      ]
+    },
+    {
+      "id": "noaa-ghcn-daily",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "stations",
+          "title": "GHCN-Daily stations",
+          "bbox": [
+            -179.9947,
+            -90.0,
+            179.7414,
+            83.65
+          ]
+        },
+        {
+          "id": "daily-by-year",
+          "title": "GHCN-Daily records by year",
+          "bbox": [
+            -179.9947,
+            -90.0,
+            179.7414,
+            83.65
+          ]
+        },
+        {
+          "id": "daily-by-station",
+          "title": "GHCN-Daily records by station",
+          "bbox": [
+            -179.9947,
+            -90.0,
+            179.7414,
+            83.65
+          ]
+        }
+      ]
+    },
+    {
       "id": "norge-geonorge",
       "collection_count": 33,
       "collections": [
@@ -79331,6 +81311,32 @@
             50.3227,
             9.4616,
             52.5315
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nsidc-sea-ice",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "north",
+          "title": "Sea ice concentration, Northern Hemisphere (NOAA/NSIDC CDR v6)",
+          "bbox": [
+            -180.0,
+            30.9806,
+            180.0,
+            90.0
+          ]
+        },
+        {
+          "id": "south",
+          "title": "Sea ice concentration, Southern Hemisphere (NOAA/NSIDC CDR v6)",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            -39.2309
           ]
         }
       ]
@@ -80802,6 +82808,288 @@
       ]
     },
     {
+      "id": "ogim",
+      "collection_count": 19,
+      "collections": [
+        {
+          "id": "wells",
+          "title": "OGIM: oil and natural gas wells",
+          "bbox": [
+            -178.2924,
+            -54.0242,
+            178.4619,
+            80.4748
+          ]
+        },
+        {
+          "id": "production",
+          "title": "OGIM: oil and natural gas production (United States, 2022)",
+          "bbox": [
+            -157.0534,
+            25.939,
+            -74.8349,
+            71.2679
+          ]
+        },
+        {
+          "id": "ml-well-pads",
+          "title": "OGIM: machine-learning-derived well pads (North Africa)",
+          "bbox": [
+            -1.2212,
+            25.572,
+            14.7714,
+            34.7438
+          ]
+        },
+        {
+          "id": "offshore-platforms",
+          "title": "OGIM: offshore platforms",
+          "bbox": [
+            -97.5322,
+            -53.2989,
+            148.7044,
+            66.0273
+          ]
+        },
+        {
+          "id": "tank-batteries",
+          "title": "OGIM: tank batteries",
+          "bbox": [
+            -158.0877,
+            -54.0035,
+            122.5817,
+            64.8084
+          ]
+        },
+        {
+          "id": "injection-disposal",
+          "title": "OGIM: injection and disposal facilities",
+          "bbox": [
+            -151.2737,
+            -53.4359,
+            50.0992,
+            61.263
+          ]
+        },
+        {
+          "id": "equipment-components",
+          "title": "OGIM: equipment and components",
+          "bbox": [
+            -130.3306,
+            -53.979,
+            -61.33,
+            68.7737
+          ]
+        },
+        {
+          "id": "flaring-detections",
+          "title": "OGIM: natural gas flaring detections (VIIRS)",
+          "bbox": [
+            -152.1527,
+            -53.8859,
+            174.3963,
+            71.9908
+          ]
+        },
+        {
+          "id": "pipelines",
+          "title": "OGIM: oil and natural gas pipelines",
+          "bbox": [
+            -151.5589,
+            -53.9687,
+            177.529,
+            82.5127
+          ]
+        },
+        {
+          "id": "compressor-stations",
+          "title": "OGIM: natural gas compressor stations",
+          "bbox": [
+            -128.8703,
+            -54.1559,
+            -35.0077,
+            59.9722
+          ]
+        },
+        {
+          "id": "gathering-processing",
+          "title": "OGIM: gathering and processing facilities",
+          "bbox": [
+            -123.1162,
+            -53.9693,
+            150.0303,
+            63.7535
+          ]
+        },
+        {
+          "id": "stations-other",
+          "title": "OGIM: other stations (metering, regulating, pumping)",
+          "bbox": [
+            -158.112,
+            -53.9693,
+            10.6848,
+            70.3448
+          ]
+        },
+        {
+          "id": "petroleum-terminals",
+          "title": "OGIM: petroleum terminals",
+          "bbox": [
+            -176.6422,
+            -54.8038,
+            145.7262,
+            70.6874
+          ]
+        },
+        {
+          "id": "lng-facilities",
+          "title": "OGIM: LNG facilities",
+          "bbox": [
+            -151.3883,
+            -38.786,
+            151.2103,
+            71.2733
+          ]
+        },
+        {
+          "id": "refineries",
+          "title": "OGIM: crude oil refineries",
+          "bbox": [
+            -158.0914,
+            -53.1345,
+            174.4935,
+            70.3248
+          ]
+        },
+        {
+          "id": "fields",
+          "title": "OGIM: oil and natural gas fields",
+          "bbox": [
+            -157.0934,
+            -40.365,
+            176.8747,
+            74.9927
+          ]
+        },
+        {
+          "id": "license-blocks",
+          "title": "OGIM: oil and natural gas license blocks",
+          "bbox": [
+            -69.528,
+            -42.5241,
+            174.5,
+            74.5004
+          ]
+        },
+        {
+          "id": "basins",
+          "title": "OGIM: oil and natural gas basins",
+          "bbox": [
+            -180.0,
+            -89.0,
+            180.0,
+            83.265
+          ]
+        },
+        {
+          "id": "data-catalog",
+          "title": "OGIM: data sources (Data_Catalog)",
+          "bbox": [
+            -180.0,
+            -90.0,
+            180.0,
+            90.0
+          ]
+        }
+      ]
+    },
+    {
+      "id": "open-buildings-temporal",
+      "collection_count": 8,
+      "collections": [
+        {
+          "id": "open-buildings-temporal-2016",
+          "title": "Google Open Buildings 2.5D Temporal, 2016",
+          "bbox": [
+            -118.772,
+            -56.594,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2017",
+          "title": "Google Open Buildings 2.5D Temporal, 2017",
+          "bbox": [
+            -118.772,
+            -56.594,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2018",
+          "title": "Google Open Buildings 2.5D Temporal, 2018",
+          "bbox": [
+            -118.772,
+            -56.601,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2019",
+          "title": "Google Open Buildings 2.5D Temporal, 2019",
+          "bbox": [
+            -118.772,
+            -56.815,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2020",
+          "title": "Google Open Buildings 2.5D Temporal, 2020",
+          "bbox": [
+            -118.772,
+            -56.815,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2021",
+          "title": "Google Open Buildings 2.5D Temporal, 2021",
+          "bbox": [
+            -118.772,
+            -56.815,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2022",
+          "title": "Google Open Buildings 2.5D Temporal, 2022",
+          "bbox": [
+            -118.772,
+            -56.809,
+            141.535,
+            37.973
+          ]
+        },
+        {
+          "id": "open-buildings-temporal-2023",
+          "title": "Google Open Buildings 2.5D Temporal, 2023",
+          "bbox": [
+            -118.772,
+            -56.815,
+            141.535,
+            37.973
+          ]
+        }
+      ]
+    },
+    {
       "id": "oregon-geohub",
       "collection_count": 85,
       "collections": [
@@ -81653,6 +83941,122 @@
             43.5678,
             -118.7791,
             45.6726
+          ]
+        }
+      ]
+    },
+    {
+      "id": "os-opendata",
+      "collection_count": 11,
+      "collections": [
+        {
+          "id": "open-zoomstack",
+          "title": "OS Open Zoomstack",
+          "bbox": [
+            -8.6499,
+            49.8631,
+            1.7665,
+            60.8608
+          ]
+        },
+        {
+          "id": "open-roads",
+          "title": "OS Open Roads",
+          "bbox": [
+            -8.5862,
+            49.8909,
+            1.7623,
+            60.8277
+          ]
+        },
+        {
+          "id": "boundary-line",
+          "title": "Boundary-Line",
+          "bbox": [
+            -8.65,
+            49.8646,
+            1.769,
+            60.8608
+          ]
+        },
+        {
+          "id": "open-uprn",
+          "title": "OS Open UPRN",
+          "bbox": [
+            -8.5966,
+            49.8729,
+            1.7627,
+            60.8553
+          ]
+        },
+        {
+          "id": "terrain-50",
+          "title": "OS Terrain 50",
+          "bbox": [
+            -9.3505,
+            49.7668,
+            2.7882,
+            60.9525
+          ]
+        },
+        {
+          "id": "open-rivers",
+          "title": "OS Open Rivers",
+          "bbox": [
+            -7.5249,
+            49.9746,
+            1.7563,
+            60.8252
+          ]
+        },
+        {
+          "id": "open-usrn",
+          "title": "OS Open USRN",
+          "bbox": [
+            -8.5838,
+            49.8728,
+            1.7623,
+            60.8247
+          ]
+        },
+        {
+          "id": "code-point-open",
+          "title": "Code-Point Open",
+          "bbox": [
+            -7.541,
+            49.8952,
+            1.7604,
+            60.8007
+          ]
+        },
+        {
+          "id": "open-names",
+          "title": "OS Open Names",
+          "bbox": [
+            -8.647,
+            49.863,
+            1.7639,
+            60.8603
+          ]
+        },
+        {
+          "id": "open-built-up-areas",
+          "title": "OS Open Built Up Areas",
+          "bbox": [
+            -7.5095,
+            49.9102,
+            1.7632,
+            60.4805
+          ]
+        },
+        {
+          "id": "open-greenspace",
+          "title": "OS Open Greenspace",
+          "bbox": [
+            -8.5746,
+            49.893,
+            1.7611,
+            60.8048
           ]
         }
       ]
@@ -84052,6 +86456,152 @@
       ]
     },
     {
+      "id": "pgc-dems",
+      "collection_count": 14,
+      "collections": [
+        {
+          "id": "arcticdem-strips-s2s042-2m",
+          "title": "ArcticDEM DEM strips, version s2s042, 2m",
+          "bbox": [
+            -180.0,
+            50.9677,
+            180.0,
+            84.0256
+          ]
+        },
+        {
+          "id": "arcticdem-strips-s2s041-2m",
+          "title": "ArcticDEM DEM strips, version s2s041, 2m",
+          "bbox": [
+            -180.0,
+            50.8837,
+            180.0,
+            87.2041
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v4-1-2m",
+          "title": "ArcticDEM DEM mosaic v4.1, 2m",
+          "bbox": [
+            -180.0,
+            50.7493,
+            180.0,
+            83.9882
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v4-1-10m",
+          "title": "ArcticDEM DEM mosaic v4.1, 10m",
+          "bbox": [
+            -180.0,
+            50.5938,
+            180.0,
+            83.9882
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v4-1-32m",
+          "title": "ArcticDEM DEM mosaic v4.1, 32m",
+          "bbox": [
+            -180.0,
+            50.5939,
+            180.0,
+            83.988
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v3-0-2m",
+          "title": "ArcticDEM DEM mosaic v3.0, 2m",
+          "bbox": [
+            -180.0,
+            50.5949,
+            179.5342,
+            83.9872
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v3-0-10m",
+          "title": "ArcticDEM DEM mosaic v3.0, 10m",
+          "bbox": [
+            -180.0,
+            50.5949,
+            179.5342,
+            83.9872
+          ]
+        },
+        {
+          "id": "arcticdem-mosaics-v3-0-32m",
+          "title": "ArcticDEM DEM mosaic v3.0, 32m",
+          "bbox": [
+            -180.0,
+            50.5949,
+            179.5342,
+            83.9872
+          ]
+        },
+        {
+          "id": "rema-strips-s2s042-2m",
+          "title": "REMA DEM strips, version s2s042, 2m",
+          "bbox": [
+            -180.0,
+            -87.5065,
+            180.0,
+            -53.9221
+          ]
+        },
+        {
+          "id": "rema-strips-s2s041-2m",
+          "title": "REMA DEM strips, version s2s041, 2m",
+          "bbox": [
+            -180.0,
+            -89.0636,
+            180.0,
+            -53.8689
+          ]
+        },
+        {
+          "id": "rema-mosaics-v2-0-2m",
+          "title": "REMA DEM mosaic v2.0, 2m",
+          "bbox": [
+            -179.9958,
+            -88.9723,
+            179.9958,
+            -53.5444
+          ]
+        },
+        {
+          "id": "rema-mosaics-v2-0-10m",
+          "title": "REMA DEM mosaic v2.0, 10m",
+          "bbox": [
+            -179.9959,
+            -89.0806,
+            179.9958,
+            -53.5444
+          ]
+        },
+        {
+          "id": "rema-mosaics-v2-0-32m",
+          "title": "REMA DEM mosaic v2.0, 32m",
+          "bbox": [
+            -179.9961,
+            -89.0805,
+            179.9959,
+            -53.5445
+          ]
+        },
+        {
+          "id": "earthdem-strips-s2s041-2m",
+          "title": "EarthDEM DEM strips, version s2s041, 2m",
+          "bbox": [
+            -93.4594,
+            39.7648,
+            -73.1054,
+            52.0232
+          ]
+        }
+      ]
+    },
+    {
       "id": "phl-housing-demo",
       "collection_count": 10,
       "collections": [
@@ -85510,6 +88060,232 @@
       ]
     },
     {
+      "id": "planet-open-samples",
+      "collection_count": 22,
+      "collections": [
+        {
+          "id": "skysat-cng-scenes",
+          "title": "Open SkySat: four Cloud Native Geospatial Award scenes",
+          "bbox": [
+            -4.1855,
+            0.2693,
+            172.9552,
+            21.8992
+          ]
+        },
+        {
+          "id": "skysat-sp-crater",
+          "title": "Open SkySat: SP Crater, Arizona, stereo and 3D",
+          "bbox": [
+            -111.6654,
+            35.4852,
+            -111.5959,
+            35.7327
+          ]
+        },
+        {
+          "id": "skysat-san-francisco",
+          "title": "Open SkySat: San Francisco, California, stereo and 3D",
+          "bbox": [
+            -122.4918,
+            37.6784,
+            -122.418,
+            37.9118
+          ]
+        },
+        {
+          "id": "skysat-cocabamba",
+          "title": "Open SkySat: Cocabamba, Peru, stereo and 3D",
+          "bbox": [
+            -78.0385,
+            -6.7344,
+            -77.9721,
+            -6.4743
+          ]
+        },
+        {
+          "id": "skysat-angkor-wat",
+          "title": "Open SkySat: Angkor Wat, Cambodia, stereo and 3D",
+          "bbox": [
+            103.8381,
+            13.3233,
+            103.8953,
+            13.5529
+          ]
+        },
+        {
+          "id": "skysat-walvis-bay",
+          "title": "Open SkySat: Walvis Bay, Namibia, rapid revisit",
+          "bbox": [
+            14.4607,
+            -23.043,
+            14.5206,
+            -22.8483
+          ]
+        },
+        {
+          "id": "panama-bloom",
+          "title": "Planet University: Panama Bloom (PlanetScope)",
+          "bbox": [
+            -80.1324,
+            8.9984,
+            -79.5355,
+            9.2667
+          ]
+        },
+        {
+          "id": "pembamoto-regreening",
+          "title": "Planet University: Pembamoto Regreening (PlanetScope and SkySat)",
+          "bbox": [
+            36.6009,
+            -6.372,
+            36.9472,
+            -6.1269
+          ]
+        },
+        {
+          "id": "brandenburg-agriculture",
+          "title": "Planet University: Brandenburg Agriculture (Analysis-Ready PlanetScope)",
+          "bbox": [
+            13.2946,
+            52.1942,
+            13.6539,
+            52.4145
+          ]
+        },
+        {
+          "id": "fusion-nebraska-2021",
+          "title": "Planet Fusion daily surface reflectance, Nebraska tile 14N 29E-188N, 2021",
+          "bbox": [
+            -96.6788,
+            40.7296,
+            -96.3864,
+            40.9516
+          ]
+        },
+        {
+          "id": "ft-mckay-psscene",
+          "title": "Open Canada, Fort McKay: PlanetScope 8-band scenes",
+          "bbox": [
+            -112.3487,
+            57.03,
+            -111.4925,
+            57.6656
+          ]
+        },
+        {
+          "id": "ft-mckay-skysat",
+          "title": "Open Canada, Fort McKay: SkySat scenes",
+          "bbox": [
+            -112.1519,
+            57.2163,
+            -111.5141,
+            57.466
+          ]
+        },
+        {
+          "id": "ft-mckay-tanager",
+          "title": "Open Canada, Fort McKay: Tanager hyperspectral radiance",
+          "bbox": [
+            -112.2384,
+            57.1061,
+            -111.665,
+            57.5907
+          ]
+        },
+        {
+          "id": "ft-mckay-arps",
+          "title": "Open Canada, Fort McKay: Analysis-Ready PlanetScope",
+          "bbox": [
+            -112.253,
+            57.1032,
+            -111.6573,
+            57.593
+          ]
+        },
+        {
+          "id": "ft-mckay-fc-diligence",
+          "title": "Open Canada, Fort McKay: Forest Carbon Diligence (30 m)",
+          "bbox": [
+            -112.2385,
+            57.106,
+            -111.665,
+            57.5907
+          ]
+        },
+        {
+          "id": "ft-mckay-fc-monitoring",
+          "title": "Open Canada, Fort McKay: Forest Carbon Monitoring (3 m)",
+          "bbox": [
+            -112.2385,
+            57.1061,
+            -111.665,
+            57.5907
+          ]
+        },
+        {
+          "id": "ft-mckay-crop-biomass",
+          "title": "Open Canada, Fort McKay: Crop Biomass",
+          "bbox": [
+            -111.8378,
+            57.4676,
+            -111.8299,
+            57.4755
+          ]
+        },
+        {
+          "id": "ft-mckay-swc",
+          "title": "Open Canada, Fort McKay: Soil Water Content",
+          "bbox": [
+            -112.2391,
+            57.1058,
+            -111.6649,
+            57.5911
+          ]
+        },
+        {
+          "id": "ft-mckay-lst",
+          "title": "Open Canada, Fort McKay: Land Surface Temperature",
+          "bbox": [
+            -112.2391,
+            57.1058,
+            -111.6649,
+            57.5911
+          ]
+        },
+        {
+          "id": "sn7-train-source",
+          "title": "SpaceNet 7: training imagery (Planet monthly basemaps)",
+          "bbox": [
+            -121.6846,
+            -37.5446,
+            144.9756,
+            52.4828
+          ]
+        },
+        {
+          "id": "sn7-train-labels",
+          "title": "SpaceNet 7: training building footprint labels",
+          "bbox": [
+            -121.6846,
+            -37.5446,
+            144.9756,
+            52.4828
+          ]
+        },
+        {
+          "id": "sn7-test-source",
+          "title": "SpaceNet 7: test imagery (Planet monthly basemaps)",
+          "bbox": [
+            -115.0049,
+            -33.8704,
+            127.5293,
+            43.8662
+          ]
+        }
+      ]
+    },
+    {
       "id": "planet-tanager-core-imagery",
       "collection_count": 9,
       "collections": [
@@ -86349,6 +89125,22 @@
             49.9419,
             14.4772,
             50.1479
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resolve-ecoregions-2017",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "ecoregions",
+          "title": "Terrestrial ecoregions of the world (RESOLVE Ecoregions 2017)",
+          "bbox": [
+            -180.0,
+            -89.892,
+            180.0,
+            83.6231
           ]
         }
       ]
@@ -87396,6 +90188,22 @@
       ]
     },
     {
+      "id": "ssa-health-facilities",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "health-facilities",
+          "title": "Public health facilities in sub-Saharan Africa (Maina et al. 2019)",
+          "bbox": [
+            -25.3108,
+            -34.7828,
+            63.4801,
+            25.2491
+          ]
+        }
+      ]
+    },
+    {
       "id": "st-louis-county-open-data-mirror",
       "collection_count": 13,
       "collections": [
@@ -88399,6 +91207,158 @@
             55.1183,
             24.7288,
             69.1151
+          ]
+        }
+      ]
+    },
+    {
+      "id": "sword",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "reaches",
+          "title": "SWORD river reaches",
+          "bbox": [
+            -180.0,
+            -52.0,
+            180.0,
+            82.3108
+          ]
+        },
+        {
+          "id": "nodes",
+          "title": "SWORD river nodes",
+          "bbox": [
+            -179.9991,
+            -51.9992,
+            179.999,
+            82.3101
+          ]
+        }
+      ]
+    },
+    {
+      "id": "thuenen-theo",
+      "collection_count": 12,
+      "collections": [
+        {
+          "id": "crop-type-map-v302",
+          "title": "Crop Type Map (v302)",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "crop-type-map-latest",
+          "title": "Crop Type Map (latest)",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "hist-crop-type-map",
+          "title": "Historical Crop Type Maps",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "grassland-use",
+          "title": "Grassland Use Intensity",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "grassland-age",
+          "title": "Grassland Age",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "soil-soc-stock",
+          "title": "Soil Organic Carbon Stock",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "soil-soc-content",
+          "title": "Soil Organic Carbon Content",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "soil-clay-content",
+          "title": "Soil Clay Content",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "soil-reflectance-composite",
+          "title": "Soil Reflectance Composite",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "winter-cover",
+          "title": "Winter Cropland Cover",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "fractional-cover",
+          "title": "Fractional Cover Time Series",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
+          ]
+        },
+        {
+          "id": "tree-species",
+          "title": "Dominant Tree Species (2017/2018, 2022/2023)",
+          "bbox": [
+            5.866,
+            47.27,
+            15.042,
+            55.058
           ]
         }
       ]
@@ -98526,6 +101486,22 @@
       ]
     },
     {
+      "id": "us-drought-monitor",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "weekly-drought-polygons",
+          "title": "U.S. Drought Monitor weekly drought polygons, 2000 to present",
+          "bbox": [
+            -176.22,
+            17.8842,
+            -65.2209,
+            71.398
+          ]
+        }
+      ]
+    },
+    {
       "id": "us-federal-data",
       "collection_count": 21,
       "collections": [
@@ -98768,6 +101744,112 @@
       ]
     },
     {
+      "id": "us-ntad",
+      "collection_count": 10,
+      "collections": [
+        {
+          "id": "bridges",
+          "title": "National Bridge Inventory (NBI) bridges",
+          "bbox": [
+            -174.1823,
+            17.6927,
+            -64.6861,
+            70.2164
+          ]
+        },
+        {
+          "id": "rail-lines",
+          "title": "North American Rail Network (NARN) lines",
+          "bbox": [
+            -156.6898,
+            14.6723,
+            -59.9272,
+            64.9261
+          ]
+        },
+        {
+          "id": "rail-nodes",
+          "title": "North American Rail Network (NARN) nodes",
+          "bbox": [
+            -156.6897,
+            14.6799,
+            -59.9406,
+            64.924
+          ]
+        },
+        {
+          "id": "rail-mileposts",
+          "title": "Rail mileposts",
+          "bbox": [
+            -150.1272,
+            25.474,
+            -67.4346,
+            64.9261
+          ]
+        },
+        {
+          "id": "waterway-lines",
+          "title": "National Waterway Network (NWN) links",
+          "bbox": [
+            -180.0,
+            -56.0221,
+            180.0,
+            72.1997
+          ]
+        },
+        {
+          "id": "waterway-nodes",
+          "title": "National Waterway Network (NWN) nodes",
+          "bbox": [
+            -179.3121,
+            -53.0,
+            179.1352,
+            72.1997
+          ]
+        },
+        {
+          "id": "waterway-locks",
+          "title": "Waterway locks (USACE)",
+          "bbox": [
+            -122.6144,
+            26.7218,
+            -73.6853,
+            47.6657
+          ]
+        },
+        {
+          "id": "navigation-facilities",
+          "title": "Navigation facilities (docks, anchorages, fleeting areas)",
+          "bbox": [
+            -178.0405,
+            -14.2736,
+            178.8689,
+            71.2921
+          ]
+        },
+        {
+          "id": "transit-routes",
+          "title": "National Transit Map routes",
+          "bbox": [
+            -161.8255,
+            13.2469,
+            145.7298,
+            66.5732
+          ]
+        },
+        {
+          "id": "transit-stops",
+          "title": "National Transit Map stops",
+          "bbox": [
+            -170.6885,
+            -14.2834,
+            145.7286,
+            66.5729
+          ]
+        }
+      ]
+    },
+    {
       "id": "us-wildfire-perimeters",
       "collection_count": 5,
       "collections": [
@@ -98854,6 +101936,22 @@
       ]
     },
     {
+      "id": "usda-cdl",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "cdl-30m",
+          "title": "Cropland Data Layer, 30 m, annual",
+          "bbox": [
+            -124.8651,
+            24.3821,
+            -66.8683,
+            49.3931
+          ]
+        }
+      ]
+    },
+    {
       "id": "usfws-national-wetlands-inventory",
       "collection_count": 2,
       "collections": [
@@ -98895,6 +101993,102 @@
             -14.6102,
             -64.5125,
             71.4396
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usgs-3dhp",
+      "collection_count": 6,
+      "collections": [
+        {
+          "id": "flowlines",
+          "title": "3DHP flowlines, conterminous US and Alaska (FY26)",
+          "bbox": [
+            172.6412,
+            24.5598,
+            180.0,
+            71.3381
+          ]
+        },
+        {
+          "id": "flowlines",
+          "title": "3DHP flowlines, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -180.0,
+            24.5598,
+            -66.9679,
+            71.3381
+          ]
+        },
+        {
+          "id": "waterbodies",
+          "title": "3DHP waterbodies, conterminous US and Alaska (FY26)",
+          "bbox": [
+            172.3074,
+            24.1783,
+            180.0,
+            71.5092
+          ]
+        },
+        {
+          "id": "waterbodies",
+          "title": "3DHP waterbodies, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -180.0,
+            24.1783,
+            -65.9188,
+            71.5092
+          ]
+        },
+        {
+          "id": "catchments",
+          "title": "3DHP catchments, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -159.047,
+            35.9475,
+            -77.6623,
+            68.4147
+          ]
+        },
+        {
+          "id": "network-locations",
+          "title": "3DHP network hydrolocations, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -159.0308,
+            35.9518,
+            -77.6682,
+            68.412
+          ]
+        },
+        {
+          "id": "landscape-locations",
+          "title": "3DHP landscape hydrolocations, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -166.9702,
+            26.7797,
+            -67.7399,
+            70.6819
+          ]
+        },
+        {
+          "id": "reachcode-locations",
+          "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)",
+          "bbox": [
+            172.6494,
+            24.5598,
+            180.0,
+            71.3379
+          ]
+        },
+        {
+          "id": "reachcode-locations",
+          "title": "3DHP reach code and external connection hydrolocations, conterminous US and Alaska (FY26)",
+          "bbox": [
+            -180.0,
+            24.5598,
+            -66.9679,
+            71.3379
           ]
         }
       ]
@@ -98971,6 +102165,22 @@
             21.8051,
             -63.1184,
             49.0903
+          ]
+        }
+      ]
+    },
+    {
+      "id": "usgs-comcat",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "events",
+          "title": "ANSS Comprehensive Earthquake Catalog (ComCat) events",
+          "bbox": [
+            -179.9997,
+            -84.4932,
+            180.0,
+            87.386
           ]
         }
       ]
@@ -99097,6 +102307,682 @@
             -14.5598,
             -64.5566,
             71.3444
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vantor-open-data",
+      "collection_count": 67,
+      "collections": [
+        {
+          "id": "tibet-earthquake-oct-2026",
+          "title": "Tibet Earthquake Oct 2026, Vantor Open Data",
+          "bbox": [
+            91.9106,
+            31.2878,
+            92.2015,
+            31.6181
+          ]
+        },
+        {
+          "id": "drc-ebola-may-2026",
+          "title": "DRC Ebola May 2026, Vantor Open Data",
+          "bbox": [
+            22.3279,
+            0.9587,
+            30.762,
+            5.0222
+          ]
+        },
+        {
+          "id": "mexico-hurricane-simon-oct-2026",
+          "title": "Mexico Hurricane Simon Oct 2026, Vantor Open Data",
+          "bbox": [
+            -105.6725,
+            17.8399,
+            -102.0429,
+            21.0153
+          ]
+        },
+        {
+          "id": "nepal-flooding-aug-2026",
+          "title": "Nepal Flooding Aug 2026, Vantor Open Data",
+          "bbox": [
+            84.3554,
+            26.9245,
+            85.8202,
+            29.036
+          ]
+        },
+        {
+          "id": "colombia-earthquake-aug-2026",
+          "title": "Colombia Earthquake Aug 2026, Vantor Open Data",
+          "bbox": [
+            -76.7199,
+            3.135,
+            -75.3872,
+            5.221
+          ]
+        },
+        {
+          "id": "indonesia-earthquakes-aug-2026",
+          "title": "Indonesia Earthquakes Aug 2026, Vantor Open Data",
+          "bbox": [
+            96.2441,
+            -9.0339,
+            122.677,
+            5.0339
+          ]
+        },
+        {
+          "id": "spokane-washington-wildfire-aug-2026",
+          "title": "Spokane Washington Wildfire Aug 2026, Vantor Open Data",
+          "bbox": [
+            -117.6214,
+            47.4413,
+            -117.0139,
+            48.0441
+          ]
+        },
+        {
+          "id": "bordeaux-france-wildfire-july-2026",
+          "title": "Bordeaux France Wildfire July 2026, Vantor Open Data",
+          "bbox": [
+            -1.2742,
+            43.4968,
+            -0.6396,
+            45.1319
+          ]
+        },
+        {
+          "id": "marianas-typhoon-bavi-jul-2026",
+          "title": "Marianas Typhoon Bavi Jul 2026, Vantor Open Data",
+          "bbox": [
+            144.5611,
+            12.977,
+            145.8308,
+            15.5183
+          ]
+        },
+        {
+          "id": "venezuela-earthquake-jun-2026",
+          "title": "Venezuela Earthquake Jun 2026, Vantor Open Data",
+          "bbox": [
+            -68.8765,
+            9.4859,
+            -66.4349,
+            10.8029
+          ]
+        },
+        {
+          "id": "spain-portugal-flooding-feb-2026",
+          "title": "Spain Portugal Flooding Feb 2026, Vantor Open Data",
+          "bbox": [
+            -5.3567,
+            36.6494,
+            -4.9574,
+            36.855
+          ]
+        },
+        {
+          "id": "typhoon-gezani-feb-2026",
+          "title": "Typhoon Gezani Feb 2026, Vantor Open Data",
+          "bbox": [
+            35.3205,
+            -24.5141,
+            49.5,
+            -17.5
+          ]
+        },
+        {
+          "id": "cyclone-ditwah-sri-lanka-nov-2025",
+          "title": "Cyclone Ditwah Sri Lanka November 2025, Maxar Open Data",
+          "bbox": [
+            79.7555,
+            5.9695,
+            80.1989,
+            7.5289
+          ]
+        },
+        {
+          "id": "cyclone-senyar-indonesia-nov-2025",
+          "title": "Cyclone Senyar Indonesia November 2025, Maxar Open Data",
+          "bbox": [
+            98.8858,
+            1.6173,
+            99.1672,
+            1.9079
+          ]
+        },
+        {
+          "id": "cyclone-senyar-thailand-nov-2025",
+          "title": "Cyclone Senyar Thailand November 2025, Maxar Open Data",
+          "bbox": [
+            100.3274,
+            6.488,
+            100.7834,
+            7.1803
+          ]
+        },
+        {
+          "id": "hurricane-melissa-oct-2025",
+          "title": "Hurricane Melissa October 2025, Maxar Open Data",
+          "bbox": [
+            -78.9573,
+            17.3823,
+            -70.7668,
+            22.7806
+          ]
+        },
+        {
+          "id": "wildfires-losangeles-jan-2025",
+          "title": "Los Angeles Wildfires 2025, Maxar Open Data",
+          "bbox": [
+            -118.836,
+            33.9483,
+            -117.968,
+            34.383
+          ]
+        },
+        {
+          "id": "earthquake-myanmar-march-2025",
+          "title": "Myanmar Earthquake 2025, Maxar Open Data",
+          "bbox": [
+            95.8579,
+            13.7326,
+            100.6094,
+            21.9874
+          ]
+        },
+        {
+          "id": "nigeria-flooding-may-2025",
+          "title": "Nigeria Flooding May 2025, Maxar Open Data",
+          "bbox": [
+            5.0054,
+            9.248,
+            5.1019,
+            9.3427
+          ]
+        },
+        {
+          "id": "morocco-flooding-dec-2025",
+          "title": "Safi Morocco Flooding December 2025, Maxar Open Data",
+          "bbox": [
+            -9.3228,
+            32.2188,
+            -9.1371,
+            32.3601
+          ]
+        },
+        {
+          "id": "texas-flooding-july-2025",
+          "title": "Texas Flooding July 2025, Maxar Open Data",
+          "bbox": [
+            -99.4636,
+            29.9396,
+            -99.0244,
+            30.1472
+          ]
+        },
+        {
+          "id": "typhoon-kalmaegi-nov-2025",
+          "title": "Typhoons Kalmaegi and Fung-wong November 2025, Maxar Open Data",
+          "bbox": [
+            107.799,
+            6.9865,
+            125.8035,
+            18.9515
+          ]
+        },
+        {
+          "id": "belize-wildfires-june24",
+          "title": "Belize Wildfires 2024, Maxar Open Data",
+          "bbox": [
+            -89.1644,
+            16.8296,
+            -88.8118,
+            17.1042
+          ]
+        },
+        {
+          "id": "brazil-flooding-may24",
+          "title": "Brazil Flooding 2024, Maxar Open Data",
+          "bbox": [
+            -52.8316,
+            -30.3107,
+            -50.9704,
+            -29.097
+          ]
+        },
+        {
+          "id": "cyclone-chido-dec15",
+          "title": "Cyclone Chido 2024, Maxar Open Data",
+          "bbox": [
+            40.4709,
+            -13.0474,
+            49.3452,
+            -11.6551
+          ]
+        },
+        {
+          "id": "floods-spain-oct24",
+          "title": "Floods Spain Oct24 2024, Maxar Open Data",
+          "bbox": [
+            -2.1859,
+            38.2926,
+            -0.3027,
+            39.5274
+          ]
+        },
+        {
+          "id": "hurricanehelene-oct24",
+          "title": "Hurricane Helene 2024, Maxar Open Data",
+          "bbox": [
+            -85.893,
+            29.0951,
+            -81.5604,
+            38.3523
+          ]
+        },
+        {
+          "id": "hurricanemilton-oct24",
+          "title": "Hurricane Milton 2024, Maxar Open Data",
+          "bbox": [
+            -82.9456,
+            26.9139,
+            -82.1909,
+            28.5162
+          ]
+        },
+        {
+          "id": "japan-earthquake-jan-2024",
+          "title": "Japan Earthquake Jan 2024, Maxar Open Data",
+          "bbox": [
+            136.5841,
+            36.5051,
+            139.0869,
+            37.8949
+          ]
+        },
+        {
+          "id": "kenya-flooding-may24",
+          "title": "Kenya Flooding 2024, Maxar Open Data",
+          "bbox": [
+            36.7241,
+            -1.3846,
+            36.9731,
+            -1.1407
+          ]
+        },
+        {
+          "id": "nepal-floods-sept-2024",
+          "title": "Nepal Flooding 2024, Maxar Open Data",
+          "bbox": [
+            83.8905,
+            26.3519,
+            87.2944,
+            27.7855
+          ]
+        },
+        {
+          "id": "nigeria-floods-sept-2024",
+          "title": "Nigeria Flooding 2024, Maxar Open Data",
+          "bbox": [
+            13.1201,
+            11.7656,
+            13.2576,
+            11.8796
+          ]
+        },
+        {
+          "id": "png-landslide-june24",
+          "title": "Papua New Guinea Landslide 2024, Maxar Open Data",
+          "bbox": [
+            143.2964,
+            -5.4832,
+            143.451,
+            -5.279
+          ]
+        },
+        {
+          "id": "smokehousecreek-wildfires-texas-mar24",
+          "title": "Smokehouse Creek Wildfires 2024, Maxar Open Data",
+          "bbox": [
+            -101.6806,
+            35.4624,
+            -100.3185,
+            36.5777
+          ]
+        },
+        {
+          "id": "vanuatu-earthquake-dec17",
+          "title": "Vanuatu Earthquake 2024, Maxar Open Data",
+          "bbox": [
+            168.2728,
+            -17.7849,
+            168.3672,
+            -17.6951
+          ]
+        },
+        {
+          "id": "bayofbengal-cyclone-mocha-may-23",
+          "title": "Bay of Bengal Cyclone Mocha 2023, Maxar Open Data",
+          "bbox": [
+            91.8316,
+            19.9821,
+            92.9743,
+            21.6661
+          ]
+        },
+        {
+          "id": "emilia-romagna-italy-flooding-may23",
+          "title": "Emilia Romagna Italy Flooding 2023, Maxar Open Data",
+          "bbox": [
+            11.4864,
+            43.7833,
+            12.7108,
+            44.5351
+          ]
+        },
+        {
+          "id": "hurricane-idalia-florida-aug23",
+          "title": "Hurricane Idalia 2023, Maxar Open Data",
+          "bbox": [
+            -83.8636,
+            28.7462,
+            -82.4042,
+            30.2315
+          ]
+        },
+        {
+          "id": "iceland-volcano-eruption-dec-2023",
+          "title": "Iceland Volcano 2023, Maxar Open Data",
+          "bbox": [
+            -22.5745,
+            63.7569,
+            -22.2371,
+            64.0952
+          ]
+        },
+        {
+          "id": "kalehe-drc-flooding-5-8-23",
+          "title": "Kalehe DRC Flooding 2023, Maxar Open Data",
+          "bbox": [
+            28.823,
+            -2.1055,
+            28.9575,
+            -1.9497
+          ]
+        },
+        {
+          "id": "libya-floods-sept-2023",
+          "title": "Libya Floods 2023, Maxar Open Data",
+          "bbox": [
+            19.4916,
+            30.3865,
+            22.7265,
+            32.9111
+          ]
+        },
+        {
+          "id": "maui-hawaii-fires-aug-23",
+          "title": "Maui Fires 2023, Maxar Open Data",
+          "bbox": [
+            -156.7541,
+            20.6186,
+            -156.2388,
+            21.0302
+          ]
+        },
+        {
+          "id": "mcdougallcreekwildfire-bc-canada-aug-23",
+          "title": "McDougall Creek Wildfire 2023, Maxar Open Data",
+          "bbox": [
+            -119.6761,
+            49.8477,
+            -119.3708,
+            49.9886
+          ]
+        },
+        {
+          "id": "morocco-earthquake-sept-2023",
+          "title": "Morocco Earthquake 2023, Maxar Open Data",
+          "bbox": [
+            -9.7235,
+            30.147,
+            -6.8571,
+            32.4208
+          ]
+        },
+        {
+          "id": "nepal-earthquake-nov-2023",
+          "title": "Nepal Earthquake 2023, Maxar Open Data",
+          "bbox": [
+            81.6653,
+            28.2917,
+            82.7977,
+            29.2978
+          ]
+        },
+        {
+          "id": "new-zealand-flooding23",
+          "title": "New Zealand Flooding 2023, Maxar Open Data",
+          "bbox": [
+            174.5929,
+            -36.7955,
+            174.7719,
+            -36.6954
+          ]
+        },
+        {
+          "id": "india-floods-oct-2023",
+          "title": "North India Floods 2023, Maxar Open Data",
+          "bbox": [
+            88.0999,
+            27.1151,
+            88.6862,
+            27.9849
+          ]
+        },
+        {
+          "id": "nwt-canada-aug-23",
+          "title": "Northwest Territories Fires 2023, Maxar Open Data",
+          "bbox": [
+            -119.7152,
+            49.7818,
+            -114.2469,
+            62.5419
+          ]
+        },
+        {
+          "id": "shovi-georgia-landslide-8aug23",
+          "title": "Shovi Landslide 2023, Maxar Open Data",
+          "bbox": [
+            43.6089,
+            42.6507,
+            43.7853,
+            42.7788
+          ]
+        },
+        {
+          "id": "kahramanmaras-turkey-earthquake-23",
+          "title": "Turkey and Syria Earthquake 2023, Maxar Open Data",
+          "bbox": [
+            35.3026,
+            35.8751,
+            40.3105,
+            38.4729
+          ]
+        },
+        {
+          "id": "afghanistan-earthquake22",
+          "title": "Afghanistan Earthquake 2022, Maxar Open Data",
+          "bbox": [
+            69.1837,
+            25.8719,
+            89.4911,
+            33.3297
+          ]
+        },
+        {
+          "id": "cyclone-emnati22",
+          "title": "Cyclone Emnati 2022, Maxar Open Data",
+          "bbox": [
+            46.958,
+            -25.0897,
+            48.3941,
+            -20.9484
+          ]
+        },
+        {
+          "id": "gambia-flooding-8-11-2022",
+          "title": "Gambia flooding 8-11-2022, Maxar Open Data",
+          "bbox": [
+            -16.7424,
+            13.3288,
+            -16.5688,
+            13.4935
+          ]
+        },
+        {
+          "id": "ghana-explosion22",
+          "title": "Ghana Explosion 2022, Maxar Open Data",
+          "bbox": [
+            -2.1631,
+            4.6869,
+            -1.9415,
+            6.0093
+          ]
+        },
+        {
+          "id": "hurricane-fiona-9-19-2022",
+          "title": "Hurricane Fiona 9-19-2022, Maxar Open Data",
+          "bbox": [
+            -71.1876,
+            17.9541,
+            -63.439,
+            44.773
+          ]
+        },
+        {
+          "id": "hurricane-ian-9-26-2022",
+          "title": "Hurricane Ian 9-26-2022, Maxar Open Data",
+          "bbox": [
+            -83.9012,
+            22.1795,
+            -78.7656,
+            33.9694
+          ]
+        },
+        {
+          "id": "indonesia-earthquake22",
+          "title": "Indonesia Earthquake22 2022, Maxar Open Data",
+          "bbox": [
+            106.9047,
+            -6.9785,
+            107.1753,
+            -6.7751
+          ]
+        },
+        {
+          "id": "kentucky-flooding-7-29-2022",
+          "title": "Kentucky Flooding 2022, Maxar Open Data",
+          "bbox": [
+            -83.4006,
+            37.0163,
+            -82.7957,
+            37.3876
+          ]
+        },
+        {
+          "id": "pakistan-flooding22",
+          "title": "Pakistan Flooding 2022, Maxar Open Data",
+          "bbox": [
+            66.3113,
+            24.7294,
+            73.3083,
+            35.9224
+          ]
+        },
+        {
+          "id": "southafrica-flooding22",
+          "title": "South Africa Flooding 2022, Maxar Open Data",
+          "bbox": [
+            30.4565,
+            -30.4781,
+            32.1875,
+            -28.6768
+          ]
+        },
+        {
+          "id": "sudan-flooding-8-22-2022",
+          "title": "Sudan Flooding 2022, Maxar Open Data",
+          "bbox": [
+            23.2643,
+            10.4851,
+            36.4267,
+            15.5049
+          ]
+        },
+        {
+          "id": "yellowstone-flooding22",
+          "title": "Yellowstone Flooding 2022, Maxar Open Data",
+          "bbox": [
+            -110.942,
+            44.7759,
+            -110.5079,
+            45.7672
+          ]
+        },
+        {
+          "id": "marshall-fire-21-update",
+          "title": "Marshall Fire 2021, Maxar Open Data",
+          "bbox": [
+            -105.311,
+            39.9212,
+            -105.0894,
+            40.0105
+          ]
+        },
+        {
+          "id": "volcano-indonesia21",
+          "title": "Mount Semeru Eruption 2021, Maxar Open Data",
+          "bbox": [
+            112.7786,
+            -8.4653,
+            113.351,
+            -7.6246
+          ]
+        },
+        {
+          "id": "tonga-volcano21",
+          "title": "Tonga Volcano 2021, Maxar Open Data",
+          "bbox": [
+            -175.4965,
+            -21.8119,
+            -174.7216,
+            -20.3839
+          ]
+        },
+        {
+          "id": "hurricane-maria-puertorico-oct-2017",
+          "title": "Hurricane Maria PuertoRico Oct 2017, Maxar Open Data",
+          "bbox": [
+            -66.2146,
+            18.2749,
+            -66.0768,
+            18.4786
+          ]
+        },
+        {
+          "id": "nepal-earthquake-apr-2015",
+          "title": "Nepal Earthquake Apr 2015, Maxar Open Data",
+          "bbox": [
+            85.4545,
+            28.16,
+            85.61,
+            28.26
           ]
         }
       ]
@@ -107226,6 +111112,42 @@
       ]
     },
     {
+      "id": "wb-extreme-heat",
+      "collection_count": 3,
+      "collections": [
+        {
+          "id": "wbgt-rp5",
+          "title": "Extreme heat hazard: WBGT, 5-year return period",
+          "bbox": [
+            -180.0,
+            -59.5009,
+            179.9839,
+            83.6601
+          ]
+        },
+        {
+          "id": "wbgt-rp20",
+          "title": "Extreme heat hazard: WBGT, 20-year return period",
+          "bbox": [
+            -180.0,
+            -59.5009,
+            179.9839,
+            83.6601
+          ]
+        },
+        {
+          "id": "wbgt-rp100",
+          "title": "Extreme heat hazard: WBGT, 100-year return period",
+          "bbox": [
+            -180.0,
+            -59.5009,
+            179.9839,
+            83.6601
+          ]
+        }
+      ]
+    },
+    {
       "id": "wb-fwi",
       "collection_count": 3,
       "collections": [
@@ -107765,6 +111687,32 @@
             17.0196,
             -75.9696,
             18.5254
+          ]
+        }
+      ]
+    },
+    {
+      "id": "worldriskindex",
+      "collection_count": 2,
+      "collections": [
+        {
+          "id": "trend",
+          "title": "WorldRiskIndex trend data (longitudinal)",
+          "bbox": [
+            -180.0,
+            -55.8917,
+            180.0,
+            83.1161
+          ]
+        },
+        {
+          "id": "archive",
+          "title": "WorldRiskIndex data archive (stand-alone yearly datasets)",
+          "bbox": [
+            -180.0,
+            -55.8917,
+            180.0,
+            83.1161
           ]
         }
       ]
