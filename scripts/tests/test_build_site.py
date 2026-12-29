@@ -280,10 +280,23 @@ class TestChecks:
         out, _ = build(root)
         assert (out / "CNAME").is_file()
 
-    def test_refuses_a_file_over_the_limit(self, root, monkeypatch):
+    def test_refuses_a_file_over_the_hard_limit(self, root, monkeypatch):
         monkeypatch.setattr(build_site, "MAX_FILE_BYTES", 1000)
-        with pytest.raises(BuildError, match="files over 50 MB"):
+        monkeypatch.setattr(build_site, "WARN_FILE_BYTES", 500)
+        with pytest.raises(BuildError, match="files over 1000 bytes"):
             build(root)
+
+    def test_warns_about_a_growing_file_but_still_publishes_it(self, root, monkeypatch, capsys):
+        """A file between the two thresholds is a signal, not a refusal.
+
+        One constant used to serve both roles, so an index that merely grew
+        past 50 MB stopped being published at all.
+        """
+        monkeypatch.setattr(build_site, "WARN_FILE_BYTES", 500)
+        monkeypatch.setattr(build_site, "MAX_FILE_BYTES", 50 * 1024 * 1024)
+        out, _ = build(root)
+        assert (out / "CNAME").is_file()
+        assert "still published" in capsys.readouterr().err
 
     def test_cli_reports_a_refusal(self, root, monkeypatch, capsys):
         store = read(root / "exports" / "catalogs.json")
@@ -408,13 +421,37 @@ class TestCatalogIndex:
         assert data_links(read(out / "next" / "catalogs.json")) == []
         assert "not a catalog index of this layout" in capsys.readouterr().err
 
-    def test_an_index_over_the_size_limit_is_left_out(self, root, monkeypatch, capsys):
+    def test_an_index_over_the_hard_limit_is_left_out(self, root, monkeypatch, capsys):
         """One large file must not make check_sizes refuse the whole site."""
         path = write_catalog_index(root)
         assert build_site.usable_index(root) == path
         monkeypatch.setattr(build_site, "MAX_FILE_BYTES", 10)
         assert build_site.usable_index(root) is None
         assert "the site has no catalog index" in capsys.readouterr().err
+
+    def test_an_index_merely_past_the_warning_size_is_still_published(
+        self, root, monkeypatch, capsys
+    ):
+        """The regression this pair of thresholds exists to prevent.
+
+        collections.parquet grew to 64,793,607 bytes against a single 50 MB
+        constant, so the index stopped being published and the URL the
+        README advertises -- the one tiles.portolan-sdi.org reads nightly --
+        began answering 404. Past the warning size the index must still be
+        published; only Pages' own ceiling may withhold it.
+        """
+        path = write_catalog_index(root)
+        monkeypatch.setattr(build_site, "WARN_FILE_BYTES", 1)
+        monkeypatch.setattr(build_site, "MAX_FILE_BYTES", 95 * 1024 * 1024)
+        assert build_site.usable_index(root) == path
+        assert "no catalog index" not in capsys.readouterr().err
+
+    def test_the_warning_size_is_below_the_hard_limit(self):
+        """A warning that cannot fire before the refusal is no warning."""
+        assert build_site.WARN_FILE_BYTES < build_site.MAX_FILE_BYTES
+        # Pages refuses a file over 100 MB outright, so the hard limit has
+        # to stay under it for the refusal to mean anything.
+        assert build_site.MAX_FILE_BYTES < 100 * 1000 * 1000
 
 
 class SiteIO(pystac.StacIO):
