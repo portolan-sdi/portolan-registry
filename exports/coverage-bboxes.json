@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-28T02:00:47.744156+00:00",
+  "generated": "2026-12-29T04:11:45.747223+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-28T02:00:47.744156+00:00",
+  "registry_generated": "2026-12-29T04:11:45.747223+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -5919,7 +5919,7 @@
     },
     {
       "id": "california-state-geoportal",
-      "collection_count": 956,
+      "collection_count": 953,
       "collections": [
         {
           "id": "air_district_boundaries",
@@ -6682,16 +6682,6 @@
           ]
         },
         {
-          "id": "bottlenecks",
-          "title": "Bottlenecks",
-          "bbox": [
-            -122.3648,
-            32.5915,
-            -116.6969,
-            39.1155
-          ]
-        },
-        {
           "id": "caltrans_vista_points",
           "title": "Caltrans Vista Points",
           "bbox": [
@@ -6772,16 +6762,6 @@
           ]
         },
         {
-          "id": "express_lanes",
-          "title": "Express Lanes",
-          "bbox": [
-            -122.4157,
-            32.8599,
-            -116.8756,
-            38.0149
-          ]
-        },
-        {
           "id": "freight_classification_yards",
           "title": "Freight Classification Yards",
           "bbox": [
@@ -6799,16 +6779,6 @@
             33.7485,
             -117.1839,
             37.9318
-          ]
-        },
-        {
-          "id": "high_occupancy_vehicle",
-          "title": "High Occupancy Vehicle",
-          "bbox": [
-            -122.8153,
-            32.542,
-            -116.6826,
-            38.7501
           ]
         },
         {
@@ -47987,13 +47957,13 @@
     },
     {
       "id": "copernicus-ems-rapid-mapping",
-      "collection_count": 993,
+      "collection_count": 1002,
       "collections": [
         {
           "id": "observed-events",
           "title": "Copernicus EMS Rapid Mapping: all observed events (flood, fire, landslide and other hazard extents)",
           "bbox": [
-            -100.1077,
+            -148.249,
             -38.2687,
             168.4475,
             69.9872
@@ -48003,7 +47973,7 @@
           "id": "built-up-damage",
           "title": "Copernicus EMS Rapid Mapping: all built-up areas and their damage grading",
           "bbox": [
-            -100.1095,
+            -148.2482,
             -38.021,
             168.8392,
             56.9625
@@ -48013,7 +47983,7 @@
           "id": "areas-of-interest",
           "title": "Copernicus EMS Rapid Mapping: all areas of interest (the extent of each map set)",
           "bbox": [
-            -100.113,
+            -148.2658,
             -38.8622,
             168.8482,
             69.9872
@@ -51520,6 +51490,56 @@
           ]
         },
         {
+          "id": "emsr943-analysis-extent",
+          "title": "EMSR943 Flood in Esmeraldas, Ecuador: analysis extent (AOI, image footprints, not analysed)",
+          "bbox": [
+            -79.6908,
+            0.8756,
+            -79.6139,
+            0.9964
+          ]
+        },
+        {
+          "id": "emsr943-built-up",
+          "title": "EMSR943 Flood in Esmeraldas, Ecuador: built-up areas and damage",
+          "bbox": [
+            -79.6882,
+            0.8938,
+            -79.6235,
+            0.9902
+          ]
+        },
+        {
+          "id": "emsr943-facilities",
+          "title": "EMSR943 Flood in Esmeraldas, Ecuador: facilities",
+          "bbox": [
+            -79.6733,
+            0.9201,
+            -79.6454,
+            0.9524
+          ]
+        },
+        {
+          "id": "emsr943-observed-event",
+          "title": "EMSR943 Flood in Esmeraldas, Ecuador: observed event (hazard extent)",
+          "bbox": [
+            -79.6908,
+            0.8767,
+            -79.6139,
+            0.9919
+          ]
+        },
+        {
+          "id": "emsr943-transportation",
+          "title": "EMSR943 Flood in Esmeraldas, Ecuador: transportation",
+          "bbox": [
+            -79.6908,
+            0.8756,
+            -79.6139,
+            0.9964
+          ]
+        },
+        {
           "id": "emsr699-analysis-extent",
           "title": "EMSR699 Industrial accident in Osijek, Croatia: analysis extent (AOI, image footprints, not analysed)",
           "bbox": [
@@ -52847,6 +52867,46 @@
             40.1458,
             16.7751,
             40.316
+          ]
+        },
+        {
+          "id": "emsr942-analysis-extent",
+          "title": "EMSR942 Storm in Tuamotu Archipelago, French Polynesia: analysis extent (AOI, image footprints, not analysed)",
+          "bbox": [
+            -148.273,
+            -15.1342,
+            -147.4865,
+            -14.9088
+          ]
+        },
+        {
+          "id": "emsr942-built-up",
+          "title": "EMSR942 Storm in Tuamotu Archipelago, French Polynesia: built-up areas and damage",
+          "bbox": [
+            -148.2482,
+            -15.1201,
+            -147.6833,
+            -14.9382
+          ]
+        },
+        {
+          "id": "emsr942-observed-event",
+          "title": "EMSR942 Storm in Tuamotu Archipelago, French Polynesia: observed event (hazard extent)",
+          "bbox": [
+            -148.249,
+            -15.125,
+            -147.6245,
+            -14.9357
+          ]
+        },
+        {
+          "id": "emsr942-transportation",
+          "title": "EMSR942 Storm in Tuamotu Archipelago, French Polynesia: transportation",
+          "bbox": [
+            -148.2517,
+            -15.1253,
+            -147.5818,
+            -14.9326
           ]
         },
         {
@@ -76628,6 +76688,22 @@
       ]
     },
     {
+      "id": "landsat-mosaics-new-england",
+      "collection_count": 1,
+      "collections": [
+        {
+          "id": "composites",
+          "title": "Annual leaf-on composites",
+          "bbox": [
+            -73.75,
+            40.95,
+            -66.85,
+            47.5
+          ]
+        }
+      ]
+    },
+    {
       "id": "light-every-night",
       "collection_count": 3,
       "collections": [
@@ -78945,7 +79021,7 @@
     },
     {
       "id": "maine-geolibrary",
-      "collection_count": 312,
+      "collection_count": 310,
       "collections": [
         {
           "id": "cemeteries",
@@ -81358,16 +81434,6 @@
           ]
         },
         {
-          "id": "algae_samples",
-          "title": "Biomonitoring: Algae Samples",
-          "bbox": [
-            -71.0536,
-            43.2537,
-            -67.0888,
-            47.3544
-          ]
-        },
-        {
           "id": "at_risk_lake_watersheds",
           "title": "Watersheds of Lakes Most at Risk from Development",
           "bbox": [
@@ -82055,16 +82121,6 @@
             42.9842,
             -66.87,
             47.3363
-          ]
-        },
-        {
-          "id": "wetland_stations",
-          "title": "Biomonitoring: Wetland Stations",
-          "bbox": [
-            -71.039,
-            43.1452,
-            -67.1804,
-            47.2747
           ]
         }
       ]
@@ -115090,7 +115146,7 @@
           "title": "Active fire perimeters",
           "bbox": [
             -123.0383,
-            34.8663,
+            36.6208,
             -71.0217,
             47.6174
           ]
@@ -119799,7 +119855,7 @@
     },
     {
       "id": "washington-geospatial-open-data",
-      "collection_count": 454,
+      "collection_count": 452,
       "collections": [
         {
           "id": "city_boundaries",
@@ -120629,16 +120685,6 @@
             45.5247,
             -116.8689,
             48.9751
-          ]
-        },
-        {
-          "id": "deicing_storage_facilities",
-          "title": "WSDOT - Maintenance Data Deicing Storage Facilities",
-          "bbox": [
-            -124.473,
-            45.5309,
-            -116.9045,
-            48.9248
           ]
         },
         {
@@ -124309,16 +124355,6 @@
             46.0951,
             -117.2524,
             48.8568
-          ]
-        },
-        {
-          "id": "voting_locations_and_ballot_boxes",
-          "title": "Voting Locations and Ballot Boxes",
-          "bbox": [
-            -124.6538,
-            45.527,
-            -116.8745,
-            48.9612
           ]
         },
         {
