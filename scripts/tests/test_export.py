@@ -12,6 +12,7 @@ from conftest import FIXTURES, FROZEN
 from registry import export as export_module
 from registry.crawl import crawl_catalog
 from registry.export import (
+    PREFIX,
     RETIRED_FIELDS,
     TIMESTAMP_REFRESH_DAYS,
     ExportRefused,
@@ -20,6 +21,7 @@ from registry.export import (
     check_export_safe,
     check_no_vanished_fields,
     child_link,
+    current_links,
     export_changed,
     load_links,
     load_state,
@@ -45,6 +47,8 @@ class TestChildLink:
         # An uncrawled catalog measured nothing. Zero would claim it holds no
         # items and no bytes, which is a stronger and different claim.
         link = child_link({"id": "x", "url": ROOT})
+        assert link["portolan_registry:feature_count"] is None
+        assert link["portolan_registry:feature_count_collections"] == 0
         assert link["portolan_registry:item_count"] is None
         assert link["portolan_registry:total_size_bytes"] is None
         assert link["portolan_registry:counts_partial"] is False
@@ -255,6 +259,22 @@ class TestLegacyPrefix:
         path = self.written(tmp_path, {"portolan:id": "a", "href": ROOT, "bbox": [0, 0, 1, 1]})
         link = load_links(path)["a"]
         assert link["href"] == ROOT and link["bbox"] == [0, 0, 1, 1]
+
+
+class TestUnknownFeatureCount:
+    """A link from before `feature_count_collections` used 0 for an unknown count."""
+
+    @pytest.mark.parametrize(
+        ("fields", "expected"),
+        [
+            ({"feature_count": 0}, None),
+            ({"feature_count": 9}, 9),
+            ({"feature_count": 0, "feature_count_collections": 2}, 0),
+        ],
+    )
+    def test_only_an_old_zero_becomes_null(self, fields, expected):
+        link = {"rel": "child", **{PREFIX + k: v for k, v in fields.items()}}
+        assert current_links({"links": [link]})[0][PREFIX + "feature_count"] == expected
 
 
 class TestRetiredFields:

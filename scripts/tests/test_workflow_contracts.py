@@ -1,19 +1,64 @@
+import json
+import os
 import re
+import subprocess
 from pathlib import Path
 
+import pytest
 import yaml
+from validate_entries import RERUN_STEP, Actor, EntryError, write_report
 
 UPSTREAM_REPOSITORY_GUARD = "github.repository == 'portolan-sdi/portolan-registry'"
+SYNCED_FROM_OPS = re.compile(r"synced from portolan-sdi/portolan-ops", re.IGNORECASE)
+
+
+def synced_from_ops(text: str) -> bool:
+    """Return True when the leading comment block marks the file as synced from ops."""
+    header = []
+    for line in text.splitlines():
+        if not line.startswith("#"):
+            break
+        header.append(line)
+    return bool(SYNCED_FROM_OPS.search("\n".join(header)))
+
+
+def scheduled_workflows() -> list[tuple[Path, dict]]:
+    """Return the scheduled workflows that this repo owns.
+
+    portolan-ops owns the synced workflows, and each sync overwrites them.
+    A contract on their content belongs in ops, or each sync pull request fails.
+    """
+    found = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        text = path.read_text()
+        if synced_from_ops(text):
+            continue
+        workflow = yaml.safe_load(text)
+        # PyYAML resolves an unquoted `on` key to True.
+        triggers = workflow.get("on", workflow.get(True, ()))
+        if "schedule" in triggers:
+            found.append((path, workflow))
+    return found
+
+
+def test_synced_from_ops_reads_the_header_only():
+    assert synced_from_ops(
+        "# Thin caller — synced from portolan-sdi/portolan-ops (ci/links.yml).\nname: Links\n"
+    )
+    assert not synced_from_ops(
+        "name: Links\n# Thin caller — synced from portolan-sdi/portolan-ops.\n"
+    )
+    assert not synced_from_ops("# Registry workflow.\nname: Revalidate\n")
+
+
+def test_scheduled_job_check_covers_the_registry_workflows():
+    # Guard against a header match that skips every workflow.
+    names = {path.name for path, _ in scheduled_workflows()}
+    assert {"catalog-index.yml", "ci.yml", "revalidate.yml"} <= names
 
 
 def test_scheduled_jobs_require_the_upstream_repository():
-    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
-        workflow = yaml.safe_load(path.read_text())
-        # PyYAML resolves an unquoted `on` key to True.
-        triggers = workflow.get("on", workflow.get(True, ()))
-        if "schedule" not in triggers:
-            continue
-
+    for path, workflow in scheduled_workflows():
         for name, job in workflow["jobs"].items():
             condition = job.get("if", "").strip().removeprefix("${{").removesuffix("}}").strip()
             # Require the guard alone or conjoined with a parenthesized condition.
@@ -23,9 +68,31 @@ def test_scheduled_jobs_require_the_upstream_repository():
             ), f"{path}: {name} must require the upstream repository"
 
 
+def test_the_export_reaches_main_once_a_day():
+    """Each export merge puts every open pull request behind main, which
+    requires up-to-date branches. So one schedule proposes the export, and
+    no push or merge does. A person can still start each workflow."""
+    scheduled = []
+    for path in sorted(Path(".github/workflows").glob("*.y*ml")):
+        workflow = yaml.safe_load(path.read_text())
+        steps = [step for job in workflow["jobs"].values() for step in job.get("steps", [])]
+        if not any("propose-export" in step.get("uses", "") for step in steps):
+            continue
+        # PyYAML reads the `on` key as True.
+        triggers = workflow[True]
+        assert "workflow_dispatch" in triggers, path.name
+        assert not {"push", "pull_request", "pull_request_target"} & set(triggers), path.name
+        scheduled.extend((path.name, entry["cron"]) for entry in triggers.get("schedule", []))
+    assert len(scheduled) == 1, scheduled
+    name, cron = scheduled[0]
+    assert name == "revalidate.yml"
+    minute, hour, *days = cron.split()
+    assert minute.isdigit() and hour.isdigit() and days == ["*", "*", "*"], cron
+
+
 def test_auto_merge_runs_as_the_app():
-    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish and
-    # Refresh Site Cache never run after it.
+    # A merge attributed to GITHUB_TOKEN raises no push event, so Publish
+    # Registry Site and Refresh Site Cache never run after it.
     path = Path(".github/workflows/auto-merge.yml")
     workflow = yaml.safe_load(path.read_text())
     steps = workflow["jobs"]["auto-merge"]["steps"]
@@ -47,24 +114,10 @@ def test_auto_merge_leaves_dependency_updates_alone():
     path = Path(".github/workflows/auto-merge.yml")
     steps = yaml.safe_load(path.read_text())["jobs"]["auto-merge"]["steps"]
     script = next(step for step in steps if step.get("id") == "pr")["with"]["script"]
-    for bot in ("portolan-renovate[bot]", "dependabot[bot]"):
+    for bot in ("portolan-renovate[bot]", "portolan-ops-sync[bot]"):
         assert f"'{bot}'" in script, bot
     # The bot check must come before the first hold, or a hold fires first.
     assert script.index("dependencyBots.includes") < script.index("hold('")
-
-
-def test_site_dispatch_names_the_registry_commit():
-    path = Path(".github/workflows/pages.yml")
-    workflow = yaml.safe_load(path.read_text())
-    steps = workflow["jobs"]["refresh"]["steps"]
-    dispatch = next(step for step in steps if step.get("name") == "Request site coverage bake")
-
-    command = dispatch["run"]
-    assert "event_type=registry-export-updated" in command
-    assert "client_payload[registry_sha]=$GITHUB_SHA" in command
-    assert "client_payload[generated]=$GENERATED" in command
-    assert "repos/portolan-sdi/portolan-sdi.org/dispatches" in command
-    assert dispatch["env"]["GENERATED"] == "${{ needs.build.outputs.generated }}"
 
 
 def test_the_site_refreshes_after_a_successful_deploy():
@@ -93,7 +146,6 @@ def test_the_refresh_waits_for_the_cdn():
     names = [step.get("name") for step in jobs["refresh"]["steps"]]
     wait = names.index("Wait for the CDN to serve the export")
     assert wait < names.index("Refresh portolan-sdi.org catalog cache")
-    assert wait < names.index("Request site coverage bake")
     run = jobs["refresh"]["steps"][wait]["run"]
     assert "https://registry.portolan-sdi.org/$path" in run
     # Thirteen checks one minute apart outlast one 600 second cache period.
@@ -101,9 +153,23 @@ def test_the_refresh_waits_for_the_cdn():
 
 
 def test_the_deploy_and_ci_build_the_same_site():
-    build = "uv run --frozen --group site scripts/build_site.py --out _site"
-    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+    for name, job, runner in (
+        ("pages.yml", "build", "uv run --frozen --group site"),
+        ("ci.yml", "site-build", "uv run --no-sync"),
+    ):
+        build = f"{runner} scripts/build_site.py --out _site"
         assert any(step.get("run") == build for step in _steps(name, job)), name
+
+
+def test_the_deploy_and_ci_build_from_the_full_history():
+    """The growth charts read every export commit. A shallow clone fails the build."""
+    for name, job in (("pages.yml", "build"), ("ci.yml", "site-build")):
+        checkout = next(
+            step
+            for step in _steps(name, job)
+            if step.get("uses", "").startswith("actions/checkout@")
+        )
+        assert checkout["with"]["fetch-depth"] == 0, name
 
 
 def test_ci_keeps_the_built_site():
@@ -118,10 +184,11 @@ def test_ci_keeps_the_built_site():
 
 def test_the_contract_check_reads_the_base_branch():
     workflow = yaml.safe_load(Path(".github/workflows/ci.yml").read_text())
-    job = workflow["jobs"]["contract"]
+    job = workflow["jobs"]["site-build"]
     checkout = job["steps"][0]
     assert checkout["with"]["fetch-depth"] == 0
-    assert '--base-ref "origin/$BASE_REF"' in job["steps"][-1]["run"]
+    contract = next(step for step in job["steps"] if step.get("name") == "Contract Version")
+    assert '--base-ref "origin/$BASE_REF"' in contract["run"]
     # A paths filter would leave a required check pending on most PRs.
     # PyYAML reads the `on` key as True.
     pull_request = workflow[True]["pull_request"] or {}
@@ -208,16 +275,87 @@ def test_the_gate_reads_registry_id_history_from_the_base_branch():
     assert '--base-ref "origin/$BASE_REF"' in validate["run"]
 
 
-def test_the_failure_comment_reads_the_approval_flags():
-    """A deletion waits for a maintainer. The comment must not tell the
-    author that a push clears it."""
-    write = next(
-        step
-        for step in _steps("notify-pr.yml", "report")
-        if step.get("name") == "Write the comment"
+def _run_step(name, job, step_name, cwd, env, prelude=""):
+    """Run the shell of one step as the runner does, and return its output."""
+    step = next(step for step in _steps(name, job) if step.get("name") == step_name)
+    # Event values reach the script through env, never interpolated into run.
+    assert "${{" not in step["run"]
+    assert set(env) <= set(step["env"])
+    return subprocess.run(
+        ["bash", "-e", "-c", prelude + step["run"]],
+        cwd=cwd,
+        env={"PATH": os.environ["PATH"], **env},
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout
+
+
+@pytest.mark.parametrize(
+    ("author", "branch", "expected"),
+    [
+        ("portolan-registry-bot[bot]", "add-parcels-1796349588857", True),
+        ("portolan-registry-bot[bot]", "bot/export", False),
+        ("someone", "add-parcels", False),
+        # A manual run has no pull request.
+        ("", "", False),
+    ],
+)
+def test_the_gate_knows_a_registry_page_submission(tmp_path, author, branch, expected):
+    env = {"PR_AUTHOR": author, "HEAD_REF": branch, "BASE_REF": "main", "APPROVED": "false"}
+    stub = 'uv() { printf "%s\\n" "$@"; }\n'
+    args = _run_step("validate.yml", "validate", "Validate changed catalogs", tmp_path, env, stub)
+    assert ("--web-form" in args.splitlines()) is expected
+    # An unset option must not reach the script as an empty argument.
+    assert "" not in args.splitlines()
+
+
+def _comment(tmp_path, report, conclusion="failure"):
+    (tmp_path / "outcome").mkdir()
+    if report is not None:
+        (tmp_path / "outcome/report.json").write_text(report)
+    env = {"CONCLUSION": conclusion, "RUN_URL": "https://example.org/run"}
+    _run_step("notify-pr.yml", "report", "Write the comment", tmp_path, env)
+    return (tmp_path / "comment.md").read_text()
+
+
+def test_the_failure_comment_gives_each_error_its_next_step(tmp_path):
+    # The real report, so the gate and the notifier cannot drift apart.
+    fix = "Fix the catalog."
+    errors = [
+        EntryError("a.yaml: rashid R-1 (1 finding): text\n  - `an example`", Actor.PUBLISHER, fix),
+        EntryError("a.yaml: Gone.", Actor.MAINTAINER, "Approve $(id)."),
+        EntryError("a.yaml: rashid R-2: usage\nbad option $(id)", Actor.PUBLISHER, fix),
+    ]
+    write_report(tmp_path / "real.json", errors, ["a.yaml: private"])
+    assert _comment(tmp_path, (tmp_path / "real.json").read_text()) == (
+        "## Catalog validation failed\n\n"
+        f"**Catalog publisher:** {fix} {RERUN_STEP}\n\n"
+        "- a.yaml: rashid R-1 (1 finding): text\n  - `an example`\n"
+        "- a.yaml: rashid R-2: usage\n  bad option $(id)\n\n"
+        "**Maintainer:** Approve $(id).\n\n"
+        "- a.yaml: Gone.\n\n\n"
+        "### Warnings\n\n- a.yaml: private\n\n"
+        "Warnings do not block this pull request.\n\n"
+        "[Full log](https://example.org/run)\n"
     )
-    assert "jq -e '.approval_only'" in write["run"]
-    assert "jq -e '.needs_approval'" in write["run"]
+
+
+def test_the_failure_comment_reads_an_older_report(tmp_path):
+    report = json.dumps({"errors": ["a.yaml: one\n  - `an example`", "a.yaml: two"]})
+    comment = _comment(tmp_path, report)
+    assert "\n- a.yaml: one\n  - `an example`\n- a.yaml: two\n\n[Full log]" in comment
+
+
+@pytest.mark.parametrize("report", [None, "", "{", "[]", '{"errors": null}', '{"errors": [1]}'])
+def test_the_failure_comment_survives_a_missing_or_malformed_report(tmp_path, report):
+    comment = _comment(tmp_path, report)
+    assert "\n- The run ended before it recorded a reason. Ask a maintainer" in comment
+
+
+def test_the_success_comment_lists_no_error(tmp_path):
+    comment = _comment(tmp_path, '{"ok": true, "errors": [], "warnings": []}', "success")
+    assert comment == "## Catalog validation passed\n\n[Full log](https://example.org/run)\n"
 
 
 def _index_branch_of(steps):
@@ -302,3 +440,98 @@ def test_the_index_workflow_publishes_only_a_changed_index():
     # The deploy needs a manual trigger on the Pages workflow.
     pages = yaml.safe_load(Path(".github/workflows/pages.yml").read_text())
     assert "workflow_dispatch" in pages[True]
+
+
+def test_the_feedback_workflow_runs_trusted_code_with_a_narrow_token():
+    workflow = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())
+    assert workflow["permissions"] == {"contents": "read"}
+    find, evaluate = workflow["jobs"]["find"], workflow["jobs"]["evaluate"]
+    assert find["permissions"] == {"pull-requests": "read"}
+    assert evaluate["permissions"] == {
+        "contents": "read",
+        "pull-requests": "read",
+        "statuses": "write",
+    }
+    # The token can write, so the job must never check out the pull request.
+    assert evaluate["steps"][0]["with"] == {
+        "ref": "${{ github.event.repository.default_branch }}",
+        "persist-credentials": False,
+    }
+    # A fork names its own branch, so event values reach the shell through env.
+    steps = find["steps"] + evaluate["steps"]
+    assert all("${{" not in step.get("run", "") for step in steps)
+
+
+def test_the_feedback_workflow_reports_on_every_pull_request():
+    """A required status that a filter skips blocks the pull request forever."""
+    # PyYAML reads the `on` key as True.
+    triggers = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())[True]
+    assert triggers == {
+        "workflow_run": {"workflows": ["Validate Catalogs"], "types": ["requested", "completed"]},
+        "issue_comment": {"types": ["created", "edited"]},
+    }
+    # The gate stands in for the push, so it must run on each one.
+    gate = yaml.safe_load(Path(".github/workflows/validate.yml").read_text())
+    assert gate["name"] == "Validate Catalogs"
+    assert gate[True]["pull_request"] is None
+
+
+def test_no_workflow_uses_the_trigger_that_github_blocks():
+    """`pull_request_target` fails at startup under the default policy."""
+    for path in Path(".github/workflows").glob("*.y*ml"):
+        assert "pull_request_target" not in yaml.safe_load(path.read_text())[True], path.name
+
+
+def test_no_job_takes_the_name_of_the_feedback_status():
+    """A job reports a check run under its name, and would pass while the status waits."""
+    from check_catalog_feedback import CONTEXT
+
+    for path in Path(".github/workflows").glob("*.y*ml"):
+        for key, job in yaml.safe_load(path.read_text())["jobs"].items():
+            assert CONTEXT not in (key, job.get("name")), path.name
+
+
+def test_the_feedback_workflow_and_script_name_one_grader():
+    from check_catalog_feedback import GRADER_ID
+
+    jobs = yaml.safe_load(Path(".github/workflows/catalog-feedback.yml").read_text())["jobs"]
+    assert f"github.event.comment.user.id == {GRADER_ID}" in jobs["find"]["if"]
+    # Both events share one group for each pull request. An older evaluation
+    # could otherwise write its status last.
+    assert jobs["evaluate"]["concurrency"] == {
+        "group": "catalog-feedback-${{ needs.find.outputs.number }}",
+        "cancel-in-progress": False,
+    }
+
+
+@pytest.mark.parametrize(
+    ("env", "expected"),
+    [
+        ({"COMMENTED": "7"}, "7"),
+        ({"HEAD_SHA": "new", "HEAD_REPO": "fork/r"}, "8"),
+        # The branch moved on, or the repository is another fork.
+        ({"HEAD_SHA": "old", "HEAD_REPO": "fork/r"}, ""),
+        ({"HEAD_SHA": "new", "HEAD_REPO": "other/r"}, ""),
+        # GitHub sends no head repository when the fork is deleted.
+        ({"HEAD_SHA": "gone", "HEAD_REPO": ""}, ""),
+    ],
+)
+def test_the_feedback_workflow_finds_the_pull_request(tmp_path, env, expected):
+    pulls = [
+        {"number": 8, "head": {"sha": "new", "repo": {"full_name": "fork/r"}}},
+        {"number": 9, "head": {"sha": "gone", "repo": None}},
+    ]
+    (tmp_path / "pulls.json").write_text(json.dumps(pulls))
+    # The real filter runs, on a list from a file.
+    stub = 'gh() { jq -r "${@: -1}" pulls.json; }\n'
+    env = {"COMMENTED": "", "HEAD_SHA": "", "HEAD_REPO": ""} | env
+    env |= {"REPO": "o/r", "BASE": "main", "HEAD_OWNER": "fork", "HEAD_BRANCH": "add"}
+    script = next(s for s in _steps("catalog-feedback.yml", "find") if s.get("id") == "pr")["run"]
+    output = tmp_path / "output"
+    subprocess.run(
+        ["bash", "-e", "-c", stub + script],
+        cwd=tmp_path,
+        env={"PATH": os.environ["PATH"], "GITHUB_OUTPUT": str(output), **env},
+        check=True,
+    )
+    assert output.read_text() == f"number={expected}\n"

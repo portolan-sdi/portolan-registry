@@ -43,6 +43,7 @@ from registry.export import (
 from registry.fetch import HttpFetcher
 from registry.history import first_registered
 from registry.report import log
+from registry.source import check_and_log
 from registry.status import passes
 from registry.validators import (
     crawl_and_validate,
@@ -80,6 +81,7 @@ def process_entry(
     log_validation(report)
     settle_stac_valid(result, url, previous_links.get(path.stem))
     settle_stac_invalid_since(result, report.passed, url, previous_links.get(path.stem), now=now)
+    check_and_log(result, entry, previous_links.get(path.stem))
 
     result["id"] = path.stem
     # A shallow clone cannot see the add commit. Keep the date already

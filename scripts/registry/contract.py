@@ -27,6 +27,7 @@ from pathlib import Path
 from typing import Any
 
 from registry.export import PREFIX
+from registry.guides import guide_links
 
 SITE_URL = "https://registry.portolan-sdi.org"
 
@@ -172,6 +173,24 @@ def coverage_href(base_url: str, catalog_id: str) -> str:
     return f"{base_url}coverage/{catalog_id}.json"
 
 
+def _set_self(doc: Mapping[str, Any], href: str) -> None:
+    for link in doc.get("links", []):
+        if link.get("rel") in ("root", "self"):
+            link["href"] = href
+
+
+def entry_point(doc: Mapping[str, Any], *, base_url: str) -> dict[str, Any]:
+    """The catalog.json of a tree, built from its catalogs.json document.
+
+    STAC clients expect the root of a catalog at this name. The document is
+    its own root, and it links to the reader guides.
+    """
+    entry = copy.deepcopy(dict(doc))
+    _set_self(entry, f"{base_url}catalog.json")
+    entry["links"].extend(guide_links(base_url))
+    return entry
+
+
 def publish(export: Mapping[str, Any], *, base_url: str, extension_url: str) -> dict[str, Any]:
     """The published registry document, built from the git store.
 
@@ -184,10 +203,7 @@ def publish(export: Mapping[str, Any], *, base_url: str, extension_url: str) -> 
         if old in doc:
             doc[new] = doc.pop(old)
     doc["stac_extensions"] = [extension_url]
-    self_href = f"{base_url}catalogs.json"
-    for link in doc.get("links", []):
-        if link.get("rel") in ("root", "self"):
-            link["href"] = self_href
+    _set_self(doc, f"{base_url}catalogs.json")
     for link in child_links(doc):
         licenses = link.get(PREFIX + "licenses") or {}
         link[PREFIX + "licenses"] = [
@@ -208,8 +224,16 @@ def declared_fields(extension: Mapping[str, Any]) -> tuple[set[str], set[str]]:
     return root, link
 
 
+# What a tree publishes for a null when its schema does not accept null there.
+# A breaking change can then wait on main, and `next/` shows it first.
+NULL_BEFORE = {PREFIX + "feature_count": 0}
+
+
 def project(doc: Mapping[str, Any], extension: Mapping[str, Any]) -> dict[str, Any]:
-    """Drop each registry field that the extension schema does not declare.
+    """Cut a document to the shape that the extension schema declares.
+
+    Drop each registry field that the schema does not declare, and replace
+    each null in NULL_BEFORE that it does not accept.
 
     An additive release adds fields. `next/` gains a field when it lands on
     main, but a released tree such as `v0.1/` keeps the shape of its latest
@@ -217,10 +241,20 @@ def project(doc: Mapping[str, Any], extension: Mapping[str, Any]) -> dict[str, A
     Fields outside the registry prefix are STAC fields and stay.
     """
     root_fields, link_fields = declared_fields(extension)
+    properties = extension["definitions"]["link"]["then"]["properties"]
+    fill = {
+        k: v
+        for k, v in NULL_BEFORE.items()
+        if k in properties and "null" not in properties[k]["type"]
+    }
     projected = {k: v for k, v in doc.items() if not k.startswith(PREFIX) or k in root_fields}
     projected["links"] = [
         (
-            {k: v for k, v in link.items() if not k.startswith(PREFIX) or k in link_fields}
+            {
+                k: fill[k] if v is None and k in fill else v
+                for k, v in link.items()
+                if not k.startswith(PREFIX) or k in link_fields
+            }
             if link.get("rel") == "child"
             else dict(link)
         )

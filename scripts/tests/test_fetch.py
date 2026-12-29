@@ -106,7 +106,7 @@ class TestGetJson:
         responses.add(responses.GET, URL, body="{", status=200, content_type="application/json")
         with pytest.raises(NotJson) as caught:
             HttpFetcher().get_json(URL)
-        assert f"{URL} returns application/json that does not parse" in str(caught.value)
+        assert f"{URL} does not parse as JSON (application/json): " in str(caught.value)
 
     @responses.activate
     def test_not_json_is_a_value_error(self):

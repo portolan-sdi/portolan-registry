@@ -75,10 +75,16 @@ CARRIED_DEFAULTS: dict[str, object] = {
     # Null is what child_link writes when no collection declares an interval.
     # A link older than the field has no interval the registry has read.
     PREFIX + "temporal_extent": None,
+    # Null is what child_link writes when the root declares no such link.
+    PREFIX + "vcs": None,
+    PREFIX + "issues": None,
+    # Null is "not measured", for a link older than these fields.
+    PREFIX + "assets_without_size": None,
+    PREFIX + "validation_scope": None,
 }
 
 
-def _child_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
+def current_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
     """Child links from a loaded export, every registry field current.
 
     Renames, drops, and backfills so a link read here has the field set this
@@ -97,6 +103,9 @@ def _child_links(export: Mapping[str, Any]) -> list[dict[str, Any]]:
         for name, default in CARRIED_DEFAULTS.items():
             # A copy, so no two links share one mutable default.
             current.setdefault(name, copy.copy(default))
+        # Before `feature_count_collections`, a 0 also meant an unknown count.
+        if PREFIX + "feature_count_collections" not in current:
+            current[PREFIX + "feature_count"] = current.get(PREFIX + "feature_count") or None
         links.append(current)
     return links
 
@@ -113,7 +122,7 @@ def load_state(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
 
     state: dict[str, dict[str, Any]] = {}
-    for link in _child_links(existing):
+    for link in current_links(existing):
         if not link.get("portolan_registry:id"):
             continue
         state[link["portolan_registry:id"]] = {
@@ -139,7 +148,7 @@ def load_links(export_path: Path = EXPORT_PATH) -> dict[str, dict[str, Any]]:
         existing = json.load(f)
     return {
         link["portolan_registry:id"]: link
-        for link in _child_links(existing)
+        for link in current_links(existing)
         if link.get("portolan_registry:id")
     }
 
@@ -180,6 +189,11 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # the href resolved and the image confirmed to exist. Null when
             # the catalog publishes none, which is the common case.
             "portolan_registry:logo": catalog.get("logo"),
+            # The repository and the issue tracker the root links, each with
+            # what the registry found there (registry.source). Null when the
+            # root declares no such link.
+            "portolan_registry:vcs": catalog.get("vcs"),
+            "portolan_registry:issues": catalog.get("issues"),
             "portolan_registry:updated": catalog.get("updated"),
             "portolan_registry:first_registered": catalog.get("first_registered"),
             # "official", "mirror", or null. Derived from the providers of
@@ -208,17 +222,23 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # portolan_registry:collection_count.
             "portolan_registry:licenses": catalog.get("licenses") or {},
             "portolan_registry:collection_count": catalog.get("collection_count", 0),
-            "portolan_registry:feature_count": catalog.get("feature_count", 0),
-            # Null, not zero, when the crawl could measure nothing: no item was
-            # countable, or no asset declared `file:size`. A zero here would
-            # read as a catalog that holds no items or no bytes, which is a
-            # different and much stronger claim than "not measured".
+            # Null, not zero, when the crawl could measure nothing: no
+            # collection declared a row count, no item was countable, or no
+            # asset declared `file:size`. A zero here would read as a catalog
+            # that holds no features, items, or bytes, which is a different
+            # and much stronger claim than "not measured".
+            "portolan_registry:feature_count": catalog.get("feature_count"),
+            "portolan_registry:feature_count_collections": catalog.get(
+                "feature_count_collections", 0
+            ),
             "portolan_registry:item_count": catalog.get("item_count"),
             "portolan_registry:asset_count": catalog.get("asset_count", 0),
             "portolan_registry:total_size_bytes": catalog.get("total_size_bytes"),
+            # True when the sum above is known to be too low.
+            "portolan_registry:total_size_partial": catalog.get("total_size_partial", False),
+            "portolan_registry:assets_without_size": catalog.get("assets_without_size"),
             # True when the counts above are a floor: a child failed to fetch,
-            # or a collection listed its items behind an endpoint the crawler
-            # does not page.
+            # or a collection has items that it neither links nor counts.
             "portolan_registry:counts_partial": catalog.get("counts_partial", False),
             # [start, end] over every collection beneath the catalog: the
             # earliest start and the latest end. A null end is an open
@@ -232,6 +252,9 @@ def child_link(catalog: Mapping[str, Any]) -> dict[str, Any]:
             # metadata tree (registry.validators). Null when the validators
             # did not run or could not finish.
             "portolan_registry:stac_valid": validation.get("stac_valid"),
+            # How many documents that verdict covers, and which validator
+            # releases gave it. Null when there is no verdict.
+            "portolan_registry:validation_scope": validation.get("validation_scope"),
             # First detection of the current validation failure, set by
             # registry.validators.settle_stac_invalid_since.
             "portolan_registry:stac_invalid_since": validation.get("stac_invalid_since"),

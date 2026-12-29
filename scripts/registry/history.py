@@ -83,6 +83,21 @@ def first_registered(path: Path) -> str | None:
     return _canonical(dates[-1]) if dates else None
 
 
+def last_changed(path: Path) -> str | None:
+    """Return the RFC 3339 commit date of the newest commit that changed `path`.
+
+    Use the committer date, because it records when the change reached the
+    branch. Walk with `--first-parent`, so a merge counts as the change, not
+    the side-branch commit that drafted it.
+
+    If Git cannot find a commit, return `None`. This can happen outside a
+    repository, in a shallow clone, or with an uncommitted file.
+    """
+    out = _git(path.parent, "log", "-1", "--first-parent", "--format=%cI", "--", path.name)
+    stamp = (out or "").strip()
+    return _canonical(stamp) if stamp else None
+
+
 def _entry_url(text: str | None) -> str | None:
     """Return the `url` field of an entry file's text, or `None`."""
     try:

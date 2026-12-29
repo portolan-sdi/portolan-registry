@@ -47,6 +47,16 @@
       "maxLength": 300,
       "description": "If `deprecated` is true, you can provide a plain-text reason of 1 to 300 characters. The export publishes this value as `portolan_registry:deprecated_reason`. If the reason contains # or a colon followed by a space, put the YAML value in quotes."
     },
+    "vcs_ref": {
+      "type": "string",
+      "pattern": "^[^-\\s~^:?*\\[\\\\][^\\s~^:?*\\[\\\\]*$",
+      "description": "The branch or tag of the catalog's `vcs` repository that holds its source. Set this field only when the source is not on the default branch."
+    },
+    "vcs_path": {
+      "type": "string",
+      "pattern": "^[^/\\\\\\s][^\\\\]*$",
+      "description": "The folder of the catalog's `vcs` repository that holds the root `catalog.json`, such as `catalogs/parcels`. Use `.` for the repository root. Set this field when the repository holds several catalogs, or when its `catalog.json` has another `id` than the published one."
+    },
     "title": {
       "type": ["string", "null"],
       "description": "Auto-extracted from catalog.title"

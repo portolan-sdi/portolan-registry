@@ -10,7 +10,7 @@ import pytest
 import requests
 from conftest import FakeFetcher
 
-from registry.catalog_index import REGISTRY_ID
+from registry.catalog_index import LAST_CRAWLED, REGISTRY_ID
 from registry.export import PREFIX
 
 
@@ -84,6 +84,11 @@ class Run:
         ]
         return build_catalog_index.main(argv, fetcher_factory=lambda: self.fetcher)
 
+    def crawled(self):
+        """The last-crawled time of each row, by registry ID and row ID."""
+        rows = pq.read_table(self.output, columns=["id", REGISTRY_ID, LAST_CRAWLED]).to_pylist()
+        return {(row[REGISTRY_ID], row["id"]): row[LAST_CRAWLED] for row in rows}
+
     def ids(self):
         table = pq.read_table(self.output, columns=["id", REGISTRY_ID])
         rows = table.to_pylist()
@@ -108,10 +113,21 @@ def test_writes_the_rows_of_every_registered_catalog(run):
     ]
 
 
-def test_an_unchanged_registry_leaves_the_file_untouched(run, capsys):
+def test_an_unchanged_registry_moves_only_the_crawl_time(run):
+    run.register("alpha", "roads")
+    run.build()
+    ids, before = run.ids(), run.crawled()
+    assert run.build() == 0
+    assert run.ids() == ids
+    after = run.crawled()
+    assert all(after[key] > before[key] for key in before)
+
+
+def test_a_build_with_no_answer_leaves_the_file_untouched(run, capsys):
     run.register("alpha", "roads")
     run.build()
     before = run.output.read_bytes()
+    run.fetcher.docs.clear()
     assert run.build() == 0
     assert run.output.read_bytes() == before
     assert "No change in 2 row(s)" in capsys.readouterr().err
@@ -138,10 +154,14 @@ def test_a_catalog_that_does_not_answer_keeps_its_rows(run, capsys):
     run.register("alpha", "roads")
     run.register("beta", "rivers")
     run.build()
-    before = run.output.read_bytes()
+    ids, before = run.ids(), run.crawled()
     run.fetcher.docs["https://beta.org/catalog.json"] = requests.ConnectionError("reset")
     assert run.build() == 0
-    assert run.output.read_bytes() == before
+    assert run.ids() == ids
+    after = run.crawled()
+    # The rows of beta show the time of the build that read them.
+    assert {key[0] for key in before if after[key] == before[key]} == {"beta"}
+    assert {key[0] for key in before if after[key] > before[key]} == {"alpha"}
     err = capsys.readouterr().err
     assert "beta: FAILED: reset" in err
     assert "Carrying forward 2 row(s) of beta" in err
@@ -210,7 +230,7 @@ def test_reports_each_catalog_with_a_problem(run, capsys, tmp_path):
     ]
     text = report.read_text()
     assert text.startswith("Earlier step.\n## Catalog index\n")
-    assert "No row changed. The index keeps its 5 rows." in text
+    assert "The build wrote 5 rows from 2 catalogs." in text
     assert "| beta | Failed | 2 | reset |" in text
 
 

@@ -17,12 +17,19 @@ from typing import Any
 
 import pytest
 
+from registry import validators
 from registry.fetch import NotFound
 
 FIXTURES = Path(__file__).parent / "fixtures"
 
 # Every timestamp in a golden comparison must be deterministic.
 FROZEN = datetime(2026, 1, 15, 12, 0, 0, tzinfo=UTC)
+
+
+@pytest.fixture(autouse=True)
+def _validator_versions(monkeypatch):
+    """Let the stubbed tests run without rashid. TestRealTools reads the real versions."""
+    monkeypatch.setattr(validators, "validator_versions", lambda: [])
 
 
 @dataclass

@@ -28,10 +28,11 @@ from collections.abc import Callable, Iterable, Iterator, Mapping
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 from typing import Any, Protocol, TypeVar
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urlsplit
 
 import requests
 
+from registry.crawl import asset_sizes
 from registry.fetch import Fetcher, NotFound, resolve_url
 from registry.report import log
 
@@ -87,9 +88,10 @@ class Mirror:
     """Files written under `dest`, and what happened to each URL."""
 
     def __init__(self, root_url: str, dest: Path, *, max_documents: int = MAX_DOCUMENTS) -> None:
+        self._root_url = root_url
         parts = urlsplit(root_url)
         self._origin = (parts.scheme, parts.netloc)
-        self._base = posixpath.dirname(parts.path).rstrip("/") + "/"
+        self._base = posixpath.dirname(unquote(parts.path)).rstrip("/") + "/"
         self.dest = dest
         self.max_documents = max_documents
         # True when the mirror stopped at `max_documents`. The tree on disk
@@ -103,6 +105,14 @@ class Mirror:
         self.unwritable: list[str] = []
         # URL -> parsed document, for every catalog and collection mirrored.
         self.containers: dict[str, dict[str, Any]] = {}
+        # The same for those outside the root catalog's directory. The mirror
+        # does not follow their links, and document_counts counts them.
+        self.outside_containers: dict[str, dict[str, Any]] = {}
+        # URL -> asset sizes, for each document that the crawl did not read.
+        # The items themselves would not fit in memory for a large catalog.
+        self.asset_sizes: dict[str, dict[str, int | None]] = {}
+        # Every URL whose document is on disk.
+        self.written: set[str] = set()
         # Every URL a fetch was started for, whether or not it succeeded.
         self.attempted: set[str] = set()
         # "<url>: <error>" for each fetch that failed for a reason other than
@@ -113,14 +123,20 @@ class Mirror:
         self.outside: list[str] = []
 
     def path_for(self, url: str) -> Path | None:
-        """Where `url` lives in the mirror, or None if outside the tree."""
+        """Where `url` lives in the mirror, or None if outside the tree.
+
+        The path is percent-decoded, because rashid decodes an href before it
+        looks for the file.
+        """
         parts = urlsplit(url)
         if (parts.scheme, parts.netloc) != self._origin:
             return None
         # normpath folds every "..", so a path that still starts with the
-        # base cannot climb out of `dest`.
-        path = posixpath.normpath(parts.path)
-        if not path.startswith(self._base):
+        # base cannot climb out of `dest`. The decode comes first, so that
+        # normpath also folds an encoded "..".
+        path = posixpath.normpath(unquote(parts.path))
+        # No file name can hold a NUL, and pathlib raises ValueError for one.
+        if not path.startswith(self._base) or "\x00" in path:
             return None
         rel = path[len(self._base) :]
         if not rel or rel.startswith("/"):
@@ -138,6 +154,7 @@ class Mirror:
         try:
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_bytes(data)
+            self.written.add(url)
         except OSError as e:
             self.unwritable.append(f"{url}: {e}")
         return True
@@ -162,10 +179,34 @@ class Mirror:
             )
         return None
 
+    def document_counts(self) -> tuple[int, int]:
+        """How many documents the catalog links, and how many are in the mirror.
+
+        Documents are catalogs, collections, and items, with the root
+        included. A document with no `.json` suffix is not in the second
+        number, because rashid does not look for one.
+        """
+        linked = {self._root_url}
+        for url, doc in (*self.containers.items(), *self.outside_containers.items()):
+            linked.update(_linked(url, doc))
+        checked = [url for url in linked & self.written if urlsplit(url).path.endswith(".json")]
+        return len(linked), len(checked)
+
+    def complete(self) -> bool:
+        """True when every document that the catalog links was read."""
+        containers = self.containers | self.outside_containers
+        return all(
+            target in containers or target in self.asset_sizes
+            for url, doc in containers.items()
+            for target in _linked(url, doc)
+        )
+
     def add_document(self, url: str, doc: Any) -> None:
         """Write a parsed document the crawl already holds."""
         if not self.write(url, json.dumps(doc, indent=2).encode("utf-8")):
             self.outside.append(url)
+            if _is_container(doc):
+                self.outside_containers[url] = doc
             return
         if _is_container(doc):
             self.containers[url] = doc
@@ -197,17 +238,22 @@ class MirroringFetcher:
         return self._inner.head(url, timeout)
 
 
-def _wanted(mirror: Mirror, url: str, doc: dict[str, Any]) -> list[str]:
-    """URLs this container needs in the mirror that nothing has fetched."""
-    directory = url.rsplit("/", 1)[0]
-    wanted = [f"{directory}/{name}" for name in SIDECARS]
+def _linked(url: str, doc: dict[str, Any]) -> list[str]:
+    """The URL of each document that this container links as a child or an item."""
+    linked = []
     for link in doc.get("links") or []:
         if not isinstance(link, dict):
             continue
         href = link.get("href")
         if link.get("rel") in FOLLOWED_RELS and isinstance(href, str) and href:
-            wanted.append(resolve_url(url, href))
-    return wanted
+            linked.append(resolve_url(url, href))
+    return linked
+
+
+def _wanted(url: str, doc: dict[str, Any]) -> list[str]:
+    """Every URL this container needs in the mirror, fetched or not."""
+    directory = url.rsplit("/", 1)[0]
+    return [*(f"{directory}/{name}" for name in SIDECARS), *_linked(url, doc)]
 
 
 def _with_progress(results: Iterable[T], total: int) -> Iterator[T]:
@@ -252,7 +298,7 @@ def complete_mirror(
             for url, doc in pending.items():
                 if mirror.truncated:
                     break
-                for target in _wanted(mirror, url, doc):
+                for target in _wanted(url, doc):
                     if target in mirror.attempted:
                         continue
                     if mirror.full():
@@ -279,6 +325,8 @@ def complete_mirror(
                     doc = json.loads(data)
                 except ValueError:
                     continue
+                if isinstance(doc, dict):
+                    mirror.asset_sizes[url] = asset_sizes(url, doc)
                 if _is_container(doc):
                     mirror.containers[url] = doc
                     pending[url] = doc

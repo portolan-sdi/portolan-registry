@@ -85,8 +85,8 @@ class NotJson(ValueError):
 
     def __init__(self, url: str, content_type: str, reason: str) -> None:
         self.content_type = content_type
-        if "json" in content_type:
-            message = f"{url} returns {content_type} that does not parse: {reason}"
+        if "html" not in content_type:
+            message = f"{url} does not parse as JSON ({content_type}): {reason}"
         else:
             message = f"{url} returns {content_type}, not JSON"
         super().__init__(message)
@@ -161,7 +161,7 @@ class HttpFetcher:
                     response=resp,
                 )
             resp.raise_for_status()
-            content_type = resp.headers.get("Content-Type", "").split(";")[0].strip()
+            content_type = resp.headers.get("Content-Type", "").split(";")[0].strip().lower()
             body = bytearray()
             for chunk in resp.iter_content(chunk_size=1024 * 1024):
                 body.extend(chunk)
@@ -194,6 +194,17 @@ class HttpFetcher:
         except requests.RequestException:
             return False
         return resp.status_code == 200
+
+    def status(self, url: str, timeout: float = 15) -> int | None:
+        """The HTTP status of a GET, or None on a transport error."""
+        try:
+            # Streamed and closed, so the body stays unread.
+            with self._session.get(url, timeout=timeout, stream=True) as resp:
+                return resp.status_code
+        # requests lets urllib3's error for a malformed host through. That
+        # error is a ValueError.
+        except (requests.RequestException, ValueError):
+            return None
 
     def head(self, url: str, timeout: float = 5) -> Mapping[str, str] | None:
         try:

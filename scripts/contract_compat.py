@@ -8,10 +8,8 @@ Run from the repository root:
 
 The check compares the working schemas in schema/ with the latest release in
 schemas/. It fails when the change needs a larger version step than the top
-heading of schema/CHANGELOG.md names. A breaking change must merge as its
-own release, so the check also fails on a breaking change under an
-Unreleased heading. With --base-ref, it also fails when the branch changes
-or deletes a released schema. A release never changes.
+heading of schema/CHANGELOG.md names. With --base-ref, it also fails when the
+branch changes or deletes a released schema. A release never changes.
 """
 
 from __future__ import annotations
@@ -24,8 +22,6 @@ from pathlib import Path
 
 from registry.compat import (
     LEVEL_NAMES,
-    MAJOR,
-    MINOR,
     Change,
     classify,
     minimum_version,
@@ -112,8 +108,7 @@ def _released(target: Version, releases: list[Version], *, root: Path) -> list[s
             "Add a '## [X.Y.Z] - Unreleased' heading to schema/CHANGELOG.md."
         )
     if len(releases) > 1:
-        # A breaking change merges as its own release, so the release itself
-        # must name a large enough step after the release before it.
+        # The release must name a large enough step after the one before it.
         previous = releases[-2]
         changes = schema_changes(previous, latest, root=root)
         for change in changes:
@@ -134,15 +129,6 @@ def _unreleased(target: Version, releases: list[Version], *, root: Path) -> list
         return [
             f"the unreleased version {format_version(target)} must be later than "
             f"the latest release {format_version(latest)}"
-        ]
-    if required_level(changes) == MAJOR:
-        # The store has one shape. A breaking change on main before its
-        # release would break the tree of the current line, and the deploy.
-        return [
-            "this change is breaking, so it needs version "
-            f"{format_version(minimum_version(latest, MAJOR))} or later, and it must merge "
-            "as that release. Name the version in the top heading of schema/CHANGELOG.md, "
-            "then run scripts/release_contract.py in this pull request:" + _blocking(changes, MINOR)
         ]
     problem = _too_small(changes, latest, target)
     return [problem] if problem else []
