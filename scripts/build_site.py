@@ -61,9 +61,22 @@ from registry.validators import ValidatorError, run_stac_node_validator
 
 DOMAIN = "registry.portolan-sdi.org"
 
-# GitHub warns at 50 MB for one file. Pages has no smaller limit, but a file
-# this size also means the per-catalog split no longer keeps files small.
-MAX_FILE_BYTES = 50 * 1024 * 1024
+# Two thresholds, because the old single one conflated two different things
+# and cost the registry its index. GitHub warns at 50 MB for one file, and a
+# file that size also means the per-catalog split no longer keeps files
+# small -- a signal worth printing, but not a reason to withhold the file.
+# Pages' own hard per-file limit is 100 MB, and that is the only size at
+# which publishing genuinely cannot work.
+#
+# When these were one constant at 50 MB, collections.parquet grew past it
+# (64,793,607 bytes) and `usable_index` silently stopped publishing the
+# index. The URL the README advertises, and that
+# tiles.portolan-sdi.org reads every night, began answering 404; that sync
+# then hard-failed for four nights before anyone noticed, because nothing
+# here treats a de-published index as an error. Growth must now be loud and
+# still published.
+WARN_FILE_BYTES = 50 * 1024 * 1024
+MAX_FILE_BYTES = 95 * 1024 * 1024
 
 # The static files of the landing page. portolan-ops syncs the brand files
 # into this directory. style.css belongs to this repo.
@@ -355,13 +368,22 @@ def _clear(out: Path) -> None:
 
 
 def check_sizes(out: Path) -> None:
-    large = [
-        f"{path.relative_to(out)}: {path.stat().st_size} bytes"
-        for path in sorted(out.rglob("*"))
-        if path.is_file() and path.stat().st_size > MAX_FILE_BYTES
-    ]
+    """Refuse a file Pages cannot serve; warn about one merely getting big.
+
+    The limits are named in the message rather than spelled out, so raising
+    either constant can never leave a message claiming the old number.
+    """
+    files = [path for path in sorted(out.rglob("*")) if path.is_file()]
+
+    def describe(path: Path) -> str:
+        return f"{path.relative_to(out)}: {path.stat().st_size} bytes"
+
+    large = [describe(p) for p in files if p.stat().st_size > MAX_FILE_BYTES]
     if large:
-        raise BuildError("files over 50 MB:\n" + "\n".join(large))
+        raise BuildError(f"files over {MAX_FILE_BYTES} bytes:\n" + "\n".join(large))
+    growing = [describe(p) for p in files if WARN_FILE_BYTES < p.stat().st_size <= MAX_FILE_BYTES]
+    for entry in growing:
+        log(f"Warning: {entry} is over {WARN_FILE_BYTES} bytes; still published")
 
 
 def usable_index(root: Path) -> Path | None:
@@ -377,9 +399,17 @@ def usable_index(root: Path) -> Path | None:
     if not path.is_file():
         log(f"No catalog index at {path}; the site has none")
         return None
-    # check_sizes refuses the whole site for one file over the limit.
-    if path.stat().st_size > MAX_FILE_BYTES:
-        log(f"Warning: {path} is over {MAX_FILE_BYTES} bytes; the site has no catalog index")
+    # check_sizes refuses the whole site for one file over the hard limit, so
+    # the index is dropped here rather than taking every other file down with
+    # it. Only Pages' own ceiling does that: an index merely past
+    # WARN_FILE_BYTES is still published, and check_sizes says so. Dropping
+    # it there instead is what 404'd the advertised URL for four days.
+    size = path.stat().st_size
+    if size > MAX_FILE_BYTES:
+        log(
+            f"Warning: {path} is {size} bytes, over the {MAX_FILE_BYTES}-byte "
+            "hard limit; the site has no catalog index"
+        )
         return None
     table = read_index(path)
     if table is None or table.num_rows == 0:
