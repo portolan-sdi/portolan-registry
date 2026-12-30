@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-29T04:11:45.747223+00:00",
+  "generated": "2026-12-30T02:35:42.747723+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-29T04:11:45.747223+00:00",
+  "registry_generated": "2026-12-30T02:35:42.747723+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -51493,10 +51493,10 @@
           "id": "emsr943-analysis-extent",
           "title": "EMSR943 Flood in Esmeraldas, Ecuador: analysis extent (AOI, image footprints, not analysed)",
           "bbox": [
-            -79.6908,
-            0.8756,
-            -79.6139,
-            0.9964
+            -79.6953,
+            0.8711,
+            -79.6094,
+            1.0009
           ]
         },
         {
@@ -100213,7 +100213,7 @@
     },
     {
       "id": "planet-disasterdata",
-      "collection_count": 113,
+      "collection_count": 121,
       "collections": [
         {
           "id": "post-event-pelican-2026-12-23",
@@ -100793,6 +100793,86 @@
             -34.53,
             20.9,
             -34.27
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-11-19",
+          "title": "Pelican 50 cm, 19 November 2026 \u2014 Post-event",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-04",
+          "title": "PlanetScope 3 m, 4 November 2026 \u2014 Post-event (test quality)",
+          "bbox": [
+            33.4293,
+            -8.9401,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-05",
+          "title": "PlanetScope 3 m, 5 November 2026 \u2014 Post-event (test quality)",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-11-10",
+          "title": "PlanetScope 3 m, 10 November 2026 \u2014 Post-event",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-09-28",
+          "title": "PlanetScope 3 m, 28 September 2026 \u2014 Pre-event",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-10-07",
+          "title": "PlanetScope 3 m, 7 October 2026 \u2014 Pre-event",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-10-25",
+          "title": "PlanetScope 3 m, 25 October 2026 \u2014 Pre-event baseline",
+          "bbox": [
+            33.408,
+            -8.948,
+            33.468,
+            -8.888
+          ]
+        },
+        {
+          "id": "pre-event-skysat-2023-10-02",
+          "title": "SkySat 50 cm, 2 October 2023 \u2014 High-resolution baseline",
+          "bbox": [
+            33.4112,
+            -8.948,
+            33.468,
+            -8.888
           ]
         },
         {
@@ -115146,7 +115226,7 @@
           "title": "Active fire perimeters",
           "bbox": [
             -123.0383,
-            36.6208,
+            34.4008,
             -71.0217,
             47.6174
           ]
