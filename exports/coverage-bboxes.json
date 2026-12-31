@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-30T02:35:42.747723+00:00",
+  "generated": "2026-12-31T02:25:55.455682+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-30T02:35:42.747723+00:00",
+  "registry_generated": "2026-12-31T02:25:55.455682+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -28,7 +28,7 @@
           "title": "All The Places: brand locations",
           "bbox": [
             -180.0,
-            -87.4805,
+            -87.6773,
             180.0,
             90.0
           ]
@@ -82235,10 +82235,10 @@
           "id": "l3_othleg_poly",
           "title": "Property Tax Parcels: Other Legal Interests",
           "bbox": [
-            -73.533,
-            41.287,
-            -69.9162,
-            42.8768
+            -73.5079,
+            41.3021,
+            -69.9459,
+            42.886
           ]
         },
         {
@@ -115226,8 +115226,8 @@
           "title": "Active fire perimeters",
           "bbox": [
             -123.0383,
-            34.4008,
-            -71.0217,
+            36.7674,
+            -96.6985,
             47.6174
           ]
         },
@@ -117716,7 +117716,7 @@
             -73.4104,
             42.7612,
             -71.8131,
-            45.012
+            45.0123
           ]
         },
         {
