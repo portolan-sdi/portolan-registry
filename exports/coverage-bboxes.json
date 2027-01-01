@@ -1,7 +1,7 @@
 {
-  "generated": "2026-12-31T02:25:55.455682+00:00",
+  "generated": "2027-01-01T02:37:21.456074+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2026-12-31T02:25:55.455682+00:00",
+  "registry_generated": "2027-01-01T02:37:21.456074+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -100213,7 +100213,7 @@
     },
     {
       "id": "planet-disasterdata",
-      "collection_count": 121,
+      "collection_count": 132,
       "collections": [
         {
           "id": "post-event-pelican-2026-12-23",
@@ -100576,33 +100576,13 @@
           ]
         },
         {
-          "id": "post-event-pelican-2026-12-10",
-          "title": "Guayaquil and Zarumilla\u2013Huaquillas, 10 Dec (Pelican) \u2014 Post-event Imagery",
+          "id": "post-event-pelican-2026-12-30",
+          "title": "Tumbes, Huaquillas\u2013Aguas Verdes, Santa Rosa and Guayaquil, 30 Dec (Pelican) \u2014 Post-event Imagery",
           "bbox": [
-            -80.2959,
-            -3.5799,
-            -79.8632,
-            -2.0516
-          ]
-        },
-        {
-          "id": "post-event-pelican-2026-12-11",
-          "title": "Tumbes and Zarumilla\u2013Huaquillas, 11 Dec (Pelican) \u2014 Post-event Imagery",
-          "bbox": [
-            -80.5278,
-            -3.6737,
-            -80.1592,
-            -3.4216
-          ]
-        },
-        {
-          "id": "post-event-skysat-2026-12-11",
-          "title": "Guayaquil and Santa Rosa\u2013Arenillas, 11 Dec (SkySat) \u2014 Post-event Imagery",
-          "bbox": [
-            -80.1116,
-            -3.5236,
-            -79.7647,
-            -2.0437
+            -80.5071,
+            -3.6276,
+            -79.7933,
+            -2.1413
           ]
         },
         {
@@ -100683,6 +100663,136 @@
             -3.6308,
             -80.4009,
             -3.523
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-10",
+          "title": "Guayaquil and Zarumilla\u2013Huaquillas, 10 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.2959,
+            -3.5799,
+            -79.8632,
+            -2.0516
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-11",
+          "title": "Tumbes and Zarumilla\u2013Huaquillas, 11 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5278,
+            -3.6737,
+            -80.1592,
+            -3.4216
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-11",
+          "title": "Guayaquil and Santa Rosa\u2013Arenillas, 11 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.1116,
+            -3.5236,
+            -79.7647,
+            -2.0437
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-17",
+          "title": "Guayaquil, 17 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -79.8958,
+            -2.2491,
+            -79.777,
+            -2.0526
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-21",
+          "title": "Guayaquil and Zarumilla\u2013Huaquillas, 21 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.2876,
+            -3.5485,
+            -79.8642,
+            -2.0541
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-23",
+          "title": "Machala, 23 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.023,
+            -3.3156,
+            -79.9129,
+            -3.1852
+          ]
+        },
+        {
+          "id": "post-event-pelican-2026-12-27",
+          "title": "Tumbes, 27 Dec (Pelican) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.513,
+            -3.6589,
+            -80.4048,
+            -3.5228
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-08",
+          "title": "San Vicente (Manab\u00ed), 8 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.5614,
+            -0.7243,
+            -80.2457,
+            -0.4986
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-19",
+          "title": "San Vicente (Manab\u00ed), 19 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.6472,
+            -0.6798,
+            -80.3462,
+            -0.4672
+          ]
+        },
+        {
+          "id": "post-event-planetscope-2026-12-27",
+          "title": "San Vicente (Manab\u00ed), 27 Dec (PlanetScope) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.6075,
+            -0.6715,
+            -80.2689,
+            -0.4305
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-20",
+          "title": "Tumbes, 20 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.4848,
+            -3.6616,
+            -80.4257,
+            -3.4992
+          ]
+        },
+        {
+          "id": "post-event-skysat-2026-12-27",
+          "title": "Machala and Santa Rosa\u2013Arenillas, 27 Dec (SkySat) \u2014 Post-event Imagery",
+          "bbox": [
+            -80.0804,
+            -3.5513,
+            -79.9142,
+            -3.1782
+          ]
+        },
+        {
+          "id": "pre-event-planetscope-2026-11-29",
+          "title": "San Vicente (Manab\u00ed), 29 Nov (PlanetScope) \u2014 Pre-event Imagery",
+          "bbox": [
+            -80.5782,
+            -0.7283,
+            -80.2439,
+            -0.4894
           ]
         },
         {
@@ -115225,10 +115335,10 @@
           "id": "current",
           "title": "Active fire perimeters",
           "bbox": [
-            -123.0383,
+            -121.5484,
             36.7674,
             -96.6985,
-            47.6174
+            47.6873
           ]
         },
         {
