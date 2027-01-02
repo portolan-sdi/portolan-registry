@@ -1,7 +1,7 @@
 {
-  "generated": "2027-01-01T02:37:21.456074+00:00",
+  "generated": "2027-01-02T02:36:03.681119+00:00",
   "source": "https://raw.githubusercontent.com/portolan-sdi/portolan-registry/refs/heads/main/exports/catalogs.json",
-  "registry_generated": "2027-01-01T02:37:21.456074+00:00",
+  "registry_generated": "2027-01-02T02:36:03.681119+00:00",
   "catalogs": [
     {
       "id": "agea-it-aerial-ortho",
@@ -15544,6 +15544,36 @@
       "collection_count": 9,
       "collections": [
         {
+          "id": "kontur/global-fires-h3res8",
+          "title": "Kontur Global Fires \u2014 Global (H3 resolution 8)",
+          "bbox": [
+            -179.9552,
+            -88.4805,
+            179.8973,
+            81.9304
+          ]
+        },
+        {
+          "id": "kontur/population-h3res8",
+          "title": "Kontur Population 2022 \u2014 Global (H3 resolution 8)",
+          "bbox": [
+            -179.9994,
+            -83.6529,
+            179.9998,
+            82.5318
+          ]
+        },
+        {
+          "id": "opencellid/cell-towers",
+          "title": "OpenCellID Cell Towers \u2014 Global",
+          "bbox": [
+            -174.4104,
+            -54.9363,
+            178.4976,
+            72.6944
+          ]
+        },
+        {
           "id": "spatial-features/esp-h3res8",
           "title": "Spatial Features v4 \u2014 Spain (H3 resolution 8)",
           "bbox": [
@@ -15621,36 +15651,6 @@
             18.9063,
             -66.9397,
             72.689
-          ]
-        },
-        {
-          "id": "kontur/population-h3res8",
-          "title": "Kontur Population 2022 \u2014 Global (H3 resolution 8)",
-          "bbox": [
-            -179.9994,
-            -83.6529,
-            179.9998,
-            82.5318
-          ]
-        },
-        {
-          "id": "kontur/global-fires-h3res8",
-          "title": "Kontur Global Fires \u2014 Global (H3 resolution 8)",
-          "bbox": [
-            -179.9552,
-            -88.4805,
-            179.8973,
-            81.9304
-          ]
-        },
-        {
-          "id": "opencellid/cell-towers",
-          "title": "OpenCellID Cell Towers \u2014 Global",
-          "bbox": [
-            -174.4104,
-            -54.9363,
-            178.4976,
-            72.6944
           ]
         }
       ]
@@ -115336,8 +115336,8 @@
           "title": "Active fire perimeters",
           "bbox": [
             -121.5484,
-            36.7674,
-            -96.6985,
+            34.0698,
+            -94.4962,
             47.6873
           ]
         },
